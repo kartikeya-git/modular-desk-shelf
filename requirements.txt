@@ -1,0 +1,4 @@
+# Direct dependencies of src/. Exact versions of everything they pull in: requirements-lock.txt
+build123d==0.14.0
+numpy==2.5.5
+trimesh==5.2.3
