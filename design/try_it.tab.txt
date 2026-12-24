@@ -1,0 +1,605 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "desk",
+  "wall": "end_left.ymax + 4",
+  "edge": -470
+ },
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "drawer"
+  ],
+  "flexible": [
+   "drawer",
+   "tray",
+   "hung_tray"
+  ],
+  "standIns": {
+   "clip": [],
+   "calibration": [],
+   "coupon": [],
+   "fit_tester": [],
+   "key_test": [],
+   "cap": [],
+   "end_riser": [],
+   "middle_riser": [],
+   "pegs": [],
+   "strip": [],
+   "tray_post": [],
+   "grid_cover": [],
+   "can_holder": [],
+   "coaster": [],
+   "glasses": [],
+   "watch": [],
+   "organizer": [],
+   "duct": [],
+   "keys": [],
+   "phone": [],
+   "speaker": [],
+   "dowel_clamp": [],
+   "desk_clamp": [],
+   "clamp_pad": [],
+   "corner_90": [],
+   "corner_45": [],
+   "cap_wedge": [],
+   "board_front": [],
+   "board_back": [],
+   "board_main": [],
+   "board_tests": [],
+   "board_keys": [],
+   "board_corners": [],
+   "board_desk": [],
+   "board_mounts": [],
+   "board_dowels": [],
+   "dowel_joining": [],
+   "grid_top": [],
+   "grid_clips": [],
+   "cover_test": [],
+   "corner_tight": [],
+   "test_key": [],
+   "joined": [],
+   "joint_steps": [],
+   "board_joint": [],
+   "board_post": [],
+   "board_dowel_clamp": [],
+   "board_desk_clamp": [],
+   "loose_post": []
+  }
+ },
+ "props": {
+  "door_keys": {
+   "model": "keys",
+   "at": [
+    560,
+    -335,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    10
+   ]
+  },
+  "my_phone": {
+   "model": "phone",
+   "at": [
+    400,
+    -335,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    8
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    690,
+    -215,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    -30
+   ],
+   "color": "#3f6f73"
+  },
+  "novel": {
+   "model": "book",
+   "size": 0.85,
+   "at": [
+    93,
+    0,
+    "long_dowels.zmax"
+   ],
+   "color": "#8a4b3c"
+  },
+  "paperback": {
+   "model": "book",
+   "size": 0.8,
+   "at": [
+    75,
+    -275,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    12
+   ],
+   "color": "#4f6d8f"
+  }
+ },
+ "grips": {
+  "drawer": {
+   "kind": "edge",
+   "at": [
+    0,
+    "drawer.depth - 1.6",
+    "drawer.height - 16"
+   ],
+   "from": [
+    0,
+    0.9,
+    0.4
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  },
+  "tray": {
+   "kind": "edge",
+   "at": [
+    0,
+    "tray.depth - 4",
+    4
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   16,
+   12
+  ],
+  "at": [
+   335,
+   -90,
+   100
+  ],
+  "span": 980
+ },
+ "scenes": [
+  {
+   "title": "Tidy the desk",
+   "seconds": 19,
+   "expect": [
+    "door_keys on drawer",
+    "my_phone on tray",
+    "mug on cover",
+    "novel on long_dowels",
+    "paperback on novel",
+    "joint of drawer_pull under 3 mm",
+    "joint of tray_pull under 3 mm"
+   ],
+   "inputs": [
+    "600 mm <= end_right.xmax <= 720 mm",
+    "drawer.bay >= 145 mm",
+    "end_right.ymin >= -115 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "test_key",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "joined",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "joint_steps",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_dowels",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "dowel_joining",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_joint",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_post",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_dowel_clamp",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_desk_clamp",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "loose_post",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "clip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "calibration",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "coupon",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "fit_tester",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "key_test",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cap",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "end_riser",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "middle_riser",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "pegs",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "strip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "tray_post",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "grid_cover",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "can_holder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "coaster",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "glasses",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "watch",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "organizer",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "duct",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "keys",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "phone",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "speaker",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "dowel_clamp",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "desk_clamp",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "clamp_pad",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "corner_90",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "corner_45",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cap_wedge",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_front",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_back",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_main",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_tests",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_keys",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_corners",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_desk",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "board_mounts",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "grid_top",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "grid_clips",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cover_test",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "corner_tight",
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "for": 1.2,
+     "drive": "drawer_pull",
+     "to": 145,
+     "grip": "drawer",
+     "button": "Put the keys away"
+    },
+    {
+     "t": 3,
+     "for": 1.4,
+     "carry": "door_keys",
+     "lift": 70,
+     "to": [
+      "drawer",
+      0,
+      "drawer.depth - 75",
+      5
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 5,
+     "for": 1.2,
+     "drive": "drawer_pull",
+     "to": 0,
+     "grip": "drawer"
+    },
+    {
+     "t": 7,
+     "for": 1.2,
+     "drive": "tray_pull",
+     "to": 165,
+     "grip": "tray",
+     "button": "Park the phone"
+    },
+    {
+     "t": 8.8,
+     "for": 1.4,
+     "carry": "my_phone",
+     "lift": 45,
+     "to": [
+      "tray",
+      0,
+      "tray.depth - 80",
+      "tray.height + 1.5"
+     ],
+     "turn": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "t": 11,
+     "for": 1.2,
+     "drive": "tray_pull",
+     "to": 0,
+     "grip": "tray"
+    },
+    {
+     "t": 13,
+     "for": 1.6,
+     "carry": "mug",
+     "to": [
+      "cover",
+      "cover.length / 2",
+      -20,
+      "cover.height + 1.5"
+     ],
+     "turn": [
+      0,
+      0,
+      -30
+     ],
+     "button": "Set down the mug"
+    },
+    {
+     "t": 15.4,
+     "for": 1.4,
+     "carry": "paperback",
+     "to": [
+      "novel",
+      0,
+      0,
+      26
+     ],
+     "turn": [
+      0,
+      0,
+      6
+     ],
+     "button": "Stack a book"
+    }
+   ]
+  }
+ ]
+}

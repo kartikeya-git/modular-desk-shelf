@@ -1,0 +1,39 @@
+partdown 2
+part "Leg riser, middle" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 4, infill: 40)
+
+  // why: made from the end legs' riser, so the two always stack level.
+  use riser = part("leg_riser.part")
+  use leg = part("end_leg.part")
+  let lift = riser.lift
+  let steps = riser.steps
+  let thick = leg.thick
+  let width = leg.width
+  body = import(riser)
+  // The outer face with this side's smaller bevel, for tray slots on this side too.
+  sketch face_plan on yz { outline = rect(width, lift, center: [0, lift / 2]) }
+  face = extrude(face_plan, 2.6)
+  face_bevel = chamfer(edges(face.start, face.sides), 0.8)
+  sketch slot_plan on xz(3.5) { slots = repeat(polygon([[-1, 0], [-1, leg.slot_h], [leg.slot_d, leg.slot_h], [leg.slot_d, -leg.hook], [leg.slot_d - 1, -leg.hook], [leg.slot_d - 1 - leg.hook, 0]]), at: row(from: [0, leg.first_rung], to: [0, leg.first_rung + (steps - 1) * leg.step], count: steps)) }
+  shelf_slots = cut(slot_plan, both: true, depth: width - 5)
+  // Funnel at each slot's mouth, and the notch that catches the click finger of a tray or drawer.
+  let slot_x = leg.slot_d
+  sketch funnel_plan on xy(leg.first_rung + leg.slot_h) {
+    mouth = polygon([[slot_x, 12 - width / 2], [slot_x, -width / 2 - 1], [slot_x + 1, -width / 2 - 1]])
+    notch = polygon([[slot_x - 0.5, leg.click_y - 1.55], [slot_x, leg.click_y - 1.55], [slot_x + 1.2, leg.click_y - 0.35], [slot_x + 1.2, leg.click_y + 0.35], [slot_x, leg.click_y + 1.55], [slot_x - 0.5, leg.click_y + 1.55]])
+    outline = mouth + notch
+  }
+  funnel = cut(funnel_plan, depth: leg.slot_h)
+  funnels = repeat(funnel, count: steps, by: [0, 0, leg.step])
+  sketch lane_plan on yz(leg.lane_d) { lanes = repeat(rect(leg.lane_back - leg.stop_y, 2 * leg.lane_half, center: [(leg.lane_back + leg.stop_y) / 2, leg.first_rung + leg.lane_up - leg.step]), at: [[0, 0], [0, min(2 * leg.step, riser.last_lane)], [0, riser.last_lane]]) }
+  stop_lanes = cut(lane_plan, depth: leg.lane_d + 1)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame top_seat = place(origin: [0, 0, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_1 = place(origin: [thick / 2, -leg.peg_y, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_2 = place(origin: [thick / 2, 0, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_3 = place(origin: [thick / 2, leg.peg_y, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(face.start, at: [0, lift / 2])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Back plate strip" {
+  material "PLA"
+  color "#7f97ad"
+  made by print(walls: 4, infill: 100)
+
+  use plate = part("back_plate.part")
+  use riser = part("leg_riser.part")
+  param length: length = 151.4 in 60..250 "Length along the dowels"
+
+  // Makes a back plate one leg riser taller. Its tongue slides in from the end of the plate, or of another strip, and the legs then keep it there.
+  let high = riser.lift
+  let t = plate.edge_t
+  let c = -t / 2
+  sketch section on yz {
+    body = polygon([[0, 0], [0, high], [c - 1.4, high], [-plate.sheet_t, high - 1.3], [-plate.sheet_t, 8.4], [-t, 6.2], [-t, 0]])
+    tongue = polygon([[c - 0.7, high - 1], [c + 0.7, high - 1], [c + 0.7, high + 1], [c + 1.3, high + 1.6], [c + 1.3, high + 3], [c + 1, high + 3.3], [c - 1, high + 3.3], [c - 1.3, high + 3], [c - 1.3, high + 1.6], [c - 0.7, high + 1]])
+    groove = polygon([[c - 0.9, -1], [c + 0.9, -1], [c + 0.9, 1], [c + 1.5, 1.6], [c + 1.5, plate.groove_z], [c - 1.5, plate.groove_z], [c - 1.5, 1.6], [c - 0.9, 1]])
+    outline = body + tongue - groove
+  }
+  strip = extrude(section, length)
+
+  // Y = 0 is the outer face, and Z = 0 the lower edge.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Stands on its lower edge, where it needs no support.
+  frame print_bed = place(strip.near([length / 2, -0.7, 0]), at: [length / 2, 0])
+}

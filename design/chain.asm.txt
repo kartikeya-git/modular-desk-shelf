@@ -1,0 +1,48 @@
+partdown 2
+assembly "Two shelves joined" {
+  // Two short shelves chained end to end: three join keys hold their legs back to back. An end cover finishes each far end.
+  param bay: length = 152.4 in 100..250 "Gap between the legs"
+
+  use leg_1 = part("end_leg.part")
+  use leg_2 = part("end_leg.part", mirror: yz)
+  use leg_3 = part("end_leg.part")
+  use leg_4 = part("end_leg.part", mirror: yz)
+  use cover_left = part("end_cover.part")
+  use cover_right = part("end_cover.part", mirror: yz)
+  use dowels_a = part("dowel.part", length: bay + 2 * leg_1.dowel_in, copies: 6)
+  use dowels_b = part("dowel.part", length: bay + 2 * leg_1.dowel_in, copies: 6)
+  use keys = part("join_key.part", copies: 2)
+  use front_key = part("join_key.part", long: 50)
+  use wedges = part("dowel_wedge.part", copies: 12)
+
+  let shelf = 2 * leg_1.thick + bay
+  frame at_1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint leg_1_place = fixed(at_1, leg_1.base, same_way: true)
+  frame at_2 = place(origin: [shelf, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint leg_2_place = fixed(at_2, leg_2.base, same_way: true)
+  joint leg_3_place = fixed(leg_2.base, leg_3.base, same_way: true)
+  frame at_4 = place(origin: [2 * shelf, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint leg_4_place = fixed(at_4, leg_4.base, same_way: true)
+  joint dowels_a_in = fixed(leg_1.seats, dowels_a.seat)
+  joint dowels_b_in = fixed(leg_3.seats, dowels_b.seat)
+  // Two keys slide in from the back, and the short one up from below. Then nothing can slide apart.
+  joint key_low = fixed(leg_3.key_low, keys[0].base, same_way: true)
+  joint key_high = fixed(leg_3.key_high, keys[1].base, same_way: true)
+  joint key_front = fixed(leg_3.key_front, front_key.base, same_way: true)
+  joint cover_left_place = fixed(leg_1.base, cover_left.base, same_way: true)
+  joint cover_right_place = fixed(leg_4.base, cover_right.base, same_way: true)
+  joint leg_1_lock_1 = fixed(leg_1.lock_1, wedges[0].base, same_way: true)
+  joint leg_1_lock_2 = fixed(leg_1.lock_2, wedges[1].base, same_way: true)
+  joint leg_1_lock_3 = fixed(leg_1.lock_3, wedges[2].base, same_way: true)
+  joint leg_2_lock_1 = fixed(leg_2.lock_1, wedges[3].base, same_way: true)
+  joint leg_2_lock_2 = fixed(leg_2.lock_2, wedges[4].base, same_way: true)
+  joint leg_2_lock_3 = fixed(leg_2.lock_3, wedges[5].base, same_way: true)
+  joint leg_3_lock_1 = fixed(leg_3.lock_1, wedges[6].base, same_way: true)
+  joint leg_3_lock_2 = fixed(leg_3.lock_2, wedges[7].base, same_way: true)
+  joint leg_3_lock_3 = fixed(leg_3.lock_3, wedges[8].base, same_way: true)
+  joint leg_4_lock_1 = fixed(leg_4.lock_1, wedges[9].base, same_way: true)
+  joint leg_4_lock_2 = fixed(leg_4.lock_2, wedges[10].base, same_way: true)
+  joint leg_4_lock_3 = fixed(leg_4.lock_3, wedges[11].base, same_way: true)
+
+  check no_collisions(sweep: [])
+}

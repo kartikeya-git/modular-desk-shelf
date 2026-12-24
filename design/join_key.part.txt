@@ -1,0 +1,36 @@
+partdown 2
+part "Join key" {
+  material "PLA"
+  color "#d9a441"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  param long: length = 90 in 20..170 "Length"
+
+  // Fills the grooves of two end legs that stand back to back. X = 0 is where the legs meet, and Z = 0 is its outer end.
+  // rough: how snugly it slides is worked out, not tried yet, so try the short one in the leg fit test piece first.
+  param loose: length = 0.2 in 0..0.3 "Gap on each side"
+  let n = leg.neck - loose
+  let h = leg.head - loose
+  let slope_x = leg.lip + leg.head - leg.neck
+  let tip = leg.groove_d - 0.25
+  let outline_of = formula(e, is: polygon([[0, -n - e], [leg.lip, -n - e], [slope_x, -h], [tip, -h], [tip, h], [slope_x, h], [leg.lip, n + e], [0, n + e]]))
+  sketch key_plan on xy { outline = outline_of(0) + mirror(outline_of(0), across: y) }
+  key = extrude(key_plan, long)
+  nose = chamfer(edges(key.end, key.sides), 0.5)
+  tail = chamfer(edges(key.start, key.sides), 0.4)
+  // A slit frees two springy arms at the outer end. Each has a nub that clicks into both legs' notches, and rests there unbent.
+  let slit_l = min(40, long - 20)
+  sketch nub_plan on yz {
+    nub = polygon([[n - 0.6, 5], [n, 5], [n + 0.85, 5.85], [n + 0.85, 7], [n, 10], [n - 0.6, 10]])
+    outline = nub + mirror(nub, across: y)
+  }
+  nubs = extrude(nub_plan, 3.8, both: true)
+  // The slit is wider just inside its mouth: turn a small flat screwdriver there to pull the key out.
+  sketch slit_plan on yz { slit = slot(from: [0, -3], to: [0, slit_l - 1.5], width: 3) + rect(5, 3, center: [0, 4]) }
+  slit = cut(slit_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(key.near([leg.groove_d - 0.25, 0, long / 2]), at: [leg.groove_d - 0.25, 0, long / 2])
+}

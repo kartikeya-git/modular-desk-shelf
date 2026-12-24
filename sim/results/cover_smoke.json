@@ -1,0 +1,30 @@
+[
+ {
+  "n": 0,
+  "maxD": 22.07,
+  "startDy": -1.71,
+  "startYaw": 0.6,
+  "dz": -0.21,
+  "expected": -0.33,
+  "dy": 0.06,
+  "dx": -0.13,
+  "yaw": 0,
+  "tilt": 0.11,
+  "steps": 226,
+  "state": "NESTED"
+ },
+ {
+  "n": 1,
+  "maxD": 22.09,
+  "startDy": -1.64,
+  "startYaw": 1.06,
+  "dz": -0.23,
+  "expected": -0.31,
+  "dy": 0.08,
+  "dx": 0.02,
+  "yaw": -0.04,
+  "tilt": 0.07,
+  "steps": 171,
+  "state": "NESTED"
+ }
+]

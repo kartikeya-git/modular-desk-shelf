@@ -1,0 +1,23 @@
+partdown 2
+part "Name board, Corners, put together" {
+  color "#e9ecef"
+  bought
+  designation ""
+
+  // Only names the items in the layout. Nothing to print or buy.
+  sketch plate_plan on xy(-1.4) { outline = rect(1334, 506, center: [667, 253], corner: 6) }
+  plate = extrude(plate_plan, 1)
+  sketch word_plan on xy(-0.5) {
+    t1 = text("Corners, put together", height: 16, at: [14, 10], stroke: 2.56, align: left)
+    t2 = text("13 Corner top,", height: 9.5, at: [331.74, 48], stroke: 1.52, align: center)
+    t3 = text("90 degrees", height: 9.5, at: [331.74, 35], stroke: 1.52, align: center)
+    t4 = text("13 Corner top,", height: 9.5, at: [715.85, 48], stroke: 1.52, align: center)
+    t5 = text("45 degrees", height: 9.5, at: [715.85, 35], stroke: 1.52, align: center)
+    t6 = text("14 Space-", height: 9.5, at: [1149.2, 48], stroke: 1.52, align: center)
+    t7 = text("saving corner", height: 9.5, at: [1149.2, 35], stroke: 1.52, align: center)
+  }
+  words = extrude(word_plan, 0.4)
+  color words.top "#23303a"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

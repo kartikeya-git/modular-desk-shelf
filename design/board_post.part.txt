@@ -1,0 +1,18 @@
+partdown 2
+part "Name board, Corner post" {
+  color "#e9ecef"
+  bought
+  designation ""
+
+  // Only names the items in the layout. Nothing to print or buy.
+  sketch plate_plan on xy(-1.4) { outline = rect(204, 262, center: [102, 131], corner: 6) }
+  plate = extrude(plate_plan, 1)
+  sketch word_plan on xy(-0.5) {
+    t1 = text("13 Corner post", height: 16, at: [14, 10], stroke: 2.56, align: left)
+    t2 = text("holds up the corner", height: 9.5, at: [102, 37], stroke: 1.52, align: center)
+  }
+  words = extrude(word_plan, 0.4)
+  color words.top "#23303a"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

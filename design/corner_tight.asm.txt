@@ -1,0 +1,48 @@
+partdown 2
+assembly "Corner, space-saving" {
+  // The space-saving corner in use: hooked on the front two dowels of a shelf, with six new dowels running toward you.
+  param bay: length = 152.4 in 100..250 "Gap between the legs"
+
+  use end_left = part("end_leg.part")
+  use end_right = part("end_leg.part", mirror: yz)
+  use dowels = part("dowel.part", length: 304.8, copies: 6)
+  use left_cover = part("end_cover.part")
+  use right_cover = part("end_cover.part", mirror: yz)
+  use new_cover = part("end_cover.part")
+  use corner = part("tight_corner.part", bay: bay)
+  use new_dowels = part("dowel.part", length: corner.bay + corner.bar + end_left.dowel_in, copies: 6)
+  use new_leg = part("end_leg.part")
+  use end_wedges = part("dowel_wedge.part", copies: 9)
+  use corner_wedges = part("dowel_wedge.part", copies: 3)
+
+  // why: an uncut 12 in dowel leaves room for the corner between the legs.
+  let gap = 304.8 - 2 * end_left.dowel_in
+  frame at_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint left_place = fixed(at_left, end_left.base, same_way: true)
+  frame at_right = place(origin: [2 * end_left.thick + gap, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint right_place = fixed(at_right, end_right.base, same_way: true)
+  joint left_cover_place = fixed(end_left.base, left_cover.base, same_way: true)
+  joint right_cover_place = fixed(end_right.base, right_cover.base, same_way: true)
+  joint dowels_in = fixed(end_left.seats, dowels.seat)
+  // Hang the corner on the front two dowels: tip its front up, drop its hook over the second dowel, then swing the front down.
+  // why: level with the outside of the left leg's cover, which makes an L with no step. Its end is cut away to pass in front of that leg.
+  frame hinge = place(origin: [end_left.width / 2 - left_cover.thick, -1.5 * end_left.pitch, end_left.socket_z], z: [-1, 0, 0], x: [0, 1, 0])
+  joint swing = revolute(hinge, corner.hinge, limit: 0 deg..90 deg, at: 0 deg, same_way: true)
+  joint new_leg_place = fixed(corner.far_leg, new_leg.base, same_way: true)
+  joint new_cover_place = fixed(new_leg.base, new_cover.base, same_way: true)
+  joint new_dowels_in = fixed(new_leg.seats, new_dowels.seat)
+  joint corner_lock_1 = fixed(corner.lock_1, corner_wedges[0].base, same_way: true)
+  joint corner_lock_2 = fixed(corner.lock_2, corner_wedges[1].base, same_way: true)
+  joint corner_lock_3 = fixed(corner.lock_3, corner_wedges[2].base, same_way: true)
+  joint end_left_lock_1 = fixed(end_left.lock_1, end_wedges[0].base, same_way: true)
+  joint end_left_lock_2 = fixed(end_left.lock_2, end_wedges[1].base, same_way: true)
+  joint end_left_lock_3 = fixed(end_left.lock_3, end_wedges[2].base, same_way: true)
+  joint end_right_lock_1 = fixed(end_right.lock_1, end_wedges[3].base, same_way: true)
+  joint end_right_lock_2 = fixed(end_right.lock_2, end_wedges[4].base, same_way: true)
+  joint end_right_lock_3 = fixed(end_right.lock_3, end_wedges[5].base, same_way: true)
+  joint new_leg_lock_1 = fixed(new_leg.lock_1, end_wedges[6].base, same_way: true)
+  joint new_leg_lock_2 = fixed(new_leg.lock_2, end_wedges[7].base, same_way: true)
+  joint new_leg_lock_3 = fixed(new_leg.lock_3, end_wedges[8].base, same_way: true)
+
+  check no_collisions(sweep: [])
+}

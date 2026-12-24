@@ -1,0 +1,68 @@
+partdown 2
+part "Back plate" {
+  material "PLA"
+  color "#7f97ad"
+  made by print(walls: 6, infill: 40)
+
+  use leg = part("end_leg.part")
+  param length: length = 151.4 in 60..250 "Length along the dowels"
+  param drop: length = 94.35 in 40..94.35 "Height below the dowels"
+  // For two thin dowels at the back, print it at 6.8. Best is to put two ordinary ones there.
+  param barb_half: length = 6.4 in 5.8..6.8 "Snap head half width"
+
+  // The full height ends 2 mm above the desk. Each leg riser adds one back plate strip, which slides into the groove along the lower edge.
+  // Snaps up between the two rearmost dowels, passes under the last one, then hangs just inside the legs' back edges. Y = 0 is midway between those two dowels, and Z = 0 is their centre-line.
+  let pitch = leg.pitch
+  let dowel_d = leg.dowel_d
+  let slit_bot = -18.8
+  // why: 1 mm inside the legs' back edge, and behind the trays, which stop 6 mm short of it.
+  let outer = leg.width / 2 - 2 * pitch - 1
+  let sheet_t = 2.4
+
+  // Saddle that sits under both dowels, its stem, and the neck strip on top.
+  sketch cap_plan on yz { outline = path([-22, -6], line([outer - 6, -6]), arc([outer, -12], center: [outer - 6, -12], way: cw), line([outer, -24]), line([outer - sheet_t, -24]), line([outer - sheet_t, -20]), line([outer - sheet_t - 6, -14]), line([5.4, -14]), line([5.4, -22]), line([-5.4, -22]), line([-5.4, -14]), line([-22, -14])) }
+  cap = extrude(cap_plan, length)
+  sketch neck_plan on yz { outline = polygon([[-3.4, -7], [3.4, -7], [3.4, 9], [2.6, 10], [-2.6, 10], [-3.4, 9]]) }
+  neck = extrude(neck_plan, length)
+  // Snap heads, only in the 12 mm at each end.
+  let head = formula(is: polygon([[-3.4, -7], [3.4, -7], [3.4, 3.5], [barb_half, 4.7], [barb_half, 6.6], [3, 10], [-3, 10], [-barb_half, 6.6], [-barb_half, 4.7], [-3.4, 3.5]]))
+  sketch head_near_plan on yz { outline = head() }
+  near_head = extrude(head_near_plan, 12)
+  sketch head_far_plan on yz(length - 12) { outline = head() }
+  far_head = extrude(head_far_plan, 12)
+  // why: the inner ends slope 45 degrees so the far head prints without support, standing on end.
+  sketch wing_plan on xy(12) {
+    near = polygon([[12, 3.4], [12, 7], [8.4, 7]])
+    far = polygon([[length - 12, 3.4], [length - 8.4, 7], [length - 12, 7]])
+    outline = near + far + mirror(near, across: x) + mirror(far, across: x)
+  }
+  wing_slopes = cut(wing_plan, depth: 12)
+
+  // The thin sheet, with a rounded shoulder that keeps the last dowel in view. Its thicker lower edge stiffens it, and holds the strips.
+  // why: 4.6 mm, since the trays end 5 mm in front of the outer face.
+  let edge_t = 4.6
+  let groove_y = outer - edge_t / 2
+  let groove_z = 3.6
+  sketch sheet_plan on yz {
+    sheet = polygon([[outer, -drop], [outer, -20], [outer - sheet_t, -20], [outer - sheet_t, 8.4 - drop], [outer - edge_t, 6.2 - drop], [outer - edge_t, -drop]])
+    groove = polygon([[groove_y - 0.9, -drop - 1], [groove_y + 0.9, -drop - 1], [groove_y + 0.9, 1 - drop], [groove_y + 1.5, 1.6 - drop], [groove_y + 1.5, groove_z - drop], [groove_y - 1.5, groove_z - drop], [groove_y - 1.5, 1.6 - drop], [groove_y - 0.9, 1 - drop]])
+    outline = sheet - groove
+  }
+  sheet = extrude(sheet_plan, length)
+  // Cradles for the two dowels, with room for thicker ones, which stand a little closer together.
+  sketch cradle_plan on yz {
+    left_cradle = circle(r: dowel_d / 2 + 0.65, center: [-pitch / 2, 0])
+    right_cradle = circle(r: dowel_d / 2 + 0.65, center: [pitch / 2, 0])
+  }
+  cradles = cut(cradle_plan)
+  // why: the side reliefs free each prong for its whole length, so it flexes instead of cracking.
+  sketch slit_plan on yz {
+    middle = rect(3.2, 11 - slit_bot, center: [0, (slit_bot + 11) / 2]) + circle(d: 3.2, center: [0, slit_bot])
+    relief = rect(1, -5 - slit_bot, center: [3.9, (slit_bot - 5) / 2]) + circle(d: 1, center: [3.9, slit_bot])
+    outline = middle + relief + mirror(relief, across: y)
+  }
+  prong_slits = cut(slit_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(cap.start, at: [0, 0])
+}

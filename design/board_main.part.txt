@@ -1,0 +1,23 @@
+partdown 2
+part "Name board, Main parts, loose" {
+  color "#e9ecef"
+  bought
+  designation ""
+
+  // Only names the items in the layout. Nothing to print or buy.
+  sketch plate_plan on xy(-1.4) { outline = rect(642, 184.3, center: [321, 92.15], corner: 6) }
+  plate = extrude(plate_plan, 1)
+  sketch word_plan on xy(-0.5) {
+    t1 = text("Main parts, loose", height: 16, at: [14, 10], stroke: 2.56, align: left)
+    t2 = text("9 Tray", height: 9.5, at: [67.76, 48], stroke: 1.52, align: center)
+    t3 = text("post", height: 9.5, at: [67.76, 35], stroke: 1.52, align: center)
+    t4 = text("10 Leg riser, end", height: 9.5, at: [239.66, 48], stroke: 1.52, align: center)
+    t5 = text("10 Leg riser, middle", height: 9.5, at: [492.9, 48], stroke: 1.52, align: center)
+    t6 = text("8 Back plate strip: one per riser", height: 9.5, at: [189.93, 118], stroke: 1.52, align: center)
+    t7 = text("11 End cap, with its wedge", height: 9.5, at: [478.67, 118], stroke: 1.52, align: center)
+  }
+  words = extrude(word_plan, 0.4)
+  color words.top "#23303a"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

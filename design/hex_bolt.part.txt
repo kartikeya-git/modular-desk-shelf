@@ -1,0 +1,20 @@
+partdown 2
+part "Hex bolt" {
+  material "304 stainless"
+  color "#a9adb3"
+  bought
+  designation ""
+  param thread_d: length = 6.35 in 4..10 "Thread diameter"
+  param length: length = 12.7 in 8..60 "Length"
+  param head_af: length = 11.1 in 8..24 "Head, across flats"
+  param head_h: length = 4.1 in 3..10 "Head height"
+
+  // Head below z = 0, plain shank above. The thread isn't drawn.
+  sketch head_plan on xy { head = ngon(6, across: head_af) }
+  head = extrude(head_plan, head_h, down: true)
+  sketch shank_plan on xy { shank = circle(d: thread_d) }
+  shank = extrude(shank_plan, length)
+  tip = chamfer(edges(shank.end, shank.sides), 0.6)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

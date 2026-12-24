@@ -1,0 +1,32 @@
+partdown 2
+part "Glasses stand" {
+  material "PLA"
+  color "#e6dac4"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param height: length = 62 in 50..80 "Height"
+  param tip: length = 11 in 8..16 "Width at the top"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+
+  // Rounded foot over two dowels.
+  sketch foot_plan on xy { outline = rect(46, 46, corner: 14) }
+  foot = extrude(foot_plan, kz + 4)
+  soft_foot = fillet(edges(foot.top, foot.sides), 3)
+  // A tapered wedge for the nose pads.
+  sketch low on xy(kz + 3) { outline = rect(34, 32, corner: 9) }
+  sketch high on xy(height) { outline = rect(tip, 24, corner: 5) }
+  wedge = loft([low, high])
+  // A saddle across the top stops the bridge sliding off.
+  sketch saddle_plan on yz { saddle = circle(r: 9, center: [2, height + 5.5]) }
+  saddle = cut(saddle_plan)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(24) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: 24 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 2
+part "Front rest tie" {
+  material "PLA"
+  color "#d9a441"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  use rest = part("front_rest.part")
+  let zc = leg.height - 8 - (leg.dowel_d + leg.clearance) / 2
+  let r = leg.dowel_d / 2 + 0.4
+  // why: this gap above the dowel keeps the tie from ever resting on the shelf. It only stops the laptop rest sliding away.
+  param float: length = 2.8 in 2..3 "Gap above the dowel"
+  let face = rest.rear + 0.4
+
+  // An open hook over the front dowel, and a strut down to the laptop rest. y = 0 is the dowel, and z = 0 the desk.
+  sketch side_view on yz {
+    outer = polygon([[r + 7, leg.height - 0.1], [r + 7, zc - 8], [-r, zc - 8], [-r - 3, zc - 12], [face + 13, 8], [face, 8], [face, 45], [-r - 9, zc - 8], [-r - 9, leg.height - 0.1]], corner: [6, 3, 0, 2, 2, 0, 0, 6, 6])
+    opening = slot(from: [0, zc - 40], to: [0, zc + float], width: 2 * r) & rect(60, 40, center: [0, zc - 9 + 20])
+    // The same dovetail as the slot in the laptop rest.
+    tongue = polygon([[face + 3, 17], [rest.rear, 17], [rest.rear - 10, 13], [rest.rear - 10, 35], [rest.rear, 31], [face + 3, 31]])
+    outline = outer - opening + tongue
+  }
+  tie = extrude(side_view, 21, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(tie.start, at: [0, 0])
+}

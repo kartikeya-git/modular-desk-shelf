@@ -1,0 +1,26 @@
+partdown 2
+part "Name board, the shelf" {
+  color "#e9ecef"
+  bought
+  designation ""
+
+  // Only names the items in the layout. Nothing to print or buy.
+  sketch plate_plan on xy(-1.4) { outline = rect(642, 76, center: [321, 38], corner: 6) }
+  plate = extrude(plate_plan, 1)
+  sketch word_plan on xy(-0.5) {
+    t1 = text("1 End leg", height: 9.5, at: [4, 61], stroke: 1.52, align: left)
+    t2 = text("4 Top cover", height: 9.5, at: [547, 61], stroke: 1.52, align: center)
+    t3 = text("3 Wedges on top", height: 9.5, at: [4, 47], stroke: 1.52, align: left)
+    t4 = text("7 Hanging wall", height: 9.5, at: [290, 47], stroke: 1.52, align: center)
+    t5 = text("2 Middle leg", height: 9.5, at: [461, 47], stroke: 1.52, align: center)
+    t6 = text("1 End leg", height: 9.5, at: [638, 47], stroke: 1.52, align: right)
+    t7 = text("5 Sliding tray", height: 9.5, at: [375, 33], stroke: 1.52, align: center)
+    t8 = text("5 Tray, 6 Drawer", height: 9.5, at: [547, 33], stroke: 1.52, align: center)
+    t10 = text("50 End cover", height: 9.5, at: [4, 33], stroke: 1.52, align: left)
+    t9 = text("The shelf", height: 16, at: [10, 9], stroke: 2.56, align: left)
+  }
+  words = extrude(word_plan, 0.4)
+  color words.top "#23303a"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

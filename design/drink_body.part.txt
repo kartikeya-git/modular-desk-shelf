@@ -1,0 +1,36 @@
+partdown 2
+part "Drink holder body" {
+  material "PLA"
+  color "#7d9c86"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param inside_d: length = 69 in 55..100 "Inside diameter"
+  param rim_h: length = 55 in 3..80 "Rim above the floor"
+  param cork_d: length = 90.6 in 50..98 "Seat for a cork disc"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ro = inside_d / 2 + 3
+  let floor_z = kz + 5.2
+  let top = floor_z + rim_h
+  let ring_count = floor((top - 10) / 6.8) + 1
+
+  // The can holder, cup holder and coaster are all this body.
+  // Round body with a thick floor that hides the keyway.
+  sketch wall_plan on xz { half = polygon([[0, 0], [ro, 0], [ro, top], [ro - 3, top], [ro - 3, floor_z], [0, floor_z]], corner: [0, 0.6, 1.4, 1.4, 1.5, 0]) }
+  holder = revolve(wall_plan, axis: y)
+  // Seat for a 3 mm cork disc.
+  sketch cork_plan on xy(floor_z) { cork = circle(d: min(cork_d, inside_d - 4)) }
+  cork_seat = cut(cork_plan, depth: 2.8)
+  // Rings at the legs' groove spacing.
+  sketch ring_plan on xz { rings = repeat(rect(1.6, 1.6, center: [ro, 0]), at: row(from: [0, 5.4], to: [0, 5.4 + (ring_count - 1) * 6.8], count: ring_count)) }
+  rings = cut(ring_plan, axis: y)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(ro + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: ro + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(holder.bottom, at: [0, 0])
+}

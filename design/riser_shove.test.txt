@@ -1,0 +1,67 @@
+{
+ "title": "Shove on riser stack",
+ "format": "3.156",
+ "target": 2,
+ "body": "end_riser",
+ "inputs": [
+  "50 * 3 * end_riser.lift"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1pzsw5j2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,17,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 bvlgv,1,0 ci4er,74,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,76,0 lvct4,1,0 m06qf,6,0 mkdce,1,0 mlwgt,1,0 noimb,1,0 ns457,1,0 oo4rb,1,0 p61gr,1,0 qua0v,2,0 r889p,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,1,0 wpbi4,1,0 x5w2k,7,3 x66k5,1,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,1;x5w2k:contact=0,19,6,6,6,13.1,13.1,13.1 -104.1,104.1,-64.2,-19.2,25.8,-25.8,19.2,64.2 0,20.4,11.2,11.2,11.2,20.4,20.4,20.4;zydtg:contact=0,19,0,19 -104.1,104.1,-104.1,104.1 0,20.4,0,0;x5w2k:material=PLA;50 * 3 * end_riser.lift=3060;zydtg:layout=118000,0,26.2,-81.3,-0.7,19,208.3,20.4;#=7dx92y",
+  "touches": "0=1;0:x5w2k=1;1=1;1:x5w2k=1;2=1;2:x5w2k=1;3=1;3:zydtg=1",
+  "strength": "formed=",
+  "answer": "source=d1pzsw5j2166136261;axis=z;solid=1477539767;strength=2582877333;up=[0,0,1];asked=585311552;seconds=48",
+  "edges": "153g5vj=x 9.53~9.53 1.2~18.25 middle min0:5.78 min1:13.28,y 0~0 -104.14~104.14 near min2:0 min2:0,z -40.8~-40.8 0~0 near min:0 min:0|peg_catches flat [1,0,0] from [5.78,-19.6,0] to [5.78,19.6,9.6] 0t7z-nq4e-96-i4in-r222-@j7tf|peg_catches flat [-1,0,0] from [13.28,-19.6,0] to [13.28,19.6,9.6] 0t7z-nq4e-96-voj9-vpgc-@875o|flutes flat [-0.71,-0.71,0] from [0,0,0] to [1.2,1.2,20.4] 0t7z-aavz-133-x6bg-ovo4-@utzv"
+ },
+ "partBox": [
+  [0,-104.14,0],
+  [19.05,104.14,20.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Peg 1",
+   "faces": [
+    "top_pockets flat [1,0,0] from [5.78,-64.6,10.8] to [5.78,-25.4,20.4] 0t7z-kx01-96-pcpp-xcpg-@k65n",
+    "top_pockets flat [-1,0,0] from [13.28,-64.6,10.8] to [13.28,-25.4,20.4] 0t7z-kx01-96-wzrz-ynr6-@922c",
+    "top_pockets flat [0,1,0] from [5.78,-63.4,15.2] to [13.28,-63.4,20.4] 0t7z-tpxp-100-695z-g5z6-@masp",
+    "top_pockets flat [0,-1,0] from [5.78,-26.6,15.2] to [13.28,-26.6,20.4] 0t7z-tpxp-100-abfa-yq3z-@gd9b",
+    "top_pockets flat [0,0,1] from [5.78,-63.4,10.8] to [13.28,-26.6,10.8] 0t7z-kx01-100-bfvn-29b8-@kbfo"
+   ]
+  },
+  {
+   "name": "Peg 2",
+   "faces": [
+    "top_pockets flat [1,0,0] from [5.78,-19.6,10.8] to [5.78,19.6,20.4] 0t7z-nq4e-96-xcpg-7ol3-@eequ",
+    "top_pockets flat [-1,0,0] from [13.28,-19.6,10.8] to [13.28,19.6,20.4] 0t7z-nq4e-96-ynr6-reyx-@okrr",
+    "top_pockets flat [0,1,0] from [5.78,-18.4,15.2] to [13.28,-18.4,20.4] 0t7z-9nlr-100-kpaf-4w4i-@cs10",
+    "top_pockets flat [0,-1,0] from [5.78,18.4,15.2] to [13.28,18.4,20.4] 0t7z-9nlr-100-u9ua-9rjl-@vv8g",
+    "top_pockets flat [0,0,1] from [5.78,-18.4,10.8] to [13.28,18.4,10.8] 0t7z-nq4e-100-ue61-29b8-@kbfo"
+   ]
+  },
+  {
+   "name": "Peg 3",
+   "faces": [
+    "top_pockets flat [1,0,0] from [5.78,25.4,10.8] to [5.78,64.6,20.4] 0t7z-b6gb-96-pcpp-7ol3-@j8zt",
+    "top_pockets flat [-1,0,0] from [13.28,25.4,10.8] to [13.28,64.6,20.4] 0t7z-b6gb-96-wzrz-reyx-@9n0q",
+    "top_pockets flat [0,1,0] from [5.78,26.6,15.2] to [13.28,26.6,20.4] 0t7z-543l-100-febr-g5z6-@9cf3",
+    "top_pockets flat [0,-1,0] from [5.78,63.4,15.2] to [13.28,63.4,20.4] 0t7z-543l-100-0bfg-yq3z-@gqg9",
+    "top_pockets flat [0,0,1] from [5.78,26.6,10.8] to [13.28,63.4,10.8] 0t7z-b6gb-100-bfvn-ue61-@kbfo"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Shelf shoved",
+   "faces": [
+    "body flat [0,0,-1] from [1.2,-104.14,0] to [18.25,104.14,0] 0t7z-lpm3-65-@zhq0"
+   ],
+   "through": [9.53,0,-40.8],
+   "newtons": [50,0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+partdown 2
+part "Joiner wedge" {
+  material "PLA"
+  color "#d9a441"
+  made by print(walls: 5, infill: 100)
+
+  // Pushed into each end of a dowel joiner, below the dowel. It presses the dowel up and takes out all the play. Origin: its thin end, at the dowel's centre-line height.
+  use joiner = part("dowel_joiner.part")
+  use leg = part("end_leg.part")
+  param long: length = 80 in 50..84 "Length"
+  param grow: length = 0 in -0.4..0.8 "Extra height, for thin dowels"
+  let wide = joiner.channel_w - 0.5
+  // why: the dowel is pressed against the top of its bore, a little above the middle.
+  let dowel_up = joiner.dowel_up
+  let tip = joiner.floor - joiner.slope * (joiner.long / 2 - joiner.stop) + grow
+  sketch side_view on xz { outline = polygon([[0, 0], [long, 0], [long, -tip - joiner.slope * long - 1.6], [long - 2, -tip - joiner.slope * long - 1.6], [long - 2, -tip - joiner.slope * (long - 2)], [0, -tip]]) }
+  body = extrude(side_view, wide, both: true)
+  // Hollow on top, to lie on the round dowel.
+  sketch dowel_plan on yz(long) { dowel = circle(d: leg.dowel_d, center: [0, dowel_up]) + rect(wide + 2, 9, center: [0, -4]) }
+  hollow = cut(dowel_plan)
+
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

@@ -1,0 +1,160 @@
+partdown 2
+part "End leg" {
+  material "PLA"
+  color "#c9a06a"
+  made by print(walls: 4, infill: 30)
+
+  param height: length = 115.5 in 100..150 "Leg height"
+  param dowel_d: length = 22 in 20..25 "Dowel diameter"
+  param clearance: length = 0.3 in 0.1..0.8 "Room above the dowels"
+  param spread: length = 0.5 in 0.2..0.6 "Dowels may be this much thicker or thinner"
+  param pitch: length = 33 in 30..34 "Dowel spacing"
+  param width: length = 208.28 in 205..230 "Leg width"
+  param thick: length = 19.05 in 19..25 "Leg thickness"
+  param socket_depth: length = 17 in 6..17 "Socket depth"
+  param click_run: length = 184 in 184..184 "Click notch, from the back of the slot"
+
+  // How far the design draws the dowels in. The last 1 mm of socket is for a dowel that is longer than the rest.
+  let dowel_in = socket_depth - 1
+  let bore = dowel_d + clearance
+  let socket_z = height - 8 - bore / 2
+  // Tray slots: seven thin lines. Everything that slides into a leg reads these sizes.
+  let step = 10.2
+  let slot_h = 3.6
+  let slot_d = 4
+  // why: shallow slots alone would let a loaded bracket tip out, so each has a small ledge inside its floor for hooked tabs.
+  let hook = 0.8
+  // why: the user wants a drawer to glide just above the desk, so the lowest slot holds it 4 mm up. A loaded drawer droops over 1 mm when it is pulled out.
+  let first_rung = 4
+  let rungs = floor((socket_z - dowel_d / 2 - 18 - first_rung) / step + 0.000001) + 1
+  let click_y = width / 2 - 6 - click_run
+  // why: the top corners curve round the end dowels, so the leg looks wrapped over them.
+  let corner_r = 8 + bore / 2
+  let foot_r = 3
+
+  // Slab with a soft shoulder over each end dowel and a small radius at the desk.
+  sketch outline_plan on yz { outline = rect(width, height, center: [0, height / 2], corner: [foot_r, foot_r, corner_r, corner_r]) }
+  body = extrude(outline_plan, thick)
+  // why: a bevel, not a round, since the outer face prints on the bed. It's flat, so another leg or an end cover sits tight against it.
+  bevels = chamfer(edges(body.start + body.end, body.sides), 1.2)
+
+  // A small centre mark in each socket's floor. The design hangs its dowels on these.
+  centres = hole(body.end, at: row(from: [-2.5 * pitch, socket_z], to: [2.5 * pitch, socket_z], count: 6), d: 3, depth: socket_depth + 0.3)
+  // The sockets, roomy enough for the thickest dowel. Two flats on the side away from the wedge make a seat, so a dowel of any size in the range is held at three places and can't roll or rattle.
+  // why: the seat leans 15 degrees down, so it also takes the shelf's weight. A dowel of exactly the drawn size sits right on the shelf's grid.
+  let room_r = dowel_d / 2 + spread / 2 + 0.2
+  let in_y = (room_r - dowel_d / 2) * (cos(30 deg) + 0.5)
+  let in_z = (room_r - dowel_d / 2) * (cos(30 deg) - 0.5)
+  // The flats run on 5.8 past the round, which leaves the tip of the seat blunt.
+  let far = 5.8
+  let room = formula(o, is: circle(r: room_r, center: [-o * in_y, in_z]) + polygon([[-o * in_y, in_z], [o * (cos(30 deg) * room_r - in_y), in_z + 0.5 * room_r], [o * (cos(30 deg) * room_r + 0.5 * far - in_y), in_z + 0.5 * room_r - cos(30 deg) * far], [o * (0.5 * room_r + cos(30 deg) * far - in_y), in_z - cos(30 deg) * room_r + 0.5 * far], [o * (0.5 * room_r - in_y), in_z - cos(30 deg) * room_r]]))
+  sketch socket_plan on body.end { rooms = repeat(room(-1), at: row(from: [-2.5 * pitch, socket_z], to: [1.5 * pitch, socket_z], count: 3)) + repeat(room(1), at: row(from: [-1.5 * pitch, socket_z], to: [2.5 * pitch, socket_z], count: 3)) }
+  sockets = cut(socket_plan, depth: socket_depth)
+  socket_mouths = chamfer(edges(body.end, sockets.walls), 0.6)
+  // why: a slope round the floor keeps the leg from cracking there. The spare 1 mm of depth keeps the dowels clear of it.
+  socket_floors = chamfer(edges(sockets.floor, sockets.walls), 0.9)
+
+  // Outer face: two long grooves that open at the back, and a short one that opens at the bottom, near the front. An end cover slides into the long ones. To chain two shelves, join keys fill all three in both legs.
+  // why: keys that cross at a right angle leave the joint no way to slide apart. They stay below the sockets, clear of the riser pockets and rubber feet, and their sloped sides print face down with no support.
+  let neck = 4
+  let head = 6.6
+  let lip = 1
+  let groove_d = 4.4
+  let groove_low = 40
+  let groove_high = 73
+  let groove_front = -50
+  let post_y = -91
+  let post_top = 52
+  let groove = formula(is: polygon([[-1, -neck], [lip, -neck], [lip + head - neck, -head], [groove_d, -head], [groove_d, head], [lip + head - neck, head], [lip, neck], [-1, neck]]))
+  sketch groove_plan on xz((-1 - groove_front - width / 2) / 2) { grooves = repeat(groove(), at: [[0, groove_low], [0, groove_high]]) }
+  long_grooves = cut(groove_plan, both: true, depth: width / 2 + 1 - groove_front)
+  sketch post_plan on xy(post_top) { post = repeat(groove(), at: [[0, post_y]]) }
+  short_groove = cut(post_plan, depth: post_top + 1)
+
+  // Notches beside each groove's open end. The join keys' springy ends click into them, and rest there unbent.
+  let key_in = 1
+  sketch key_catch_plan on yz(1.9) {
+    side = polygon([[-4.95, neck - 0.5], [-4.95, neck], [-5.9, neck + 0.95], [-7.2, neck + 0.95], [-10.6, neck], [-10.6, neck - 0.5]])
+    foot = polygon([[neck - 0.5, 4.95], [neck, 4.95], [neck + 0.95, 5.9], [neck + 0.95, 7.2], [neck, 10.6], [neck - 0.5, 10.6]])
+    outline = repeat(side + mirror(side, across: x), at: [[width / 2 - key_in, groove_low], [width / 2 - key_in, groove_high]]) + repeat(foot + mirror(foot, across: y), at: [[post_y, 0.8]])
+  }
+  key_catches = cut(key_catch_plan, depth: 2.9)
+
+  // Tray slots: open at the front (-Y), stop 6 mm short of the back edge.
+  let slot_x = thick - slot_d
+  sketch slot_plan on xz(3.5) { slots = repeat(polygon([[thick + 1, 0], [thick + 1, slot_h], [slot_x, slot_h], [slot_x, -hook], [slot_x + 1, -hook], [slot_x + 1 + hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * step], count: rungs)) }
+  shelf_slots = cut(slot_plan, both: true, depth: width - 5)
+  // Funnel: each slot is 1 mm deeper at its mouth, over the last 12 mm. Behind it, a small notch catches the click finger of a tray or drawer.
+  sketch funnel_plan on xy(first_rung + slot_h) {
+    mouth = polygon([[slot_x, 12 - width / 2], [slot_x, -width / 2 - 1], [slot_x - 1, -width / 2 - 1]])
+    notch = polygon([[slot_x + 0.5, click_y - 1.55], [slot_x, click_y - 1.55], [slot_x - 1.2, click_y - 0.35], [slot_x - 1.2, click_y + 0.35], [slot_x, click_y + 1.55], [slot_x + 0.5, click_y + 1.55]])
+    outline = mouth + notch
+  }
+  funnel = cut(funnel_plan, depth: slot_h)
+  funnels = repeat(funnel, count: rungs, by: [0, 0, step])
+  // Small flare on each slot ceiling at the mouth.
+  sketch flare_plan on yz(thick + 1) { flares = repeat(polygon([[8 - width / 2, 0], [-width / 2 - 1, 0], [-width / 2 - 1, 0.65]]), at: row(from: [0, first_rung + slot_h], to: [0, first_rung + slot_h + (rungs - 1) * step], count: rungs)) }
+  mouth_flare = cut(flare_plan, depth: slot_d + 0.4)
+
+  // Three shallow lanes between the slots, for the nubs on a drawer's sides. Their closed front ends stop the drawer 150 mm out.
+  // why: every second gap, so a shelf raised by one or more leg risers has a lane at the same height above the desk. The lowest one is only used on top of two risers.
+  let lane_d = 2.2
+  let lane_half = 1.9
+  let lane_back = 78
+  let lane_up = slot_h + (step - slot_h) / 2
+  let stop_run = 186.3
+  let stop_y = width / 2 - 6 - stop_run
+  sketch lane_plan on yz(thick) { lanes = repeat(rect(lane_back - stop_y, 2 * lane_half, center: [(lane_back + stop_y) / 2, first_rung + lane_up - step]), at: [[0, 0], [0, 2 * step], [0, 4 * step]]) }
+  stop_lanes = cut(lane_plan, depth: lane_d)
+
+  // Three slots down from the top edge, each between two dowels, for the wedges that lock them. A strip is left at the inside face, so a wedge can't leave with its dowel.
+  let lock_half = 8.6
+  // why: a wedge drops up to 4.3 mm further between two thin dowels, and a screwdriver has to fit under it.
+  let lock_low = 12.7
+  let lock_high = 6.5
+  let lock_skin = 3.2
+  let lock_places = row(from: [-2 * pitch, socket_z], to: [2 * pitch, socket_z], count: 3)
+  sketch lock_plan on yz(thick - lock_skin) { slots = repeat(rect(2 * lock_half, lock_low + 30, center: [0, 15 - lock_low / 2]), at: lock_places) }
+  lock_slots = cut(lock_plan, depth: thick - 2 * lock_skin)
+  // why: open below the strip, where it would hang in the air as it prints. To take a wedge out, push it up from here with a flat screwdriver.
+  sketch window_plan on yz(thick + 1) { windows = repeat(rect(2 * lock_half, lock_low + lock_high, center: [0, (lock_high - lock_low) / 2]), at: lock_places) }
+  lock_windows = cut(window_plan, depth: lock_skin + 1.1)
+  // A ramp beside each slot, so a flat screwdriver can lift the wedge out.
+  sketch pry_plan on yz(thick / 2) { ramps = repeat(polygon([[lock_half - 0.5, 11], [lock_half, 11], [lock_half + 4, 20], [lock_half - 0.5, 20]]), at: lock_places) }
+  pry_ramps = cut(pry_plan, both: true, depth: 9)
+
+  // Three pockets under the leg take the pegs of a leg riser.
+  // why: 7.5 mm wide, which leaves 1.8 mm of wall beside the lowest tray slot.
+  let peg_y = 45
+  let pocket_h = 9.6
+  let pocket_w = 7.5
+  let pocket_l = 36.8
+  sketch pocket_plan on body.bottom { pockets = repeat(rect(pocket_w, pocket_l, center: [thick / 2, 0]), at: row(from: [0, -peg_y], to: [0, peg_y], count: 3)) }
+  riser_pockets = cut(pocket_plan, depth: pocket_h)
+  // A recess in both ends of each pocket, where a peg's springy arm clicks in.
+  let catch_low = 5.2
+  let catch_d = 1.2
+  // why: a steep edge, so a raised shelf can be lifted with a full drawer in its risers.
+  let catch_run = 0.7
+  sketch peg_catch_plan on yz((thick + pocket_w) / 2) {
+    one = polygon([[pocket_l / 2 - 0.5, catch_low], [pocket_l / 2, catch_low], [pocket_l / 2 + catch_d, catch_low + catch_run], [pocket_l / 2 + catch_d, 9.05], [pocket_l / 2 - 0.5, 9.05]])
+    catches = repeat(one + mirror(one, across: y), at: row(from: [-peg_y, 0], to: [peg_y, 0], count: 3))
+  }
+  peg_catches = cut(peg_catch_plan, depth: pocket_w)
+  // Shallow seats for two 10 mm stick-on rubber feet.
+  foot_seats = hole(body.bottom, at: [[thick / 2, -75], [thick / 2, 75]], d: 10.4, depth: 1.2)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seats = axis(centres, at: sockets.floor)
+  // The way an end cover slides on.
+  frame cover_way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  // Where the join keys' outer ends sit.
+  frame key_low = place(origin: [0, width / 2 - key_in, groove_low], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_high = place(origin: [0, width / 2 - key_in, groove_high], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_front = place(origin: [0, post_y, 0.8], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_1 = place(origin: [thick / 2, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_2 = place(origin: [thick / 2, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_3 = place(origin: [thick / 2, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  // Lies flat on its outer face, so the sockets print upright.
+  frame print_bed = place(body.left, at: [0, 50])
+}

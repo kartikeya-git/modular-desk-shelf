@@ -1,0 +1,47 @@
+{
+ "title": "Riser peg, shelf lifted",
+ "format": "3.156",
+ "target": 2,
+ "body": "pegs[0]",
+ "inputs": [
+  "end_riser.grams",
+  "(3 kg as mass)"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dyko4f82166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,17,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,1 bvlgv,1,0 ci4er,74,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,76,0 lvct4,1,0 m06qf,6,0 mkdce,1,0 mlwgt,1,0 noimb,1,0 ns457,1,0 oo4rb,1,0 p61gr,1,0 qua0v,2,0 r889p,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,1,0 wpbi4,1,0 x5w2k,6,0 x66k5,1,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;axwbs:contact=-3.55,3.55,-3.55,3.55 -19.2,19.2,-19.2,19.2 -9.2,9.2,-9.2,0;axwbs:material=PLA;end_riser.grams=47.67025;(3 kg as mass)=3000;axwbs:layout=4250,0,0,45,-10.2,7.1,38.4,18.4;making=iyvxux;weighed=1g8fqk9,1hr0dbv;#=kd044j",
+  "touches": "0=1;0:axwbs=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dyko4f82166136261;axis=z;solid=2058647853;strength=1369321830;up=[0,0,1];asked=716100439;seconds=4",
+  "edges": "x43n1i=z -8.4~-1 -8.4~8.4 near max0:-5.3 min1:5.3|peg flat [0,-0.5,0.87] from [-3.55,-19.2,-5.85] to [3.55,-18.25,-5.3] 0t7z-lpm3-116-@mu30|peg flat [0,0.5,-0.87] from [-3.55,18.25,5.3] to [3.55,19.2,5.85] 0t7z-lpm3-116-@y3gx"
+ },
+ "partBox": [
+  [-3.55,-19.2,-9.2],
+  [3.55,19.2,9.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "Lower pocket",
+   "faces": [
+    "peg flat [1,0,0] from [3.55,-19.2,-8.4] to [3.55,19.2,8.4] 0t7z-lpm3-86-@h6d8",
+    "peg flat [-1,0,0] from [-3.55,-19.2,-8.4] to [-3.55,19.2,8.4] 0t7z-lpm3-86-@pshx"
+   ],
+   "between": {
+    "z": [-8.4,-1]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Full drawers hang on it",
+   "faces": [
+    "peg flat [0,0.5,-0.87] from [-3.55,18.25,5.3] to [3.55,19.2,5.85] 0t7z-lpm3-116-@y3gx"
+   ],
+   "newtons": [0,-2.6,11],
+   "supports": false
+  }
+ ]
+}

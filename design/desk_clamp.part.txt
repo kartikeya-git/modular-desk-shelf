@@ -1,0 +1,35 @@
+partdown 2
+part "Desk clamp" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  // rough: a common desk. Measure yours.
+  param desk: length = 25 in 12..45 "Desk thickness"
+  param wide: length = 30 in 24..40 "Width"
+  let zd = leg.height - 8 - (leg.dowel_d + leg.clearance) / 2
+  let jaw = desk + 10
+  let r = leg.dowel_d / 2 + 0.4
+  // The dowel is 21.6 in from the back of the legs, which stand at the desk's edge.
+  let edge = leg.width / 2 - 2.5 * leg.pitch + 1.5
+
+  // Hooks over the rear dowel and reaches down round the desk's edge. z = 0 is the desk top, and y = 0 the dowel.
+  sketch side_view on yz {
+    body = polygon([[-r - 9, zd - 4], [edge, zd - 4], [edge, -jaw], [-14, -jaw], [-14, -jaw - 14], [edge + 14, -jaw - 14], [edge + 14, leg.height], [-r - 9, leg.height]], corner: [2, 7, 6, 2, 3, 12, 14, 8])
+    outline = body - circle(r: r, center: [0, zd]) - rect(2 * r, 20, center: [0, zd - 10])
+  }
+  clamp = extrude(side_view, wide, both: true)
+  soft_edges = chamfer(edges(clamp.start + clamp.end, clamp.sides), 0.8)
+  // An M6 nut drops in from above, so the screw's push seats it.
+  sketch nut_plan on xy(-jaw) { nut = ngon(6, across: 10.3) }
+  nut_pocket = cut(nut_plan, depth: 5.6)
+  sketch screw_plan on xy(-jaw + 1) { screw = circle(d: 6.6) }
+  screw_hole = cut(screw_plan, depth: 20)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame screw_axis = place(origin: [0, 0, -jaw - 14], z: [0, 0, -1])
+  // why: on its side, the layers run round the hook and the jaw.
+  frame print_bed = place(clamp.start, at: [0, 0])
+}

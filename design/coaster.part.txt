@@ -1,0 +1,16 @@
+partdown 2
+part "Coaster" {
+  material "PLA"
+  color "#c56b4a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param inside_d: length = 95 in 80..100 "Inside diameter"
+  param rim_h: length = 4 in 3..8 "Rim above the floor"
+  // why: one shared body, so all three keep the same cork seat and keyway.
+  use holder = part("drink_body.part", inside_d: inside_d, rim_h: rim_h)
+  dish = import(holder)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,73 @@
+partdown 2
+part "Top cover" {
+  material "PLA"
+  color "#d9c29a"
+  made by print(walls: 4, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  param bay: length = 152.4 in 80..300 "Gap between the legs"
+  param height: length = 115.5 in 100..150 "Leg height"
+  param skin: length = 2.0 in 1.6..4 "Skin thickness"
+  // rough: how hard the fingers press is worked out, not tried yet.
+  param grip: length = 0.35 in 0..0.6 "Squeeze on the dowels"
+
+  // A thin skin, level with the legs, on ribs that rest on all six dowels.
+  let length = bay - 0.5
+  let r = leg.dowel_d / 2
+  let socket_z = height - 8 - (leg.dowel_d + leg.clearance) / 2
+  // why: the hollows are flatter than the dowels, so the ribs bear on the dowels' tops, on a thicker dowel too. One at the thick end of the range lifts the cover about 0.4 mm.
+  let bore_r = r + 1
+  let bore_z = socket_z - 1
+
+  // Same rounded outline as the legs, so the tops run flush. It ends level with the fingers' tips, so they don't show from the front.
+  let under = height - skin
+  let hollow = formula(is: rect(leg.width - 2 * skin, 2 * under, corner: leg.corner_r - skin))
+  let above = formula(low, is: rect(leg.width + 10, 100, center: [0, low + 50]))
+  sketch skin_plan on yz { outline = (rect(leg.width, height, center: [0, height / 2], corner: leg.corner_r) - hollow()) & above(socket_z - 4.4) }
+  shell = extrude(skin_plan, length)
+
+  // Ribs across the dowels.
+  let rib = 2.4
+  let bays = floor(length / 21.7 + 0.5)
+  let step = (length - rib) / bays
+  // why: no rib low down in the front and rear gaps, so a back plate can snap in below the cover, whichever way round it is.
+  sketch rib_plan on yz {
+    gap = rect(leg.pitch, 40, center: [2 * leg.pitch, socket_z + 10.8 - 20])
+    outline = (hollow() & above(socket_z + 7)) - gap - mirror(gap, across: y) - repeat(circle(r: bore_r), at: row(from: [-2.5 * leg.pitch, bore_z], to: [2.5 * leg.pitch, bore_z], count: 6))
+  }
+  first_rib = extrude(rib_plan, rib)
+  ribs = repeat(first_rib, count: bays + 1, by: [step, 0, 0])
+
+  // Springy fingers hang from the skin and squeeze every dowel from one side, so the cover sits tight and can't rattle.
+  // why: wood and prints vary by more than a rigid tight fit allows. They press just below the dowels' middle, so they also pull the cover down.
+  let wide = step - rib - 3
+  let bite = r - 0.22 - grip
+  let finger = formula(t, is: polygon([[r + 0.6, under + 0.5], [r + 0.2, socket_z + 1.5], [bite, socket_z - 2.2], [r + 0.6, socket_z - 4.2], [r + 0.6 + t / 2, socket_z - 4.2], [bite + t, socket_z - 2.2], [r + 0.2 + t, socket_z + 1.5], [r + 0.6 + t, under + 0.5]]))
+  sketch finger_plan on yz(rib + 1.5) {
+    // why: the outer ones are thinner, since they are shorter and span the whole cover, where print errors add up.
+    outer = repeat(finger(1.2), at: [[2.5 * leg.pitch, 0]]) & rect(leg.width - skin, 2 * height - skin, corner: leg.corner_r - skin / 2)
+    right = repeat(finger(1.6), at: [[-1.5 * leg.pitch, 0], [0.5 * leg.pitch, 0]]) + outer
+    outline = right + mirror(right, across: y)
+  }
+  fingers = extrude(finger_plan, wide)
+  more_fingers = repeat(fingers, count: 3, by: [floor((bays - 1) / 2) * step, 0, 0])
+
+  // A small notch at each end of the gaps beside the middle dowels. They take the Gridfinity top's clips, and a flat screwdriver to lift the cover off.
+  let clip_y = leg.pitch
+  let notch_x = 2.8
+  let notch_w = 9.6
+  sketch boss_plan on yz { bosses = repeat(rect(notch_w + 6, 13.4 - skin / 2, center: [0, height - skin / 2 - (13.4 - skin / 2) / 2]), at: [[-clip_y, 0], [clip_y, 0]]) - repeat(circle(r: bore_r), at: row(from: [-1.5 * leg.pitch, bore_z], to: [1.5 * leg.pitch, bore_z], count: 4)) }
+  near_boss = extrude(boss_plan, notch_x + 2.4)
+  far_boss = mirror(near_boss, across: yz(length / 2))
+  sketch notch_plan on yz(notch_x) {
+    one = polygon([[-notch_w / 2, height + 1], [-notch_w / 2, height - 5.6], [-notch_w / 2 - 0.7, height - 6.3], [-notch_w / 2 - 0.7, height - 10.6], [notch_w / 2 + 0.7, height - 10.6], [notch_w / 2 + 0.7, height - 6.3], [notch_w / 2, height - 5.6], [notch_w / 2, height + 1]])
+    notches = repeat(one, at: [[-clip_y, 0], [clip_y, 0]])
+  }
+  near_notches = cut(notch_plan, depth: notch_x + 1)
+  far_notches = mirror(near_notches, across: yz(length / 2))
+
+  frame clips = place(origin: [notch_x / 2, -clip_y, height], z: [0, 0, 1], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(shell.top, at: [length / 2, 0])
+}

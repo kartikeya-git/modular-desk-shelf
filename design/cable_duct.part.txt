@@ -1,0 +1,42 @@
+partdown 2
+part "Cable duct" {
+  material "PLA"
+  color "#7f97ad"
+  made by print(walls: 4, infill: 60)
+
+  param length: length = 120 in 60..180 "Length"
+  param slit: length = 5 in 3..8 "Opening for cables"
+  use leg = part("end_leg.part")
+
+  // A channel that hangs on a leg by two tabs in neighbouring tray slots. X = 0 is the leg's face.
+  sketch end_view on xz {
+    box = rect(20, 16, center: [-10.6, 5], corner: 2.5)
+    inside = rect(16, 12, center: [-10.6, 5], corner: 1.5)
+    opening = rect(slit, 6, center: [-12.6, 13])
+    tabs = repeat(polygon([[-2, 0], [2.4, 0], [3.1, 0.1 - leg.hook], [leg.slot_d - 0.6, 0.1 - leg.hook], [leg.slot_d - 0.6, leg.slot_h - 0.5], [-2, leg.slot_h - 0.5]]), at: [[0, 0], [0, leg.step]])
+    outline = box - inside - opening + tabs
+  }
+  duct = extrude(end_view, length, both: true)
+  // Tapered noses, so the tabs find the slots from either end.
+  sketch nose_plan on xy(20) {
+    nose = polygon([[1, length / 2 + 1], [4.4, length / 2 + 1], [4.4, length / 2 - 4], [3.4, length / 2 - 4], [1, length / 2]])
+    outline = nose + mirror(nose, across: x)
+  }
+  noses = cut(nose_plan)
+
+  // Near its front end, a slit frees a springy finger in each tab. Its nub clicks into the leg's notch, so the duct can't slide along. For a leg on the other side, print it mirrored.
+  let nub_y = 8 - length / 2
+  let tip = leg.slot_d - 0.6
+  sketch nub_plan on xy(leg.slot_h - 0.5) { nub = polygon([[tip - 0.4, nub_y - 2], [tip + 1.6, nub_y - 0.2], [tip + 1.6, nub_y + 0.2], [tip - 0.4, nub_y + 2]]) }
+  nub_low = extrude(nub_plan, leg.slot_h - 1, down: true)
+  nub_high = repeat(nub_low, count: 2, by: [0, 0, leg.step])
+  sketch finger_plan on xy(20) { slit = slot(from: [0.7, -length / 2 - 3], to: [0.7, nub_y + 24], width: 1.6) }
+  fingers = cut(finger_plan)
+  // why: a hook on a finger would catch on the slot's ledge and stop it from bending.
+  sketch unhook_plan on xy { strip = rect(6, 28 + length / 2 + nub_y, center: [4, (nub_y + 26 - length / 2 - 2) / 2]) }
+  unhook_low = cut(unhook_plan, depth: 1.5)
+  unhook_high = repeat(unhook_low, count: 2, by: [0, 0, leg.step])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(duct.end, at: [0, 0])
+}

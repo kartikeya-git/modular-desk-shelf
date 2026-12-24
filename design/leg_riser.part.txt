@@ -1,0 +1,60 @@
+partdown 2
+part "Leg riser, end" {
+  material "PLA"
+  color "#c9a06a"
+  made by print(walls: 4, infill: 40)
+
+  use leg = part("end_leg.part")
+  param steps: count = 2 in 2..6 "Height, in tray slot steps"
+  // why: a whole number of slot steps, so a raised shelf has slots at the same spacing down to 4 mm above the desk, and the drawer can always sit there.
+  let lift = steps * leg.step
+  let thick = leg.thick
+  let width = leg.width
+
+  // A slice of the end leg, so the load passes straight down through it. Stack as many as needed.
+  sketch outline_plan on yz { outline = rect(width, lift, center: [0, lift / 2]) }
+  body = extrude(outline_plan, thick)
+  outer_bevel = chamfer(edges(body.start, body.sides), 1.2)
+  inner_bevel = chamfer(edges(body.end, body.sides), 0.8)
+  // Tray slots like the leg's: open at the front (-Y), stop 6 mm short of the back edge.
+  let slot_x = thick - leg.slot_d
+  sketch slot_plan on xz(3.5) { slots = repeat(polygon([[thick + 1, 0], [thick + 1, leg.slot_h], [slot_x, leg.slot_h], [slot_x, -leg.hook], [slot_x + 1, -leg.hook], [slot_x + 1 + leg.hook, 0]]), at: row(from: [0, leg.first_rung], to: [0, leg.first_rung + (steps - 1) * leg.step], count: steps)) }
+  shelf_slots = cut(slot_plan, both: true, depth: width - 5)
+  // Funnel at each slot's mouth, and the notch that catches the click finger of a tray or drawer.
+  sketch funnel_plan on xy(leg.first_rung + leg.slot_h) {
+    mouth = polygon([[slot_x, 12 - width / 2], [slot_x, -width / 2 - 1], [slot_x - 1, -width / 2 - 1]])
+    notch = polygon([[slot_x + 0.5, leg.click_y - 1.55], [slot_x, leg.click_y - 1.55], [slot_x - 1.2, leg.click_y - 0.35], [slot_x - 1.2, leg.click_y + 0.35], [slot_x, leg.click_y + 1.55], [slot_x + 0.5, leg.click_y + 1.55]])
+    outline = mouth + notch
+  }
+  funnel = cut(funnel_plan, depth: leg.slot_h)
+  funnels = repeat(funnel, count: steps, by: [0, 0, leg.step])
+
+  // The leg's lanes that stop a drawer. The top one runs on into the leg above.
+  let last_lane = lift
+  sketch lane_plan on yz(thick) { lanes = repeat(rect(leg.lane_back - leg.stop_y, 2 * leg.lane_half, center: [(leg.lane_back + leg.stop_y) / 2, leg.first_rung + leg.lane_up - leg.step]), at: [[0, 0], [0, min(2 * leg.step, last_lane)], [0, last_lane]]) }
+  stop_lanes = cut(lane_plan, depth: leg.lane_d)
+
+  // The leg's three pockets, at the top and at the bottom. Loose pegs join each riser to the leg or riser above it.
+  sketch pocket_plan on body.bottom { pockets = repeat(rect(leg.pocket_w, leg.pocket_l, center: [thick / 2, 0]), at: row(from: [0, -leg.peg_y], to: [0, leg.peg_y], count: 3)) }
+  low_pockets = cut(pocket_plan, depth: leg.pocket_h)
+  sketch top_pocket_plan on body.top { pockets = repeat(rect(leg.pocket_w, leg.pocket_l, center: [thick / 2, 0]), at: row(from: [0, -leg.peg_y], to: [0, leg.peg_y], count: 3)) }
+  top_pockets = cut(top_pocket_plan, depth: leg.pocket_h)
+  // Recesses in the pockets' ends, where the pegs' springy arms click in.
+  sketch peg_catch_plan on yz((thick + leg.pocket_w) / 2) {
+    low = polygon([[leg.pocket_l / 2 - 0.5, leg.catch_low], [leg.pocket_l / 2, leg.catch_low], [leg.pocket_l / 2 + leg.catch_d, leg.catch_low + leg.catch_run], [leg.pocket_l / 2 + leg.catch_d, 9.05], [leg.pocket_l / 2 - 0.5, 9.05]])
+    high = polygon([[leg.pocket_l / 2 - 0.5, lift - leg.catch_low], [leg.pocket_l / 2, lift - leg.catch_low], [leg.pocket_l / 2 + leg.catch_d, lift - leg.catch_low - leg.catch_run], [leg.pocket_l / 2 + leg.catch_d, lift - 9.05], [leg.pocket_l / 2 - 0.5, lift - 9.05]])
+    end = low + high
+    catches = repeat(end + mirror(end, across: y), at: row(from: [-leg.peg_y, 0], to: [leg.peg_y, 0], count: 3))
+  }
+  peg_catches = cut(peg_catch_plan, depth: leg.pocket_w)
+  // The same seats for rubber feet as the leg's.
+  foot_seats = hole(body.bottom, at: [[thick / 2, -75], [thick / 2, 75]], d: 10.4, depth: 1.2)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame top_seat = place(origin: [0, 0, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_1 = place(origin: [thick / 2, -leg.peg_y, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_2 = place(origin: [thick / 2, 0, lift], z: [0, 0, 1], x: [0, 1, 0])
+  frame peg_3 = place(origin: [thick / 2, leg.peg_y, lift], z: [0, 0, 1], x: [0, 1, 0])
+  // Lies flat on its outer face, like the leg.
+  frame print_bed = place(body.left, at: [0, lift / 2])
+}

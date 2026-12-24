@@ -1,0 +1,19 @@
+partdown 2
+part "Name board, Joining dowels" {
+  color "#e9ecef"
+  bought
+  designation ""
+
+  // Only names the items in the layout. Nothing to print or buy.
+  sketch plate_plan on xy(-1.4) { outline = rect(642, 172, center: [321, 86], corner: 6) }
+  plate = extrude(plate_plan, 1)
+  sketch word_plan on xy(-0.5) {
+    t1 = text("Joining dowels, only where no leg can stand", height: 16, at: [14, 10], stroke: 2.56, align: left)
+    t2 = text("52 Dowel joiner, with its two wedges (53)", height: 9.5, at: [195, 40], stroke: 1.52, align: center)
+    t3 = text("Going in, seen from below", height: 9.5, at: [520, 40], stroke: 1.52, align: center)
+  }
+  words = extrude(word_plan, 0.4)
+  color words.top "#23303a"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

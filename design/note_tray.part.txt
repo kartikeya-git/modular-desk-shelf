@@ -1,0 +1,37 @@
+partdown 2
+part "Sticky note tray" {
+  material "PLA"
+  color "#d9c26a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param note: length = 76 in 50..102 "Note size"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let inside = note + 3
+  let outside = inside + 6
+  let floor_z = kz + 2.4
+  let top = floor_z + 12
+
+  // Square tray with a thick floor that hides the keyway.
+  sketch block_plan on xy { outline = rect(outside, outside, corner: 8) }
+  block = extrude(block_plan, top)
+  soft_rim = fillet(edges(block.top, block.sides), 1.2)
+  sketch pocket_plan on xy(top) { pocket = rect(inside, inside, corner: 5) }
+  pocket = cut(pocket_plan, depth: top - floor_z)
+  // A dip at the front to lift a note out.
+  sketch dip_plan on xz { dip = rect(34, 40, center: [0, floor_z + 20], corner: 8) }
+  dip = cut(dip_plan, depth: outside)
+  // Two grooves round the outside.
+  sketch groove_plan on xy(6.2) { ring = rect(outside + 2, outside + 2) - rect(outside - 1.6, outside - 1.6, corner: 7.2) }
+  groove = cut(groove_plan, depth: 1.6)
+  upper_groove = repeat(groove, count: 2, by: [0, 0, 6.8])
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(outside / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: outside / 2 + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

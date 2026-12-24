@@ -1,0 +1,51 @@
+partdown 2
+part "Phone and tablet holder" {
+  material "PLA"
+  color "#8f6f8f"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wide: length = 100 in 70..180 "Width"
+  param gap: length = 14 in 9..22 "Room for the device and its case"
+  param tilt: angle = 70 in 55..78 "Tilt from level"
+  param back_h: length = 100 in 70..150 "Back height"
+  param raise: length = 40 in 34..60 "Height above the dowels"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let thick = 7
+  let lip = 13
+  let y_seat = -18
+  let down = (raise - 2 - thick * cos(tilt)) / sin(tilt)
+  let ny = -sin(tilt)
+  let nz = cos(tilt)
+  let uy = cos(tilt)
+  let uz = sin(tilt)
+  let lip_y = y_seat + ny * (gap + 4) - uy * 3
+  let lip_z = raise + nz * (gap + 4) - uz * 3
+
+  // Foot that rests on the dowels.
+  sketch foot_plan on xy { outline = rect(wide, 76, corner: 8) }
+  foot = extrude(foot_plan, 11)
+  soft_foot = fillet(edges(foot.top, foot.sides), 1.2)
+  // Leaning back. The front is toward -Y.
+  frame face = place(origin: [0, y_seat, raise], z: [0, ny, nz], x: [1, 0, 0])
+  sketch back_plan on face { outline = rect(wide, back_h + down, center: [0, (back_h - down) / 2], corner: [0, 0, 14, 14]) }
+  back = extrude(back_plan, thick, down: true)
+  // Ledge and lip, sloped underneath so they print without support.
+  sketch ledge_plan on yz { ledge = polygon([[y_seat - ny * 3, raise - nz * 3], [y_seat + ny * gap, raise + nz * gap], [y_seat + ny * gap + uy * lip, raise + nz * gap + uz * lip], [y_seat + ny * (gap + 4) + uy * lip, raise + nz * (gap + 4) + uz * lip], [lip_y, lip_z], [lip_y + gap + 4, lip_z - gap - 4]]) }
+  ledge = extrude(ledge_plan, wide, both: true)
+  // Gap for a charging plug and its cable.
+  sketch plug_plan on yz { room = polygon([[y_seat - (raise - 11.5) / tan(tilt) - 0.6, 11.5], [-90, 11.5], [-90, raise + 30], [y_seat + 30 / tan(tilt) - 0.6, raise + 30]]) }
+  plug_gap = cut(plug_plan, both: true, depth: 16)
+  // Grooves at the legs' spacing.
+  sketch groove_plan on face { grooves = repeat(slot(from: [-wide / 2 + 18, 0], to: [wide / 2 - 18, 0], width: 1.6), at: row(from: [0, back_h - 44], to: [0, back_h - 44 + 4 * 6.8], count: 5)) }
+  grooves = cut(groove_plan, depth: 0.8)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(wide / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

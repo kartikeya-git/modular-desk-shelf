@@ -1,0 +1,534 @@
+{
+ "cfg": {
+  "T": 19.049999999999997,
+  "W": 208.27999999999997,
+  "H": 85.344,
+  "G": 152.39999999999998,
+  "depth": 8.5,
+  "bore": 22.3,
+  "dowel": 22,
+  "socket_z": 66.19399999999999,
+  "ys": [
+   -82.5,
+   -49.5,
+   -16.5,
+   16.5,
+   49.5,
+   82.5
+  ],
+  "cover_L": 151.89999999999998,
+  "cover_x": 95.24999999999999,
+  "cover_cut": 22.5,
+  "end_gap": 0.25,
+  "chamfer": 0.6,
+  "top": 85.344
+ },
+ "phase1": [
+  {
+   "D": 21.6,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.5,
+   "endTilt": 0,
+   "result": "SEATED",
+   "steps": 108
+  },
+  {
+   "D": 21.8,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.46,
+   "endTilt": 0.22,
+   "result": "SEATED",
+   "steps": 51
+  },
+  {
+   "D": 22,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.42,
+   "endTilt": 0.2,
+   "result": "SEATED",
+   "steps": 50
+  },
+  {
+   "D": 22.1,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.39,
+   "endTilt": 0,
+   "result": "SEATED",
+   "steps": 68
+  },
+  {
+   "D": 22.2,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.3,
+   "endTilt": 0.31,
+   "result": "JAMMED",
+   "steps": 445
+  },
+  {
+   "D": 22.3,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.57,
+   "endTilt": 0.66,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.4,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.4,
+   "endTilt": 0.52,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.5,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.64,
+   "endTilt": 0.83,
+   "result": "SEATED",
+   "steps": 900
+  }
+ ],
+ "phase2": [
+  {
+   "D": 22,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.07,
+   "result": "SEATED",
+   "steps": 54
+  },
+  {
+   "D": 22,
+   "miss": 0,
+   "tiltDeg": 1,
+   "depth": 8.43,
+   "endTilt": 0.03,
+   "result": "SEATED",
+   "steps": 81
+  },
+  {
+   "D": 22,
+   "miss": 0,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.07,
+   "result": "SEATED",
+   "steps": 67
+  },
+  {
+   "D": 22,
+   "miss": 0,
+   "tiltDeg": 4,
+   "depth": 8.43,
+   "endTilt": 0.07,
+   "result": "SEATED",
+   "steps": 73
+  },
+  {
+   "D": 22,
+   "miss": 0.5,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.11,
+   "result": "SEATED",
+   "steps": 57
+  },
+  {
+   "D": 22,
+   "miss": 0.5,
+   "tiltDeg": 1,
+   "depth": 8.43,
+   "endTilt": 0.08,
+   "result": "SEATED",
+   "steps": 57
+  },
+  {
+   "D": 22,
+   "miss": 0.5,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.1,
+   "result": "SEATED",
+   "steps": 70
+  },
+  {
+   "D": 22,
+   "miss": 0.5,
+   "tiltDeg": 4,
+   "depth": 8.43,
+   "endTilt": 0.06,
+   "result": "SEATED",
+   "steps": 60
+  },
+  {
+   "D": 22,
+   "miss": 0.75,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0,
+   "result": "SEATED",
+   "steps": 103
+  },
+  {
+   "D": 22,
+   "miss": 0.75,
+   "tiltDeg": 1,
+   "depth": 8.43,
+   "endTilt": 0.03,
+   "result": "SEATED",
+   "steps": 102
+  },
+  {
+   "D": 22,
+   "miss": 0.75,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.06,
+   "result": "SEATED",
+   "steps": 72
+  },
+  {
+   "D": 22,
+   "miss": 0.75,
+   "tiltDeg": 4,
+   "depth": -10.99,
+   "endTilt": 90,
+   "result": "stuck on face",
+   "steps": 116
+  },
+  {
+   "D": 22,
+   "miss": 1,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.02,
+   "result": "SEATED",
+   "steps": 70
+  },
+  {
+   "D": 22,
+   "miss": 1,
+   "tiltDeg": 1,
+   "depth": 8.43,
+   "endTilt": 0.03,
+   "result": "SEATED",
+   "steps": 104
+  },
+  {
+   "D": 22,
+   "miss": 1,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.05,
+   "result": "SEATED",
+   "steps": 101
+  },
+  {
+   "D": 22,
+   "miss": 1,
+   "tiltDeg": 4,
+   "depth": 8.43,
+   "endTilt": 0.09,
+   "result": "SEATED",
+   "steps": 70
+  },
+  {
+   "D": 22,
+   "miss": 1.5,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.04,
+   "result": "SEATED",
+   "steps": 77
+  },
+  {
+   "D": 22,
+   "miss": 1.5,
+   "tiltDeg": 1,
+   "depth": -10.98,
+   "endTilt": 90,
+   "result": "stuck on face",
+   "steps": 106
+  },
+  {
+   "D": 22,
+   "miss": 1.5,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.05,
+   "result": "SEATED",
+   "steps": 74
+  },
+  {
+   "D": 22,
+   "miss": 1.5,
+   "tiltDeg": 4,
+   "depth": 3.19,
+   "endTilt": 7.52,
+   "result": "JAMMED",
+   "steps": 60
+  },
+  {
+   "D": 22,
+   "miss": 2,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.02,
+   "result": "SEATED",
+   "steps": 81
+  },
+  {
+   "D": 22,
+   "miss": 2,
+   "tiltDeg": 1,
+   "depth": 8.42,
+   "endTilt": 0,
+   "result": "SEATED",
+   "steps": 125
+  },
+  {
+   "D": 22,
+   "miss": 2,
+   "tiltDeg": 2,
+   "depth": 8.43,
+   "endTilt": 0.04,
+   "result": "SEATED",
+   "steps": 113
+  },
+  {
+   "D": 22,
+   "miss": 2,
+   "tiltDeg": 4,
+   "depth": -10.99,
+   "endTilt": 89.99,
+   "result": "stuck on face",
+   "steps": 129
+  },
+  {
+   "D": 22.2,
+   "miss": 0,
+   "tiltDeg": 0,
+   "depth": 8.31,
+   "endTilt": 0.3,
+   "result": "JAMMED",
+   "steps": 99
+  },
+  {
+   "D": 22.2,
+   "miss": 0,
+   "tiltDeg": 1,
+   "depth": 8.31,
+   "endTilt": 0.21,
+   "result": "JAMMED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 0,
+   "tiltDeg": 2,
+   "depth": 8.3,
+   "endTilt": 0.32,
+   "result": "JAMMED",
+   "steps": 175
+  },
+  {
+   "D": 22.2,
+   "miss": 0,
+   "tiltDeg": 4,
+   "depth": 8.31,
+   "endTilt": 0.22,
+   "result": "JAMMED",
+   "steps": 677
+  },
+  {
+   "D": 22.2,
+   "miss": 0.5,
+   "tiltDeg": 0,
+   "depth": 8.43,
+   "endTilt": 0.2,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 0.5,
+   "tiltDeg": 1,
+   "depth": 8.38,
+   "endTilt": 0.36,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 0.5,
+   "tiltDeg": 2,
+   "depth": -11.09,
+   "endTilt": 90,
+   "result": "stuck on face",
+   "steps": 114
+  },
+  {
+   "D": 22.2,
+   "miss": 0.5,
+   "tiltDeg": 4,
+   "depth": -11.08,
+   "endTilt": 89.99,
+   "result": "stuck on face",
+   "steps": 136
+  },
+  {
+   "D": 22.2,
+   "miss": 0.75,
+   "tiltDeg": 0,
+   "depth": 8.31,
+   "endTilt": 0.22,
+   "result": "JAMMED",
+   "steps": 203
+  },
+  {
+   "D": 22.2,
+   "miss": 0.75,
+   "tiltDeg": 1,
+   "depth": 3.25,
+   "endTilt": 3.2,
+   "result": "JAMMED",
+   "steps": 50
+  },
+  {
+   "D": 22.2,
+   "miss": 0.75,
+   "tiltDeg": 2,
+   "depth": 8.31,
+   "endTilt": 0.34,
+   "result": "JAMMED",
+   "steps": 406
+  },
+  {
+   "D": 22.2,
+   "miss": 0.75,
+   "tiltDeg": 4,
+   "depth": -11.09,
+   "endTilt": 90,
+   "result": "stuck on face",
+   "steps": 110
+  },
+  {
+   "D": 22.2,
+   "miss": 1,
+   "tiltDeg": 0,
+   "depth": 3.13,
+   "endTilt": 3.12,
+   "result": "JAMMED",
+   "steps": 85
+  },
+  {
+   "D": 22.2,
+   "miss": 1,
+   "tiltDeg": 1,
+   "depth": 3.72,
+   "endTilt": 2.33,
+   "result": "JAMMED",
+   "steps": 96
+  },
+  {
+   "D": 22.2,
+   "miss": 1,
+   "tiltDeg": 2,
+   "depth": 8.45,
+   "endTilt": 0.24,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 1,
+   "tiltDeg": 4,
+   "depth": -11.09,
+   "endTilt": 89.99,
+   "result": "stuck on face",
+   "steps": 100
+  },
+  {
+   "D": 22.2,
+   "miss": 1.5,
+   "tiltDeg": 0,
+   "depth": 8.31,
+   "endTilt": 0.32,
+   "result": "JAMMED",
+   "steps": 262
+  },
+  {
+   "D": 22.2,
+   "miss": 1.5,
+   "tiltDeg": 1,
+   "depth": -11.08,
+   "endTilt": 89.99,
+   "result": "stuck on face",
+   "steps": 177
+  },
+  {
+   "D": 22.2,
+   "miss": 1.5,
+   "tiltDeg": 2,
+   "depth": 8.32,
+   "endTilt": 0.22,
+   "result": "JAMMED",
+   "steps": 369
+  },
+  {
+   "D": 22.2,
+   "miss": 1.5,
+   "tiltDeg": 4,
+   "depth": -11.08,
+   "endTilt": 89.99,
+   "result": "stuck on face",
+   "steps": 119
+  },
+  {
+   "D": 22.2,
+   "miss": 2,
+   "tiltDeg": 0,
+   "depth": 8.37,
+   "endTilt": 0.51,
+   "result": "JAMMED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 2,
+   "tiltDeg": 1,
+   "depth": 8.31,
+   "endTilt": 0.2,
+   "result": "JAMMED",
+   "steps": 463
+  },
+  {
+   "D": 22.2,
+   "miss": 2,
+   "tiltDeg": 2,
+   "depth": 8.44,
+   "endTilt": 0.16,
+   "result": "SEATED",
+   "steps": 900
+  },
+  {
+   "D": 22.2,
+   "miss": 2,
+   "tiltDeg": 4,
+   "depth": -11.08,
+   "endTilt": 89.98,
+   "result": "stuck on face",
+   "steps": 77
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+partdown 2
+part "Space-saving corner" {
+  material "PLA"
+  color "#c58b6a"
+  made by print(walls: 5, infill: 35)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  use cover = part("end_cover.part")
+  param bar: length = 16.3 in 14..26 "Depth of the new dowels' holes"
+  param bay: length = 152.4 in 100..250 "Gap to the next leg"
+  // Starts six new dowels at a right angle from the front two. X runs along the old dowels, and [0, 0] is the middle of the front one.
+  // why: room for two thick dowels, which stand 0.7 mm closer together. The round over the front dowel is 0.3 mm lower, so the top stays level with the legs.
+  let r = leg.dowel_d / 2 + leg.spread + 0.15
+  let top = 8 + (leg.dowel_d + leg.clearance) / 2
+  let low = -r - 6
+  // why: the new dowels stop just in front of the shelf's end leg, so the first of them can run right past it.
+  let gap = 0.56
+  let stop = 2.5 * leg.pitch - leg.width / 2 - gap
+  let front = stop - bar
+
+  // A bar with six holes, a saddle over the front dowel, and a hook that wraps the second one from the front.
+  sketch side_view on yz {
+    front_bar = polygon([[front, low], [-r + 0.01, low], [-r + 0.01, top], [front, top]], corner: [2, 2, 0, 7])
+    saddle = rect(leg.pitch + r + 0.5, top, center: [(leg.pitch - r - 0.5) / 2, top / 2])
+    hook = circle(r: r + 6, center: [leg.pitch, 0]) & rect(40, 60, center: [leg.pitch - 20, 0])
+    under = rect(2 * r, 40, center: [0, -20])
+    outline = front_bar + saddle + hook - under - circle(r: r, center: [0, -0.3]) - circle(r: r, center: [leg.pitch, 0])
+  }
+  body = extrude(side_view, leg.width, both: true)
+  // Cut away behind the holes at one end, so the bar passes in front of the shelf's end leg and its cover, and the new arm lines up with their outside.
+  // why: only at one end, since it prints standing on the other. This one goes at the shelf's left end. For the right end, mirror it in the slicer.
+  let past = leg.thick + cover.thick + 0.6
+  // It follows the leg's outline, round its top corner too, with the same small gap all the way. Its thin rim ends blunt, so it can't chip.
+  let bend = leg.corner_r + gap
+  let rim = 1.8
+  let rim_y = stop + bend - sqrt(bend * bend - (leg.corner_r - rim) * (leg.corner_r - rim))
+  sketch pass_plan on yz(past - leg.width / 2) {
+    round_leg = rect(200, top + gap + 60, center: [stop + 100, (top + gap - 60) / 2], corner: [0, 0, 0, bend])
+    outline = round_leg + rect(200, 90, center: [rim_y + 100, top + 1 - 45])
+  }
+  leg_cut = cut(pass_plan, depth: past + 1)
+  // The same soft edge as the end cover beside it.
+  end_edge = chamfer(edges(body.start, body.sides), 1.2)
+  // Holes for the new dowels, as roomy as the legs' sockets. Their pointed side is up as printed, so they need no support, and it is also the seat of every second dowel. The others have a leg's seat on the far side.
+  let peak = leg.room_r + 2
+  let k = leg.room_r * cos(45 deg)
+  let in_y = (leg.room_r - leg.dowel_d / 2) * 2 * cos(45 deg)
+  // The leg's socket outline: a round with a seat on one side. o is -1 for a seat toward the front, 1 toward the back.
+  let room = formula(o, is: circle(r: leg.room_r, center: [-o * leg.in_y, leg.in_z]) + polygon([[-o * leg.in_y, leg.in_z], [o * (cos(30 deg) * leg.room_r - leg.in_y), leg.in_z + 0.5 * leg.room_r], [o * (cos(30 deg) * leg.room_r + 0.5 * leg.far - leg.in_y), leg.in_z + 0.5 * leg.room_r - cos(30 deg) * leg.far], [o * (0.5 * leg.room_r + cos(30 deg) * leg.far - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r + 0.5 * leg.far], [o * (0.5 * leg.room_r - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r]]))
+  let point = formula(is: polygon([[-k, -k], [-peak, peak - 2 * k], [-peak, 2 * k - peak], [-k, k]]))
+  sketch hole_plan on xz(-front) {
+    holes = repeat(circle(r: leg.room_r) + point(), at: row(from: [in_y - 2.5 * leg.pitch, 0], to: [in_y + 1.5 * leg.pitch, 0], count: 3))
+    outline = holes + repeat(room(1), at: row(from: [-1.5 * leg.pitch, 0], to: [2.5 * leg.pitch, 0], count: 3)) + repeat(point(), at: row(from: [-1.5 * leg.pitch - leg.in_y, leg.in_z], to: [2.5 * leg.pitch - leg.in_y, leg.in_z], count: 3))
+  }
+  dowel_holes = cut(hole_plan, depth: bar)
+  lead_in = chamfer(edges(body.front, dowel_holes.walls), 0.6)
+
+  // Three wedge slots down from the top, each between two new dowels, like the legs'.
+  let lock_y = front + leg.lock_skin + 6.3
+  let lock_xs = row(from: [-2 * leg.pitch, 0], to: [2 * leg.pitch, 0], count: 3)
+  sketch lock_plan on xy(top + 1) { slots = repeat(rect(2 * leg.lock_half, 12.6, center: [0, lock_y]), at: lock_xs) }
+  lock_slots = cut(lock_plan, depth: top + 1 + leg.lock_low)
+  // A hole under each slot, to push the wedge out from below with a screwdriver.
+  sketch poke_plan on xy(low - 1) { holes = repeat(rect(6, 6), at: row(from: [-2 * leg.pitch, lock_y], to: [2 * leg.pitch, lock_y], count: 3)) }
+  poke_holes = cut(poke_plan, both: true, depth: 14)
+  sketch pry_plan on xz(-lock_y) { ramps = repeat(polygon([[0.5 - leg.lock_half, 11], [-leg.lock_half, 11], [-leg.lock_half - 4, 20], [0.5 - leg.lock_half, 20]]), at: lock_xs) }
+  pry_ramps = cut(pry_plan, both: true, depth: 9)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // It swings about the second dowel as it goes on, and the next leg stands at the far end of the new dowels.
+  frame hinge = place(origin: [0, leg.pitch, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame far_leg = place(origin: [0, front - bay - leg.thick, -leg.socket_z], z: [0, 0, 1], x: [-1, 0, 0])
+  frame lock_1 = place(origin: [-2 * leg.pitch, lock_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_2 = place(origin: [0, lock_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_3 = place(origin: [2 * leg.pitch, lock_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: on its end the layers follow the hook, which is its strongest way.
+  frame print_bed = place(body.end, at: [0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Corner post" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 4, infill: 30)
+
+  use leg = part("end_leg.part")
+  use corner = part("corner_top.part")
+  // Stands under the outer corner of a corner top, so weight there can't tip it.
+  let tall = leg.height - corner.roof - 0.3
+  sketch side_view on xz { half = polygon([[0, 0], [21, 0], [21, 5], [12, 20], [12, tall], [0, tall]], corner: [0, 1, 2, 8, 1, 0]) }
+  post = revolve(side_view, axis: y)
+  // Two lugs that lock into the corner top with a quarter turn, so the post comes along when the corner is lifted.
+  let lug_r = 14
+  let lug_low = tall - 12.7
+  sketch lug_plan on xz { lug = polygon([[11, lug_low], [lug_r, lug_low + 3], [lug_r, lug_low + 5.5], [11, lug_low + 5.5]]) + polygon([[-11, lug_low], [-lug_r, lug_low + 3], [-lug_r, lug_low + 5.5], [-11, lug_low + 5.5]]) }
+  lugs = extrude(lug_plan, 7, both: true)
+  // Same rubber foot as the legs, so it stands at the same height.
+  foot_seat = hole(post.bottom, at: [0, 0], d: 10.4, depth: 1.2)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(post.bottom, at: [0, 0])
+}

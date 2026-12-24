@@ -1,0 +1,63 @@
+partdown 2
+assembly "Corner, turned" {
+  // A corner put together: two short arms of the shelf, joined by a corner top that stands on its post.
+  param turn: angle = 90 in 30..90 "Corner angle"
+  param bay: length = 152.4 in 100..250 "Gap between the legs"
+
+  use top = part("corner_top.part", turn: turn)
+  use post = part("corner_post.part")
+  use inner_a = part("middle_leg.part")
+  use inner_b = part("middle_leg.part")
+  use outer_a = part("end_leg.part")
+  use outer_b = part("end_leg.part", mirror: yz)
+  use cover_a = part("end_cover.part")
+  use cover_b = part("end_cover.part", mirror: yz)
+  let dowel_length = bay + outer_a.dowel_in + inner_a.socket_depth
+  use dowels_a = part("dowel.part", length: dowel_length, copies: 6)
+  use dowels_b = part("dowel.part", length: dowel_length, spare: 0, copies: 6)
+  use wedges_a = part("dowel_wedge.part", long: 6, copies: 6)
+  use wedges_b = part("dowel_wedge.part", long: 6, copies: 6)
+  use end_wedges_a = part("dowel_wedge.part", copies: 3)
+  use end_wedges_b = part("dowel_wedge.part", copies: 3)
+
+  // The corner top's pegs fill the empty sockets of a middle leg on each side.
+  let c = cos(turn)
+  let s = sin(turn)
+  let far = 2 * inner_a.thick + bay
+  frame at_a = place(origin: [-inner_a.thick, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint a_place = fixed(at_a, inner_a.base, same_way: true)
+  frame at_top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint top_place = fixed(at_top, top.base, same_way: true)
+  joint b_place = fixed(top.second_leg, inner_b.base, same_way: true)
+  joint post_place = fixed(top.post_seat, post.base, same_way: true)
+  // The arms.
+  frame at_outer_a = place(origin: [-far, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint outer_a_place = fixed(at_outer_a, outer_a.base, same_way: true)
+  joint dowels_a_in = fixed(outer_a.seats, dowels_a.seat)
+  joint dowels_b_in = fixed(inner_b.near_seats, dowels_b.seat)
+  frame at_outer_b = place(origin: [top.bx + top.w * s + far * c, top.by + top.w * c - far * s, 0], z: [0, 0, 1], x: [s, c, 0])
+  joint outer_b_place = fixed(at_outer_b, outer_b.base, same_way: true)
+  joint cover_a_place = fixed(outer_a.base, cover_a.base, same_way: true)
+  joint cover_b_place = fixed(outer_b.base, cover_b.base, same_way: true)
+  // Wedges, pressed in last. In the two inner legs, each pair locks the dowels on one side and the pegs on the other.
+  joint inner_a_lock_1 = fixed(inner_a.lock_1, wedges_a[0].base, same_way: true)
+  joint inner_a_lock_2 = fixed(inner_a.lock_2, wedges_a[1].base, same_way: true)
+  joint inner_a_lock_3 = fixed(inner_a.lock_3, wedges_a[2].base, same_way: true)
+  joint inner_a_lock_4 = fixed(inner_a.lock_4, wedges_a[3].base, same_way: true)
+  joint inner_a_lock_5 = fixed(inner_a.lock_5, wedges_a[4].base, same_way: true)
+  joint inner_a_lock_6 = fixed(inner_a.lock_6, wedges_a[5].base, same_way: true)
+  joint inner_b_lock_1 = fixed(inner_b.lock_1, wedges_b[0].base, same_way: true)
+  joint inner_b_lock_2 = fixed(inner_b.lock_2, wedges_b[1].base, same_way: true)
+  joint inner_b_lock_3 = fixed(inner_b.lock_3, wedges_b[2].base, same_way: true)
+  joint inner_b_lock_4 = fixed(inner_b.lock_4, wedges_b[3].base, same_way: true)
+  joint inner_b_lock_5 = fixed(inner_b.lock_5, wedges_b[4].base, same_way: true)
+  joint inner_b_lock_6 = fixed(inner_b.lock_6, wedges_b[5].base, same_way: true)
+  joint outer_a_lock_1 = fixed(outer_a.lock_1, end_wedges_a[0].base, same_way: true)
+  joint outer_a_lock_2 = fixed(outer_a.lock_2, end_wedges_a[1].base, same_way: true)
+  joint outer_a_lock_3 = fixed(outer_a.lock_3, end_wedges_a[2].base, same_way: true)
+  joint outer_b_lock_1 = fixed(outer_b.lock_1, end_wedges_b[0].base, same_way: true)
+  joint outer_b_lock_2 = fixed(outer_b.lock_2, end_wedges_b[1].base, same_way: true)
+  joint outer_b_lock_3 = fixed(outer_b.lock_3, end_wedges_b[2].base, same_way: true)
+
+  check no_collisions(sweep: [])
+}

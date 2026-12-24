@@ -1,0 +1,35 @@
+partdown 2
+part "Cable clip" {
+  material "PLA"
+  color "#7f97ad"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  param width: length = 12 in 8..20 "Width along the dowel"
+  param wall: length = 2.4 in 1.8..3.2 "Thickness"
+  param cable_d: length = 8 in 4..12 "Room for cables"
+  param mouth: length = 5 in 3..8 "Cable opening"
+
+  let ri = leg.dowel_d / 2
+  let ro = ri + wall
+  let rc = cable_d / 2
+  let zc = -ro - rc
+  // Each side of the ring stops 65 degrees from the top.
+  let ex = 40 * sin(65 deg)
+  let ez = 40 * cos(65 deg)
+
+  // A ring that snaps up over the dowel from below, with a cable hook under it.
+  sketch clip_plan on yz {
+    ring_out = circle(r: ro) + circle(r: rc + wall, center: [0, zc])
+    ring_in = circle(r: ri)
+    top_open = polygon([[0, 0], [ex, ez], [0, 60], [-ex, ez]])
+    ends = circle(d: wall, center: [(ri + wall / 2) * sin(65 deg), (ri + wall / 2) * cos(65 deg)]) + circle(d: wall, center: [-(ri + wall / 2) * sin(65 deg), (ri + wall / 2) * cos(65 deg)])
+    hook_in = circle(r: rc, center: [0, zc]) + rect(rc + wall + 2, mouth, center: [(rc + wall + 2) / 2, zc])
+    outline = ring_out - ring_in - top_open - hook_in + ends
+  }
+  clip = extrude(clip_plan, width, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(clip.start, at: [0, 0])
+}

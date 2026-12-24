@@ -1,0 +1,47 @@
+partdown 2
+part "Dowel joiner" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 5, infill: 100)
+
+  // Joins two dowels end to end, for a bay where no leg can stand. Origin: the joint, on the dowels' centre-line. X runs along the dowels.
+  // Nothing that clips on or lies over the dowels fits here: no cover, Gridfinity top, twist key, dowel clip, back plate or hanging wall. Trays and drawers pass below.
+  use leg = part("end_leg.part")
+  param long: length = 160 in 100..160 "Length"
+  // why: a little less than the dowels' spacing, so joiners fit side by side, even on two thick dowels that stand 0.7 mm closer.
+  let wide = leg.pitch - 1
+  // why: roomy enough for the thickest dowel, like the legs' sockets.
+  let bore = 2 * leg.room_r
+  // why: 4 mm above the highest tray.
+  let low = -18.5
+  // why: just below the legs' tops.
+  let high = 16
+  // The wedges' channel below each dowel. Its floor rises toward the middle, where a sagging shelf presses it hardest.
+  // why: 6 in 100 holds by friction, and 8 mm of travel each way takes up dowels 0.5 mm thicker or thinner.
+  let slope = 0.06
+  let channel_w = 12
+  let floor = bore / 2 + 4.6
+  // How far from the joint a wedge stops under a dowel of the drawn size.
+  let stop = 10.5
+  // How far a dowel of the drawn size rises, pressed against the top of its bore.
+  let dowel_up = (bore - leg.dowel_d) / 2
+
+  sketch end_view on yz { outline = polygon([[8 - wide / 2, low], [wide / 2 - 8, low], [wide / 2, low + 8], [wide / 2, high - 6], [wide / 2 - 6, high], [6 - wide / 2, high], [-wide / 2, high - 6], [-wide / 2, low + 8]]) }
+  body = extrude(end_view, long, both: true)
+  ends = chamfer(edges(body.start + body.end, body.sides), 1)
+  // Two blind bores leave a 2 mm wall in the middle, so each dowel goes in to the right depth.
+  sketch bore_plan on yz(long / 2) { bore = circle(d: bore) }
+  bore_right = cut(bore_plan, depth: long / 2 - 1)
+  sketch channel_side on xz { channel = polygon([[1, 0], [long / 2 + 1, 0], [long / 2 + 1, -floor - slope], [1, slope * (long / 2 - 1) - floor]]) }
+  channel_right = cut(channel_side, both: true, depth: channel_w)
+  left_half = mirror(bore_right + channel_right, across: yz)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the wedges sit with dowels of exactly 22 mm. Thinner ones let them in further, thicker ones less far.
+  frame way_right = place(origin: [stop, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame way_left = place(origin: [-stop, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame seat_right = place(origin: [1, 0, dowel_up], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat_left = place(origin: [-1, 0, dowel_up], z: [-1, 0, 0], x: [0, -1, 0])
+  // why: upside down, so the channel is on top and nothing needs support.
+  frame print_bed = place(body.near([0, 0, high]), at: [0, 0, high])
+}

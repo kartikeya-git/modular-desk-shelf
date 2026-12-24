@@ -1,0 +1,41 @@
+partdown 2
+part "Calibration plate" {
+  material "PLA"
+  color "#b0b4ba"
+  made by print
+
+  param thick: length = 8.5 in 6..10 "Thickness"
+
+  // Print this first, to sort the dowels. The smallest hole that a dowel's end goes into is its size.
+  // why: printed holes come out about 0.1 mm small, so the limits here lie a little outside the range that the legs take.
+  sketch plate_plan on xy { outline = rect(142, 86, corner: 4) }
+  plate = extrude(plate_plan, thick)
+  sketch hole_plan on plate.top {
+    d214 = circle(d: 21.4, center: [-51, 23])
+    d216 = circle(d: 21.6, center: [-17, 23])
+    d218 = circle(d: 21.8, center: [17, 23])
+    d220 = circle(d: 22.0, center: [51, 23])
+    d222 = circle(d: 22.2, center: [-51, -17])
+    d224 = circle(d: 22.4, center: [-17, -17])
+    d226 = circle(d: 22.6, center: [17, -17])
+  }
+  holes = cut(hole_plan)
+  hole_leads = chamfer(edges(plate.top + plate.bottom, holes.walls), 0.6)
+  // Each hole's size, engraved under it, and the rule.
+  sketch label_plan on plate.top {
+    t214 = text("21.4", height: 3.6, at: [-51, 7.5], font: bold, align: center)
+    t216 = text("21.6", height: 3.6, at: [-17, 7.5], font: bold, align: center)
+    t218 = text("21.8", height: 3.6, at: [17, 7.5], font: bold, align: center)
+    t220 = text("22.0", height: 3.6, at: [51, 7.5], font: bold, align: center)
+    t222 = text("22.2", height: 3.6, at: [-51, -33], font: bold, align: center)
+    t224 = text("22.4", height: 3.6, at: [-17, -33], font: bold, align: center)
+    t226 = text("22.6", height: 3.6, at: [17, -33], font: bold, align: center)
+    rule_1 = text("GOOD IF IT", height: 3.6, at: [51, -9], font: bold, align: center)
+    rule_2 = text("FITS 22.6", height: 3.6, at: [51, -16], font: bold, align: center)
+    rule_3 = text("BUT NOT 21.4", height: 3.6, at: [51, -23], font: bold, align: center)
+  }
+  labels = cut(label_plan, depth: 0.4)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

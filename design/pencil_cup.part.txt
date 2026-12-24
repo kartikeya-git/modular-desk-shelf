@@ -1,0 +1,30 @@
+partdown 2
+part "Pencil cup" {
+  material "PLA"
+  color "#c56b4a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param inside_d: length = 70 in 50..90 "Inside diameter"
+  param height: length = 100 in 60..130 "Height"
+  param wall: length = 3 in 2..5 "Wall"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ro = inside_d / 2 + wall
+  let floor_z = kz + 2.4
+
+  // Round cup with a thick floor that hides the keyway.
+  sketch cup_plan on xz { half = polygon([[0, 0], [ro, 0], [ro, height], [ro - wall, height], [ro - wall, floor_z], [0, floor_z]], corner: [0, 0.6, 1.4, 1.4, 5, 0]) }
+  cup = revolve(cup_plan, axis: y)
+  // Rings at the legs' groove spacing.
+  sketch ring_plan on xz { rings = repeat(rect(1.6, 1.6, center: [ro, 0]), at: row(from: [0, 18], to: [0, 18 + 4 * 6.8], count: 5)) }
+  rings = cut(ring_plan, axis: y)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(ro + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: ro + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(cup.bottom, at: [0, 0])
+}

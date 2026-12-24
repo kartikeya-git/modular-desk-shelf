@@ -1,0 +1,43 @@
+partdown 2
+part "Dowel end cap" {
+  material "PLA"
+  color "#c9a06a"
+  made by print(walls: 4, infill: 40)
+
+  use leg = part("end_leg.part")
+  param dowels: count = 2 in 2..4 "Dowels it covers"
+
+  // The same thickness, sockets and wedge as an end leg, so it also shows how the wedge grips before a leg is printed.
+  let thick = leg.thick
+  let socket_depth = leg.socket_depth
+  let half = (dowels - 1) * leg.pitch / 2
+  let r = leg.corner_r
+
+  // A pill round dowels that were cut short for a monitor arm. +Y is up, level with the legs' tops.
+  let pill = formula(d, is: rect(2 * (half + r - d), 2 * (r - d), corner: r - d))
+  sketch bar_plan on xy { outline = pill(0) }
+  bar = extrude(bar_plan, thick)
+  outer_bevel = chamfer(edges(bar.bottom, bar.sides), 2.5)
+  inner_bevel = chamfer(edges(bar.top, bar.sides), 1.2)
+  // The same sockets as the legs.
+  // why: the seats face away from the wedge between each two dowels.
+  // The leg's socket outline: a round with a seat on one side. o is -1 for a seat toward the front, 1 toward the back.
+  let room = formula(o, is: circle(r: leg.room_r, center: [-o * leg.in_y, leg.in_z]) + polygon([[-o * leg.in_y, leg.in_z], [o * (cos(30 deg) * leg.room_r - leg.in_y), leg.in_z + 0.5 * leg.room_r], [o * (cos(30 deg) * leg.room_r + 0.5 * leg.far - leg.in_y), leg.in_z + 0.5 * leg.room_r - cos(30 deg) * leg.far], [o * (0.5 * leg.room_r + cos(30 deg) * leg.far - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r + 0.5 * leg.far], [o * (0.5 * leg.room_r - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r]]))
+  sketch socket_plan on bar.top { rooms = repeat(room(-1), at: [[-half, 0], [[-half, -half, half - leg.pitch][dowels - 2], 0]]) + repeat(room(1), at: [[half, 0], [[half, 0, leg.pitch - half][dowels - 2], 0]]) }
+  sockets = cut(socket_plan, depth: socket_depth)
+  socket_mouths = chamfer(edges(bar.top, sockets.walls), 0.6)
+  socket_floors = chamfer(edges(sockets.floor, sockets.walls), 0.9)
+  // A wedge slot between each two dowels, like the legs'.
+  // why: with two dowels there is one gap, and min() lays both copies on it.
+  let lock_places = plot(i, from: leg.pitch / 2 - half, to: half + leg.pitch / 2, count: dowels, at: [min(i, half - leg.pitch / 2), 0])
+  sketch lock_plan on xy(thick - leg.lock_skin) { slots = repeat(rect(2 * leg.lock_half, leg.lock_low + 30, center: [0, 15 - leg.lock_low / 2]), at: lock_places) }
+  lock_slots = cut(lock_plan, depth: thick - 2 * leg.lock_skin)
+  sketch window_plan on xy(thick + 1) { windows = repeat(rect(2 * leg.lock_half, leg.lock_low + leg.lock_high, center: [0, (leg.lock_high - leg.lock_low) / 2]), at: lock_places) }
+  lock_windows = cut(window_plan, depth: leg.lock_skin + 1.1)
+  sketch pry_plan on xy(thick / 2) { ramps = repeat(polygon([[leg.lock_half - 0.5, 11], [leg.lock_half, 11], [leg.lock_half + 4, 20], [leg.lock_half - 0.5, 20]]), at: lock_places) }
+  pry_ramps = cut(pry_plan, both: true, depth: 9)
+
+  frame lock = place(origin: [leg.pitch / 2 - half, 0, thick / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

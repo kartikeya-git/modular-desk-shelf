@@ -1,0 +1,40 @@
+partdown 2
+part "Accessory rail" {
+  material "PLA"
+  color "#7f97ad"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param long: length = 100 in 60..200 "Length"
+  param step: length = 10 in 10..20 "Spacing of the click notches"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  // The rail that mounts slide onto: neck, widest half width, and the heights of its slope and underside.
+  let neck = 9
+  let wide = 14
+  let slope_z = -16
+  let under = -23
+
+  // Hangs below two dowels: z = 0 touches their undersides, and y = 0 is midway between them.
+  sketch end_view on yz {
+    bar = rect(42, 13, center: [0, -6.5], corner: 1.5)
+    rail = polygon([[-neck, -12], [neck, -12], [neck, slope_z], [wide, slope_z - wide + neck], [wide, under], [-wide, under], [-wide, slope_z - wide + neck], [-neck, slope_z]])
+    outline = bar + rail
+  }
+  body = extrude(end_view, long, both: true)
+  // One long keyway for two upside-down twist keys, closed at the far end.
+  sketch keyway_plan on yz(long / 2 + 1) { keyway = mirror(polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]), across: x) }
+  keyway = cut(keyway_plan, depth: long - 12)
+  // Notches that a mount's click finger drops into.
+  let count = 2 * floor((long / 2 - 5) / step) + 1
+  sketch notch_plan on xz { notches = repeat(polygon([[-0.9, under - 0.1], [0, under + 0.8], [0.9, under - 0.1]]), at: row(from: [-(count - 1) / 2 * step, 0], to: [(count - 1) / 2 * step, 0], count: count)) }
+  notches = cut(notch_plan)
+  // One groove along the front, like the legs'.
+  sketch groove_plan on yz(long) { groove = rect(1.6, 1.6, center: [-21, -6.5]) }
+  front_groove = cut(groove_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

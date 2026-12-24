@@ -1,0 +1,34 @@
+partdown 2
+assembly "Uneven dowels in one leg" {
+  // How one leg holds dowels that differ. From the front: 21.5 mm and 22.5 mm side by side, 22 mm beside one that is 10 mm short, and two of 22.5 mm.
+  // The places come from the leg's seats: a dowel's middle moves 0.683 of the difference toward its wedge, and 0.183 up. A wedge slides sideways and up or down until it presses both its dowels.
+  // Slide wedge_1, wedge_2 and wedge_3 up to take the wedges out.
+  use leg = part("end_leg.part")
+  use thin = part("dowel.part", length: 115, extra: -0.5)
+  use normal = part("dowel.part", length: 115)
+  use short = part("dowel.part", length: 105)
+  use fat = part("dowel.part", length: 115, extra: 0.5, copies: 3)
+  use wedges = part("dowel_wedge.part", copies: 3)
+
+  let tip = leg.thick - leg.dowel_in
+  frame at_1 = place(origin: [tip, -2.5 * leg.pitch - 0.342, leg.socket_z - 0.092], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_1 = fixed(at_1, thin.tip, same_way: true)
+  frame at_2 = place(origin: [tip, -1.5 * leg.pitch - 0.342, leg.socket_z + 0.092], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_2 = fixed(at_2, fat[0].tip, same_way: true)
+  frame at_3 = place(origin: [tip, -0.5 * leg.pitch + 0.000, leg.socket_z + 0.000], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_3 = fixed(at_3, normal.tip, same_way: true)
+  frame at_4 = place(origin: [tip + 10, 0.5 * leg.pitch - 0.000, leg.socket_z + 0.000], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_4 = fixed(at_4, short.tip, same_way: true)
+  frame at_5 = place(origin: [tip, 1.5 * leg.pitch + 0.342, leg.socket_z + 0.092], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_5 = fixed(at_5, fat[1].tip, same_way: true)
+  frame at_6 = place(origin: [tip, 2.5 * leg.pitch - 0.342, leg.socket_z + 0.092], z: [1, 0, 0], x: [0, 1, 0])
+  joint dowel_6 = fixed(at_6, fat[2].tip, same_way: true)
+  frame way_1 = place(origin: [leg.thick / 2, -2 * leg.pitch - 0.607, leg.socket_z + 0.000], z: [0, 0, 1], x: [0, 1, 0])
+  joint wedge_1 = prismatic(way_1, wedges[0].base, limit: 0..30, at: 0, same_way: true)
+  frame way_2 = place(origin: [leg.thick / 2, 0 * leg.pitch + 0.000, leg.socket_z + 0.000], z: [0, 0, 1], x: [0, 1, 0])
+  joint wedge_2 = prismatic(way_2, wedges[1].base, limit: 0..30, at: 0, same_way: true)
+  frame way_3 = place(origin: [leg.thick / 2, 2 * leg.pitch + 0.000, leg.socket_z + 4.318], z: [0, 0, 1], x: [0, 1, 0])
+  joint wedge_3 = prismatic(way_3, wedges[2].base, limit: 0..30, at: 0, same_way: true)
+
+  check no_collisions(sweep: [])
+}

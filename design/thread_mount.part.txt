@@ -1,0 +1,34 @@
+partdown 2
+part "Camera-thread mount" {
+  material "PLA"
+  color "#8f6f8f"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Holds a bought 1/4-20 x 1/2 in hex bolt, the thread that cameras, webcam arms and small lights use.
+  param foot_d: length = 62 in 56..90 "Foot diameter"
+  param head_af: length = 11.1125 in 10..14 "Bolt head across flats"
+  param head_h: length = 4.4 in 3.5..6 "Bolt head height"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let shelf = kz + 3
+  let trap_top = shelf + head_h + 0.4
+  let top = trap_top + 5
+
+  sketch side_view on xz { half = polygon([[0, 0], [foot_d / 2, 0], [foot_d / 2, 8], [19, top], [0, top]], corner: [0, 0.6, 3, 1.5, 0]) }
+  body = revolve(side_view, axis: y)
+  // The bolt slides in from the side, thread up. Its head can't turn in the slot.
+  sketch trap_plan on xy(trap_top) { trap = rect(foot_d / 2 + 6.8, head_af + 0.4, center: [-(foot_d / 2 - 6.8) / 2, 0]) }
+  trap = cut(trap_plan, depth: head_h + 0.4)
+  sketch neck_plan on xy(top + 1) { neck = slot(from: [-foot_d, 0], to: [0, 0], width: 7.6) }
+  neck = cut(neck_plan, depth: top + 1 - trap_top + 1)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(foot_d / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: foot_d / 2 + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt_seat = place(origin: [0, 0, trap_top], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

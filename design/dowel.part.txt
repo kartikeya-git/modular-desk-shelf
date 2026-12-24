@@ -1,0 +1,21 @@
+partdown 2
+part "Dowel" {
+  material "Wood dowel" (density: 0.00065 g/mm3)
+  color "#e3c492"
+  made by saw then grind
+
+  use leg = part("end_leg.part")
+  param length: length = 457.2 in 100..600 "Length"
+  param spare: length = 1 in 0..17 "Empty room behind it in its first socket"
+  // Real dowels vary a little. This draws a thinner or a thicker one.
+  param extra: length = 0 in -1..1 "Thicker than the design's size"
+
+  sketch end_plan on yz { outline = circle(d: leg.dowel_d + extra) }
+  rod = extrude(end_plan, length)
+  // Sand a small bevel on both ends so they seat on the socket floor.
+  eased_ends = chamfer(edges(rod.start + rod.end, rod.sides), 0.5)
+
+  frame tip = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Where the socket's floor is.
+  frame seat = place(origin: [-spare, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

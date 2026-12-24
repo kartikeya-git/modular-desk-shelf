@@ -1,0 +1,41 @@
+partdown 2
+part "End cover" {
+  material "PLA"
+  color "#c9a06a"
+  made by print(walls: 2, infill: 15)
+
+  // A plain panel for the outside of an end leg. Its two rails slide into the leg's long grooves from the back, until it clicks.
+  use leg = part("end_leg.part")
+  param height: length = 115.5 in 100..150 "Leg height"
+  param risers: count = 0 in 0..4 "Risers it also covers"
+  param thick: length = 2.4 in 2..8 "Panel thickness"
+  param click: length = 1.2 in 0.3..1.5 "Click bump height"
+  let drop = 20.4 * risers
+
+  sketch panel_plan on yz { outline = rect(leg.width, height + drop, center: [0, (height - drop) / 2], corner: [leg.foot_r, leg.foot_r, leg.corner_r, leg.corner_r]) }
+  panel = extrude(panel_plan, thick, down: true)
+  soft_edge = chamfer(edges(panel.end, panel.sides), 1.4)
+
+  // The rails stop short of the grooves' front ends, so the panel's edge lines up with the leg's.
+  let loose = 0.25
+  let n = leg.neck - loose
+  let h = leg.head - loose
+  let slope_x = leg.lip + leg.head - leg.neck
+  let tip = leg.groove_d - 0.3
+  let back = leg.width / 2 - 2
+  let front = leg.groove_front + 0.3
+  sketch rail_plan on xz(-back) { rails = repeat(polygon([[-0.5, -n], [leg.lip + 0.2, -n], [slope_x + 0.2, -h], [tip, -h], [tip, h], [slope_x + 0.2, h], [leg.lip + 0.2, n], [-0.5, n]]), at: [[0, leg.groove_low], [0, leg.groove_high]]) }
+  rails = extrude(rail_plan, back - front)
+  // why: only their ends hold, so the middles are left out to save plastic. Sloped ends lead them in.
+  sketch gap_plan on xy(height) { gaps = polygon([[0, front + 38], [6, front + 44], [6, back - 44], [0, back - 38]]) + polygon([[tip - 1.5, front - 1], [tip + 1, front + 1.5], [tip + 1, front - 1]]) }
+  rail_gaps = cut(gap_plan, depth: height)
+  // A low bump with a square back clicks into the leg's short front groove, so it can't slide back out. Pull the panel's front edge out a little to free it.
+  let bump_y = leg.post_y + leg.neck - 0.25
+  sketch bump_plan on xy(3) { bump = polygon([[-0.5, bump_y], [0, bump_y], [click, bump_y - 0.3], [click, bump_y - 1.8], [0, bump_y - 6], [-0.5, bump_y - 6]]) }
+  bump = extrude(bump_plan, 26)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  // Lies flat on its outside.
+  frame print_bed = place(panel.end, at: [0, height / 2])
+}

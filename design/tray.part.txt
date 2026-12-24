@@ -1,0 +1,57 @@
+partdown 2
+part "Sliding tray" {
+  material "PLA"
+  color "#8fae8b"
+  made by print(walls: 4, infill: 100)
+  or made by cnc_router, material "Plywood" (density: 0.0006 g/mm3)
+
+  param bay: length = 152.4 in 80..250 "Gap between the legs"
+  param depth: length = 202 in 195..202 "Depth"
+  param height: length = 8 in 6..12 "Thickness"
+  param engage: length = 3.4 in 2..3.6 "Tab reach into the slot"
+  param tab_gap: length = 1.5 in 0.5..2.5 "Gap to each leg"
+
+  use leg = part("end_leg.part")
+  let base_t = 3
+  let xi = bay / 2 - tab_gap
+  let ix = xi - 4
+  let iy = depth - 8
+  let tab_in = bay / 2 - tab_gap - 4
+  let tab_out = bay / 2 + engage
+  // The click finger: its nub reaches 0.6 past the slot floor, into the leg's notch.
+  let click_out = bay / 2 + leg.slot_d + 0.6
+  let click_y = leg.click_run
+  let nub = click_out - tab_out
+  let kx = floor((ix - 0.8) / 12)
+  let ky = floor((iy / 2 - 0.8) / 12)
+
+  // Flat base with a thin tab on each side that rides in the leg slots, nose tapered to go in easily.
+  sketch base_plan on xy {
+    deck = rect(2 * xi, depth, center: [0, depth / 2])
+    tab = polygon([[tab_in, 0], [tab_out - 2.4, 0], [tab_out, 4], [tab_out, depth], [tab_in, depth]])
+    click = polygon([[tab_out - 0.5, click_y - nub - 1], [click_out, click_y - 0.5], [click_out, click_y + 0.5], [tab_out - 0.5, click_y + nub + 1]])
+    outline = deck + tab + mirror(tab, across: y) + click + mirror(click, across: y)
+  }
+  base = extrude(base_plan, base_t)
+  // Side walls, front and back rims, and a 12 mm rib grid on top.
+  sketch grid_plan on base.top {
+    frame_ring = rect(2 * xi, depth, center: [0, depth / 2]) - rect(2 * ix, iy, center: [0, depth / 2])
+    long_ribs = repeat(rect(1.6, iy + 0.02, center: [0, depth / 2]), at: row(from: [-kx * 12, 0], to: [kx * 12, 0], count: 2 * kx + 1))
+    cross_ribs = repeat(rect(2 * ix + 0.02, 1.6, center: [0, depth / 2]), at: row(from: [0, -ky * 12], to: [0, ky * 12], count: 2 * ky + 1))
+    outline = frame_ring + long_ribs + cross_ribs
+  }
+  grid = extrude(grid_plan, height - base_t)
+  // Relief for the first printed layer spreading.
+  foot = chamfer(edges(base.bottom, base.sides), 0.5)
+
+  // why: a stop that needs no loose pieces. The slit frees a finger that bends as the tray clicks in; its width limits the bend.
+  sketch finger_plan on xy {
+    slit = slot(from: [tab_out - 3.6, click_y - 22], to: [tab_out - 3.6, click_y + 4.8], width: 1.6)
+    tip = rect(6, 1.6, center: [tab_out - 0.6, click_y + 4.8])
+    outline = slit + tip + mirror(slit, across: y) + mirror(tip, across: y)
+  }
+  click_fingers = cut(finger_plan)
+
+  frame base_point = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

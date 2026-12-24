@@ -1,0 +1,37 @@
+partdown 2
+part "Wedge stand" {
+  material "PLA"
+  color "#7d9c86"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param long: length = 190 in 110..205 "Length, front to back"
+  param wide: length = 30 in 26..140 "Width"
+  param front_h: length = 24 in 20..50 "Front height"
+  param tilt: angle = 12 in 0..20 "Tilt"
+  param lip: length = 8 in 4..15 "Front lip"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25
+  let kh = key.head_half + 0.25
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let f = -long / 2
+  let k = tan(tilt)
+  let top = formula(y, is: front_h + (y - f) * k)
+
+  // An open wedge that rests on the dowels, low at the front (-Y), with a lip that stops things sliding off.
+  sketch side_view on yz {
+    outer = polygon([[f, 0], [-f, 0], [-f, top(-f)], [f + 6, top(f + 6)], [f + 6 - lip * k, top(f + 6) + lip], [f, top(f + 6) + lip]], corner: [2, 2, 4, 0, 2, 2])
+    front_window = polygon([[f + 38, 13], [-7, 13], [-7, top(-7) - 9], [f + 38, top(f + 38) - 9]], corner: 1.5)
+    back_window = polygon([[4, 13], [-f - 9, 13], [-f - 9, top(-f - 9) - 9], [4, top(4) - 9]], corner: 3)
+    outline = outer - front_window - back_window
+  }
+  wedge = extrude(side_view, wide, both: true)
+  soft_edges = chamfer(edges(wedge.start + wedge.end, wedge.side(outer)), 0.8)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(wide / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: on its side it needs no support, and the layers run along the wedge.
+  frame print_bed = place(wedge.start, at: [0, 0])
+}
