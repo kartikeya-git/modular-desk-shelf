@@ -1,15 +1,15 @@
 {
  "title": "Wedges in end leg",
- "format": "4.156",
+ "format": "5.159",
  "target": 2,
  "body": "end_left",
  "inputs": [],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1olaajf2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,20,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,2,0 ci4er,86,6 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,8,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,1 kiv94,8,0 kmbkm,1,0 ku08j,8,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,3 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,4,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,1 zwee5,1,0 zydtg,1,0;ci4er:contact=0,19,3.1,3.1,3.1,3.1,3.1,3.1,19,19,19,19,19,19 -104.1,104.1,-93.5,-60.5,-27.5,5.5,38.5,71.5,-71.5,-38.5,-5.5,27.5,60.5,93.5 0,115.5,85.3,85.3,85.3,85.3,85.3,85.3,107.3,107.3,107.3,107.3,107.3,107.3;kfu2l:contact=0,19,0,4.1 -104.1,104.1,-104.1,104.1 0,115.5,0,115.5;lsa4e:contact=0,19,3.4,3.4,3.4,15.6,15.6,15.6 -104.1,104.1,-73.4,-7.4,58.6,-58.6,7.4,73.4 0,115.5,90.3,90.3,90.3,110.3,110.3,110.3;z36xo:contact=0,19,19,19 -104.1,104.1,44,103.1 0,115.5,2,106.3;kfu2l:material=PLA;ci4er:layout=454000,666.2,784.3,590.7,89.1,19,208.3,115.5;#=1glw6p5",
+  "loads": "source=dz88kb12166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,20,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,2,0 ci4er,86,6 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,8,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,1 kiv94,8,0 kmbkm,1,0 ku08j,8,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,3 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,4,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,1 zwee5,1,0 zydtg,1,0;ci4er:contact=0,19,3.1,3.1,3.1,3.1,3.1,3.1,19,19,19,19,19,19 -104.1,104.1,-93.5,-60.5,-27.5,5.5,38.5,71.5,-71.5,-38.5,-5.5,27.5,60.5,93.5 0,115.5,85.3,85.3,85.3,85.3,85.3,85.3,107.3,107.3,107.3,107.3,107.3,107.3;kfu2l:contact=0,19,0,4.1 -104.1,104.1,-104.1,104.1 0,115.5,0,115.5;lsa4e:contact=0,19,3.4,3.4,3.4,15.6,15.6,15.6 -104.1,104.1,-73.4,-7.4,58.6,-58.6,7.4,73.4 0,115.5,90.3,90.3,90.3,110.3,110.3,110.3;z36xo:contact=0,19,19,19 -104.1,104.1,44,103.1 0,115.5,2,106.3;kfu2l:material=PLA;ci4er:layout=454000,666.2,784.3,590.7,89.1,19,208.3,115.5;#=1jbif7b",
   "touches": "0=0.36;0:kfu2l=0.36;1=1;1:ci4er=1;2=1;2:ci4er=1;3=1;3:ci4er=1;4=1;4:ci4er=1;5=1;5:ci4er=1;6=1;6:ci4er=1",
   "strength": "formed=",
-  "answer": "source=d1olaajf2166136261;axis=z;solid=2973270349;strength=4092700992;up=[0,0,1];asked=374846017;seconds=49"
+  "answer": "source=dz88kb12166136261;axis=z;solid=2973270349;strength=2127523042;up=[0,0,1];asked=374846017;seconds=42"
  },
  "partBox": [
   [0,-104.14,0],
@@ -17,7 +17,7 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
- "duration": "3600000 s",
+ "loadDuration": "315576000 s",
  "clamps": [
   {
    "name": "Foot of the leg",

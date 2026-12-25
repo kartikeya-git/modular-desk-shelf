@@ -55,7 +55,8 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - A shove on a raised end leg, one of the lower strength results.
 - Tipping of a loaded shelf, by an open drawer or the laptop mount. The mount relies on its desk clamp.
 - How well the laptop mount's screw clamp grips the dowels, so it doesn't creep or slip.
-- A stronger desk clamp: the present one can break if its knob is wound hard.
+- Strengthen the parts that fail the harsher 10-year load test (listed in `COMPONENT_PLAN.md`).
+- Room behind the desk for the desk clamp: it needs about 35 mm.
 - How much the laptop mount's head sags; it is close to its limit in the estimate.
 - Whether the glued front lips and the knobs are comfortable to use.
 

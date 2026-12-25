@@ -79,13 +79,13 @@ Weights are PLA per piece, plus any supports.
 | Sliding plate, a hollow box with a flat turntable top | `laptop_slide` | 5 | 10% | 207 g |
 | Short clamp bars under the dowels (four) | `laptop_bar` | 4 | 30% | 12 g each |
 | Knobs (six) | `laptop_knob` | 4 | 40% | 4 g each |
-| Desk clamp at the back, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% | 83 g, 6 g |
+| Desk clamp at the back, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% | 131 g, 3 g |
 
 ![Laptop mount from four sides](../pictures/laptop_stand.png)
 
-- **Weight:** about 660 g of PLA for the whole mount, down from 870 g.
+- **Weight:** about 705 g of PLA for the whole mount, down from 870 g.
 - **How it holds:** the sliding plate lies on top of four dowels, and four short bars clamp up under them in two pairs. Nothing reaches down to the desk at the front.
-- **Do up the desk clamp before use, only until snug.** It is what stops a loaded shelf tipping forward, and a rough estimate says it can break if its knob is wound hard. It is drawn for a 25 mm desk: set `desk` in `desk_clamp` to yours.
+- **Do up the desk clamp before use.** It is what stops a loaded shelf tipping forward. In the estimate it takes a hard wind of its knob. It needs about 35 mm of clear space behind the desk's back edge. It is drawn for a 25 mm desk: set `desk` in `desk_clamp` to yours.
 - **Moves:** it slides forward and back and turns on a turntable. Loosen the four knobs to slide it, and the middle knob to turn it. Slid right back it turns about 30 degrees each way; slid forward 20 mm or more it turns the full 45. The slope is fixed at 22 degrees.
 - **Sizes:** one mount suits a 311 x 220 mm and a 340 x 238 mm laptop.
 
@@ -123,7 +123,7 @@ Weights are PLA per piece, plus any supports.
 | 22 mm wooden dowel, 12 in (305 mm) | 6 | The short section, cut to 176.9 mm |
 | PLA filament | about 0.9 kg for the legs, wedges and end covers; more for covers, trays and drawers | |
 | 10 mm stick-on rubber feet | 2 per leg, 4 per laptop mount, 2 per laptop bracket | Stops sliding |
-| M6 hex bolts | four 50 mm, one 45 mm, one 35 mm | Laptop mount and its desk clamp |
+| M6 hex bolts | four 50 mm, two 45 mm | Laptop mount and its desk clamp |
 | M6 nuts and washers | 6 nuts, 5 washers | Laptop mount |
 | 4 x 20 mm countersunk screws | 4 | Laptop platform to its head |
 | Glue | a few drops | Laptop front lips |

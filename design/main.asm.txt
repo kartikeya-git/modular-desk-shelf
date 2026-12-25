@@ -69,7 +69,7 @@ assembly "Modular desk shelf" {
   use laptop_screws = part("hex_bolt.part", thread_d: 6 mm, length: 50 mm, head_af: 10 mm, head_h: 4 mm, copies: 4)
   use laptop_pivot = part("hex_bolt.part", thread_d: 6 mm, length: 45 mm, head_af: 10 mm, head_h: 4 mm)
   use laptop_clamp = part("desk_clamp.part", front: 6 mm)
-  use laptop_clamp_screw = part("hex_bolt.part", thread_d: 6 mm, length: 35 mm, head_af: 10 mm, head_h: 4 mm)
+  use laptop_clamp_screw = part("hex_bolt.part", thread_d: 6 mm, length: 45 mm, head_af: 10 mm, head_h: 4 mm)
   use laptop_pad = part("clamp_pad.part")
   use laptop = part("laptop.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick, open: 125 deg)
   // One speaker on its stand. Print two stands, one for each speaker.
@@ -204,12 +204,12 @@ assembly "Modular desk shelf" {
   joint clamp_place = fixed(at_clamp, laptop_clamp.base, same_way: true)
   // The clamp's screw pushes a pad up under the desk. Drawn done up on the default desk.
   let desk_under = -laptop_clamp.desk
-  frame at_laptop_pad = place(origin: [laptop_x, 2.5 * end_left.pitch, desk_under], z: [0, 0, -1], x: [0, 1, 0])
+  frame at_laptop_pad = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, desk_under], z: [0, 0, -1], x: [0, 1, 0])
   joint laptop_pad_place = fixed(at_laptop_pad, laptop_pad.base, same_way: true)
-  let head_at = desk_under - 3 mm - 35 mm
-  frame at_clamp_screw = place(origin: [laptop_x, 2.5 * end_left.pitch, head_at], z: [0, 0, 1], x: [0, 1, 0])
+  let head_at = desk_under - 3 mm - 45 mm
+  frame at_clamp_screw = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, head_at], z: [0, 0, 1], x: [0, 1, 0])
   joint clamp_screw_place = fixed(at_clamp_screw, laptop_clamp_screw.seat, same_way: true)
-  frame at_clamp_knob = place(origin: [laptop_x, 2.5 * end_left.pitch, head_at + 4.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame at_clamp_knob = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, head_at + 4.5 mm], z: [0, 0, -1], x: [1, 0, 0])
   joint clamp_knob_place = fixed(at_clamp_knob, laptop_knobs[5].base, same_way: true)
   // The right-hand speaker on its stand, on the top cover at the far end, clear of the laptop as it turns and leaving the middle for a monitor. Its front is level with the shelf's.
   let speaker_x = x_mid + end_left.thick + short_bay / 2
@@ -228,7 +228,7 @@ assembly "Modular desk shelf" {
   // Everything else, sorted into groups on name boards. The numbers are those of the parts list.
   frame at_board_front = place(origin: [0, -330 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint board_front_place = fixed(at_board_front, board_front.base, same_way: true)
-  frame at_board_back = place(origin: [642 mm, 190 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame at_board_back = place(origin: [642 mm, 202 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
   joint board_back_place = fixed(at_board_back, board_back.base, same_way: true)
   // Main parts, loose.
   frame at_tray_post = place(origin: [759.76 mm, -106 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -313,7 +313,7 @@ assembly "Modular desk shelf" {
   joint dowel_clamp_0_place = fixed(at_dowel_clamp_0, dowel_clamp[0].base, same_way: true)
   frame at_dowel_clamp_1 = place(origin: [321 mm, 1226.3 mm, 11 mm], z: [0, 1, 0], x: [1, 0, 0])
   joint dowel_clamp_1_place = fixed(at_dowel_clamp_1, dowel_clamp[1].base, same_way: true)
-  frame at_desk_clamp = place(origin: [504 mm, 1208.3 mm, 15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame at_desk_clamp = place(origin: [504 mm, 1208.3 mm, 16.5 mm], z: [0, 1, 0], x: [1, 0, 0])
   joint desk_clamp_place = fixed(at_desk_clamp, desk_clamp.base, same_way: true)
   frame at_clamp_pad = place(origin: [583 mm, 1176.3 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
   joint clamp_pad_place = fixed(at_clamp_pad, clamp_pad.base, same_way: true)

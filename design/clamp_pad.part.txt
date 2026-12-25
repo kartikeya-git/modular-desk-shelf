@@ -5,7 +5,7 @@ part "Clamp pad" {
   made by print(walls: 5, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param across: length = 26 mm in 18..40 mm "Diameter"
+  param across: length = 20 mm in 18..40 mm "Diameter"
   // Sits on the end of the desk clamp's screw, so it doesn't mark the desk.
   sketch pad_plan on xy { outline = circle(d: across) }
   pad = extrude(pad_plan, 8 mm)
