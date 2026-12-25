@@ -55,7 +55,22 @@ assembly "Modular desk shelf" {
   use duct = part("cable_duct.part")
   use keys = part("twist_key.part", copies: 6)
   use phone = part("phone_holder.part")
-  use speaker = part("wedge_stand.part", long: 130 mm, wide: 100 mm, tilt: 10 deg)
+  // Laptop stand: two arms hook under the dowels and carry the platform out over the desk.
+  param laptop_x: length = 130 mm in 120..340 mm "Laptop stand, from the left"
+  param laptop_wide: length = 311 mm in 290..370 mm "Laptop width"
+  param laptop_deep: length = 220 mm in 200..260 mm "Laptop depth"
+  param laptop_thick: length = 16.3 mm in 11..19 mm "Laptop thickness"
+  use laptop_arms = part("laptop_arm.part", copies: 2)
+  use laptop_pins = part("laptop_pin.part", copies: 2)
+  use laptop_feet = part("laptop_foot.part", copies: 2)
+  use laptop_platform = part("laptop_platform.part")
+  use laptop = part("laptop.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick, open: 125 deg)
+  use speaker_rails = part("speaker_rail.part", copies: 2)
+  use speaker_keys = part("twist_key.part", copies: 2)
+  use speaker = part("speaker.part")
+  use charger_dock = part("charger_dock.part")
+  use under_shelf = assembly("under_shelf.asm")
+  use board_store = part("board_store.part")
   use dowel_clamp = part("dowel_clamp.part", copies: 2)
   use desk_clamp = part("desk_clamp.part")
   use clamp_pad = part("clamp_pad.part")
@@ -132,8 +147,43 @@ assembly "Modular desk shelf" {
   frame at_back_4 = place(origin: [x_mid + end_left.thick + 0.5 mm, plate_y, socket_z], z: [0, 0, 1], x: [0, 1, 0])
   joint back_4_place = fixed(at_back_4, backs[1].base, same_way: true)
 
+  // The laptop stand, on the long section.
+  let dowel_top = socket_z + end_left.dowel_d / 2
+  let front_dowel = -2.5 * end_left.pitch
+  let arm_gap = laptop_platform.apart / 2
+  frame at_arm_0 = place(origin: [laptop_x - arm_gap, front_dowel, dowel_top], z: [0, 0, 1], x: [0, 1, 0])
+  joint arm_0_place = fixed(at_arm_0, laptop_arms[0].base, same_way: true)
+  frame at_arm_1 = place(origin: [laptop_x + arm_gap, front_dowel, dowel_top], z: [0, 0, 1], x: [0, 1, 0])
+  joint arm_1_place = fixed(at_arm_1, laptop_arms[1].base, same_way: true)
+  joint pin_0_place = fixed(laptop_arms[0].pin_seat, laptop_pins[0].base, same_way: true)
+  joint pin_1_place = fixed(laptop_arms[1].pin_seat, laptop_pins[1].base, same_way: true)
+  joint foot_0_place = fixed(laptop_arms[0].foot_place, laptop_feet[0].base, same_way: true)
+  joint foot_1_place = fixed(laptop_arms[1].foot_place, laptop_feet[1].base, same_way: true)
+  joint platform_place = fixed(laptop_arms[0].hook, laptop_platform.hook_left, same_way: true)
+  joint laptop_place = fixed(laptop_platform.rest, laptop.base, same_way: true)
+  // One speaker on its two rails, beside the laptop.
+  let speaker_x = 372 mm
+  frame at_rail_0 = place(origin: [speaker_x - 42 mm, 0, dowel_top], z: [0, 0, 1], x: [0, 1, 0])
+  joint rail_0_place = fixed(at_rail_0, speaker_rails[0].base, same_way: true)
+  frame at_rail_1 = place(origin: [speaker_x + 42 mm, 0, dowel_top], z: [0, 0, 1], x: [0, 1, 0])
+  joint rail_1_place = fixed(at_rail_1, speaker_rails[1].base, same_way: true)
+  frame at_speaker_key_0 = place(origin: [speaker_x - 42 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  joint speaker_key_0_place = fixed(at_speaker_key_0, speaker_keys[0].base, same_way: true)
+  frame at_speaker_key_1 = place(origin: [speaker_x + 42 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  joint speaker_key_1_place = fixed(at_speaker_key_1, speaker_keys[1].base, same_way: true)
+  // The keys' arms press on the dowels.
+  fit speaker_key_grip = pinched(long_dowels, speaker_keys, by: 0.3 mm)
+  // It stands on rubber feet, just clear of the lip.
+  frame at_speaker = place(origin: [speaker_x, speaker_rails.long / 2 - 7 mm, dowel_top + speaker_rails.back_h + 7 mm * tan(speaker_rails.tilt) + 2.4 mm], z: [0, sin(speaker_rails.tilt), cos(speaker_rails.tilt)], x: [1, 0, 0])
+  joint speaker_place = fixed(at_speaker, speaker.base, same_way: true)
+  // A laptop stored under a section of its own.
+  frame at_under_shelf = place(origin: [1418.35 mm, -5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint under_shelf_place = fixed(at_under_shelf, under_shelf.base, same_way: true)
+  frame at_board_store = place(origin: [1384 mm, -190 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint board_store_place = fixed(at_board_store, board_store.base, same_way: true)
+
   // Everything else, sorted into groups on name boards. The numbers are those of the parts list.
-  frame at_board_front = place(origin: [0, -190 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_board_front = place(origin: [0, -330 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint board_front_place = fixed(at_board_front, board_front.base, same_way: true)
   frame at_board_back = place(origin: [642 mm, 190 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
   joint board_back_place = fixed(at_board_back, board_back.base, same_way: true)
@@ -213,8 +263,8 @@ assembly "Modular desk shelf" {
   joint grid_clip_4_place = fixed(at_grid_clip_4, grid_clips[3].base, same_way: true)
   frame at_phone = place(origin: [1067.14 mm, 1047.28 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
   joint phone_place = fixed(at_phone, phone.base, same_way: true)
-  frame at_speaker = place(origin: [1225.57 mm, 1074.28 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
-  joint speaker_place = fixed(at_speaker, speaker.base, same_way: true)
+  frame at_charger = place(origin: [1225.57 mm, 1075 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint charger_place = fixed(at_charger, charger_dock.base, same_way: true)
   frame at_board_desk = place(origin: [692 mm, 795.3 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint board_desk_place = fixed(at_board_desk, board_desk.base, same_way: true)
   // Clamps and cables.

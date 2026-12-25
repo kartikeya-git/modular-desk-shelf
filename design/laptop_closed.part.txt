@@ -1,0 +1,16 @@
+partdown 3
+part "Your other laptop, closed" {
+  color "#a9afb5"
+  bought
+  designation ""
+  mass 2 kg
+
+  // Only shows the fit, and isn't printed or bought. As set, a 15 inch MacBook Air M4.
+  param wide: length = 340.4 mm in 290..380 mm "Width"
+  param deep: length = 237.6 mm in 200..260 mm "Depth"
+  param thick: length = 11.5 mm in 11..26 mm "Thickness"
+  sketch plan on xy { outline = rect(wide, deep, center: [0, deep / 2], corner: 11 mm) }
+  body = extrude(plan, thick)
+  soft_rim = fillet(edges(body.top + body.bottom, body.sides), 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

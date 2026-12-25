@@ -1,0 +1,53 @@
+partdown 3
+assembly "Laptop stored under the shelf" {
+  // One 18 in section with nothing else under it. The brackets slide along the dowels to suit the laptop.
+  param laptop_wide: length = 340.4 mm in 290..370 mm "Laptop width"
+  param laptop_deep: length = 237.6 mm in 200..260 mm "Laptop depth"
+  param laptop_thick: length = 11.5 mm in 11..19 mm "Laptop thickness"
+  param room: length = 22 mm in 14..45 mm "Room under the dowels"
+  use left = part("end_leg.part")
+  use right = part("end_leg.part", mirror: yz)
+  use dowels = part("dowel.part", copies: 6)
+  use brackets = part("laptop_hanger.part", room: room, copies: 2)
+  use locks = part("twist_key.part", copies: 4)
+  use wedges = part("dowel_wedge.part", copies: 6)
+  use laptop = part("laptop_closed.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick)
+
+  let span = 2 * left.thick + dowels.length - 2 * left.dowel_in
+  let under = left.height - 8 mm - left.clearance / 2 - left.dowel_d
+  let x0 = span / 2
+  let half = laptop_wide / 2 + 2 mm + 12 mm
+  frame at_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint left_place = fixed(at_left, left.base, same_way: true)
+  frame at_right = place(origin: [span, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint right_place = fixed(at_right, right.base, same_way: true)
+  joint dowels_in = fixed(left.seats, dowels.seat)
+  frame at_near = place(origin: [x0 - half, 0, under], z: [0, 0, 1], x: [0, 1, 0])
+  joint near_place = fixed(at_near, brackets[0].base, same_way: true)
+  frame at_far = place(origin: [x0 + half, 0, under], z: [0, 0, 1], x: [0, -1, 0])
+  joint far_place = fixed(at_far, brackets[1].base, same_way: true)
+  // Upside-down twist keys, hooked over the dowels.
+  frame at_key_0 = place(origin: [x0 - half, -left.pitch, under + left.dowel_d / 2], z: [0, 0, -1], x: [0, 1, 0])
+  joint key_0 = fixed(at_key_0, locks[0].base, same_way: true)
+  frame at_key_1 = place(origin: [x0 - half, left.pitch, under + left.dowel_d / 2], z: [0, 0, -1], x: [0, 1, 0])
+  joint key_1 = fixed(at_key_1, locks[1].base, same_way: true)
+  frame at_key_2 = place(origin: [x0 + half, -left.pitch, under + left.dowel_d / 2], z: [0, 0, -1], x: [0, 1, 0])
+  joint key_2 = fixed(at_key_2, locks[2].base, same_way: true)
+  frame at_key_3 = place(origin: [x0 + half, left.pitch, under + left.dowel_d / 2], z: [0, 0, -1], x: [0, 1, 0])
+  joint key_3 = fixed(at_key_3, locks[3].base, same_way: true)
+  // The keys' arms press on the dowels.
+  fit key_grip = pinched(dowels, locks, by: 0.3 mm)
+  // It lies on rubber feet, 2.2 mm up.
+  frame at_laptop = place(origin: [x0, -laptop_deep / 2, under - room + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint laptop_place = fixed(at_laptop, laptop.base, same_way: true)
+
+  joint wedge_1 = fixed(left.lock_1, wedges[0].base, same_way: true)
+  joint wedge_2 = fixed(left.lock_2, wedges[1].base, same_way: true)
+  joint wedge_3 = fixed(left.lock_3, wedges[2].base, same_way: true)
+  joint wedge_4 = fixed(right.lock_1, wedges[3].base, same_way: true)
+  joint wedge_5 = fixed(right.lock_2, wedges[4].base, same_way: true)
+  joint wedge_6 = fixed(right.lock_3, wedges[5].base, same_way: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  check no_collisions(sweep: [])
+}

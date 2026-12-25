@@ -1,0 +1,27 @@
+partdown 3
+part "Your laptop" {
+  color "#a9afb5"
+  bought
+  designation ""
+  mass 2 kg
+
+  // Only shows the fit, and isn't printed or bought. As set, a 14 inch Zephyrus G14 (2025). A 15 inch MacBook Air M4 is 340.4 x 237.6 x 11.5 mm.
+  param wide: length = 311 mm in 290..380 mm "Width"
+  param deep: length = 220 mm in 200..260 mm "Depth"
+  param thick: length = 16.3 mm in 11..26 mm "Thickness, closed"
+  param open: angle = 105 deg in 60..130 deg "Lid opened"
+  let lid = 5 mm
+  let low = thick - lid
+
+  sketch base_plan on xy { outline = rect(wide, deep, center: [0, deep / 2], corner: 10 mm) }
+  body = extrude(base_plan, low)
+  sketch key_plan on body.top { keys = rect(wide - 50 mm, 92 mm, center: [0, deep - 72 mm], corner: 3 mm) + rect(110 mm, 66 mm, center: [0, 42 mm], corner: 3 mm) }
+  keyboard = extrude(key_plan, 0.3 mm)
+  color keyboard.top "#4a5057"
+  // The lid turns about the back edge.
+  frame hinge = place(origin: [0, deep - 5 mm, low], z: [0, sin(open), cos(open)], x: [1, 0, 0])
+  sketch lid_plan on hinge { outline = rect(wide, deep - 5 mm, center: [0, 5 mm - deep / 2 - 2.5 mm], corner: 10 mm) + rect(wide - 60 mm, 12 mm, center: [0, 0]) }
+  screen = extrude(lid_plan, lid)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

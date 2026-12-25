@@ -22,7 +22,7 @@ Numbers match the labels in the 3D design. Files are in [`design/`](../design), 
 | 3 | Locking wedge, 12.2 mm (end leg) or 6 mm (middle leg) | `dowel_wedge` | 5 | 100% | 3 g or less |
 | 4 | Top cover | `cover` | 4 | 10% | 124 g |
 | 5 | Sliding tray | `tray` | 3 | 30% | 94 g |
-| 6 | Drawer | `drawer` | 3 | 15% | 167 g |
+| 6 | Drawer | `drawer` | 3 | 15% | 164 g |
 | 7 | Hanging wall, and its wedge bar | `hanging_wall`, `wall_bar` | 2, 5 | 8%, 100% | 92 g, 12 g |
 | 8 | Back plate, 151.4 mm | `back_plate` | 3 | 15% | 83 g |
 | 8 | Back plate strip, one per riser | `back_strip` | 3 | 15% | |
@@ -58,12 +58,31 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 | 25 | Watch stand | `watch_stand` | 3 | 10% |
 | 26 | Gridfinity top, and four clips | `grid_top`, `grid_clip` | 3, 4 | 15%, 100% |
 | 27 | Phone and tablet holder | `phone_holder` | 3 | 10% |
-| 35 | Speaker stand | `wedge_stand` | 3 | 10% |
+| 35 | Speaker rail, two per speaker | `speaker_rail` | 2 | 10% |
+| 56 | Wireless charger dock | `charger_dock` | 2 | 10% |
 | 39 | Dowel clamp, two halves | `dowel_clamp` | 6 | 60% |
 | 40 | Desk clamp, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% |
 | 42 | Cable clip | `cable_clip` | 5 | 100% |
 | 43 | Cable organizer | `cable_comb` | 5 | 60% |
 | 44 | Cable duct | `cable_duct` | 3 | 10% |
+
+## Laptop parts
+
+| # | Part | File | Walls | Infill | About |
+|---|---|---|---|---|---|
+| 54 | Laptop stand: platform | `laptop_platform` | 3 | 15% | 107 g |
+| 54 | Arm (two) | `laptop_arm` | 6 | 40% | 102 g each |
+| 54 | Pin (two) | `laptop_pin` | 5 | 100% | 5 g each |
+| 54 | Foot (two) | `laptop_foot` | 3 | 20% | 16 g each |
+| 55 | Under-shelf bracket (two, with four twist keys) | `laptop_hanger` | 3 | 15% | 29 g each |
+
+![Laptop stand from above and below](../pictures/laptop_stand.png)
+
+- **Sizes:** one stand suits a 311 x 220 mm and a 340 x 238 mm laptop.
+- **Keep both feet on** unless the shelf is clamped to the desk. By hand calculation, a light shelf without them could tip from about 1 kg pressed on the laptop's front edge. On risers, set `lift` in `laptop_foot`.
+- **Brackets** need an 18 in section with no drawer, tray, hanging wall or back plate in it.
+- **Charger dock:** measure the charger's foot and set `foot_w` and `foot_d` before printing.
+- `laptop`, `laptop_closed` and `speaker` are stand-ins for the picture. Don't print them.
 
 ## Shopping list
 
@@ -72,7 +91,7 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 | 22 mm wooden dowel, 18 in (457 mm) | 6 | The long section, uncut |
 | 22 mm wooden dowel, 12 in (305 mm) | 6 | The short section, cut to 176.9 mm |
 | PLA filament | about 0.9 kg for the legs, wedges and end covers; more for covers, trays and drawers | |
-| 10 mm stick-on rubber feet | 2 per leg | Stops sliding |
+| 10 mm stick-on rubber feet | 2 per leg, 4 per laptop stand, 2 per speaker rail, 2 per laptop bracket | Stops sliding |
 | M6 x 40 thumb screw and M6 nut | 1 each | Desk clamp only |
 | 1/4-20 hex bolts | 2 per clamp, one long enough for what you mount | Dowel clamp only |
 | Cork disc, 90 mm across, 3 mm thick | 1 | Coaster; PLA softens under hot drinks |

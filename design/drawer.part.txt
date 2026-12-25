@@ -69,6 +69,16 @@ part "Drawer" {
   sketch tongue_slits on yz(xi + 0.5 mm) { slits = repeat(slot(from: [0, 6.5 mm], to: [0, height + 3 mm], width: 1.4 mm) + circle(d: 4.4 mm, center: [0, 8.1 mm]), at: [[tongue_from - 0.7 mm, 0], [tongue_to + 0.7 mm, 0]]) }
   free_right = cut(tongue_slits, depth: xi + 0.5 mm - gap_x)
   left_stop = mirror(boss_right + nub_right + nub_ramp + gap_right + free_right, across: yz)
+  // Honeycomb in the sides saves filament. It stays clear of the floor, the rim and the stop's springy tongues.
+  // why: the front and back stay whole, since they carry the load across to the runners. Each cell stands on a point, so it prints without support.
+  param cell: length = 12 mm in 6..16 mm "Honeycomb holes"
+  let web = 3 mm
+  let cell_step = cell + web
+  let cell_low = floor_t + 9 mm
+  let cell_high = height - 5 mm
+  sketch side_cells on yz(xi + 0.5 mm) { cells = repeat(turn(ngon(6, across: cell), 90 deg), at: spread(rect(depth - 12 mm - 90 mm, cell_high - cell_low, center: [(90 mm + depth - 12 mm) / 2, (cell_low + cell_high) / 2]), step: cell_step, margin: cell / 2, stagger: true)) }
+  side_comb = cut(side_cells, depth: wall + 1 mm)
+  left_comb = mirror(side_comb, across: yz)
   // A dip in the front to pull it by, so nothing sticks out.
   sketch scoop_plan on xz(-depth - 1 mm) { dip = path([-scoop / 2 - 8 mm, height + 1 mm], line([-scoop / 2, height]), arc([-scoop / 2 + 12 mm, height - 13 mm], through: [-scoop / 2 + 5 mm, height - 9 mm]), line([scoop / 2 - 12 mm, height - 13 mm]), arc([scoop / 2, height], through: [scoop / 2 - 5 mm, height - 9 mm]), line([scoop / 2 + 8 mm, height + 1 mm])) }
   scoop_cut = cut(scoop_plan, both: true, depth: 14 mm)

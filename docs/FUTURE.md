@@ -31,7 +31,6 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 | Laptop wedges | `wedge_stand` | Laptop size |
 | Upright laptop stand | `laptop_dock` | Laptop thickness |
 | Front laptop rests with ties | `front_rest`, `front_tie` | About 29 cm of desk in front; doesn't work with leg risers |
-| Laptop bracket, hanging | `laptop_hanger` | Laptop size |
 | Laptop bracket, on a leg | `laptop_ledge` | Laptop size |
 | **Lights and mounts** | | |
 | LED light mount | `light_mount` | Light's diameter |
@@ -53,10 +52,11 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - Wedge splitting in the end cap and the space-saving corner.
 - The cable clip, dowel clamp and desk clamp on 22.5 mm dowels.
 - A shove on a raised end leg, one of the lower strength results.
-- Tipping of a loaded shelf.
+- Tipping of a loaded shelf, by an open drawer or the laptop stand.
+- The laptop stand's pull on the second dowel, its feet, the speaker rails and the charger dock. These were only judged by hand.
 
 ## Still to decide
 
 - Which printer, and its bed size.
 - The desk's thickness, for the desk clamp.
-- Sizes of the laptop, phone, chargers, earbuds, speakers and controller.
+- Size of the wireless charger's foot, where the speakers' own feet sit, and sizes of the phone, earbuds and controller.

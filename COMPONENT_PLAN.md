@@ -2,6 +2,16 @@
 
 The design notes: what each part does, the reasons behind it, and the strength results. Nothing has been printed yet.
 
+## Laptop, speaker and charger parts (25 December 2026)
+
+All estimates; nothing has been printed. All 28 strength tests reach the target of 2.
+
+- **Laptop stand (54):** hooks onto the front dowels and reaches forward, tilted 22 degrees, in three positions, with no screws. An open X-shaped platform keeps a laptop's bottom vents clear. A laptop plus 5 kg leaned on one arm 2.07; the laptop alone for months 7.5; a hand on a corner 2.9. Two feet reach down to the desk to stop the shelf tipping. A full-size keyboard only fits underneath with the feet off, so clamp the shelf then.
+- **Under-shelf brackets (55):** hang from the dowels on twist keys and hold a closed laptop. One bracket carrying all 2 kg for months 2.06.
+- **Speaker rails (35):** two under each speaker, tilting it up 8 degrees. Sized for a speaker 140 mm wide and up to 197.5 mm deep. They replace the old wedge stand.
+- **Charger dock (56):** a low tray sized from a listing (100 x 110 mm), with a way out for the cable.
+- **Drawer (6):** honeycomb sides, 164 g. Full and closed 3.3, open with 3 kg 3.1, yanked onto one stop 2.5.
+
 ## Lightened parts (25 December 2026)
 
 This section replaces older weights, print settings and strength figures below. Current settings are in [`docs/PARTS.md`](docs/PARTS.md). Nothing has been printed, so all of these are estimates.

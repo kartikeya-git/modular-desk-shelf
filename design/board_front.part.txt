@@ -17,6 +17,8 @@ part "Name board, the shelf" {
     t7 = text("5 Sliding tray", height: 9.5 mm, at: [375 mm, 33 mm], stroke: 1.52 mm, align: center)
     t8 = text("5 Tray, 6 Drawer", height: 9.5 mm, at: [547 mm, 33 mm], stroke: 1.52 mm, align: center)
     t10 = text("50 End cover", height: 9.5 mm, at: [4 mm, 33 mm], stroke: 1.52 mm, align: left)
+    t11 = text("54 Laptop stand", height: 9.5 mm, at: [150 mm, 61 mm], stroke: 1.52 mm, align: center)
+    t12 = text("35 Speaker stand", height: 9.5 mm, at: [372 mm, 61 mm], stroke: 1.52 mm, align: center)
     t9 = text("The shelf", height: 16 mm, at: [10 mm, 9 mm], stroke: 2.56 mm, align: left)
   }
   words = extrude(word_plan, 0.4 mm)

@@ -1,0 +1,64 @@
+{
+ "title": "Laptop, for months",
+ "format": "4.156",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "laptop_arms[0]",
+ "inputs": [
+  "laptop_platform.deep",
+  "laptop_arms.reach",
+  "laptop_arms.tilt",
+  "laptop_arms.wide",
+  "laptop.deep",
+  "laptop.mass",
+  "end_left.pitch"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=drwl18m2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,19,0 6o2lq,3,0 8ju1w,7,0 8k3yb,1,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bqgc8,1,1 bvlgv,1,0 ci4er,80,2 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 hgd19,2,1 i0jta,2,0 i1itc,2,1 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,82,0 lvct4,1,0 m06qf,12,0 mkdce,1,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,1 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 vj1ko,1,0 von1a,1,0 wlhit,1,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,1,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;bqgc8:contact=-11,11,-11,11 -150,46,-150,46 -57.4,28.6,-48.7,28.6;ci4er:contact=-11,11,-11,-11,11,11 -150,46,-11,22,11,44 -57.4,28.6,-22,-22,0,0;hgd19:contact=-11,11,-11,11 -150,46,-150,-105 -57.4,28.6,-57.4,-51.2;i1itc:contact=-11,11,-11,11 -150,46,11.4,20.6 -57.4,28.6,-21.5,14;rol4g:contact=-11,11,-11,11 -150,46,-150,46 -57.4,28.6,-39.1,28.6;ci4er:material=Wood dowel;laptop_platform.deep @ laptop_platform.deep:mm1:222 @ laptop_platform.deep=222;laptop_arms.reach @ laptop_arms.reach:mm1:150 @ laptop_arms.reach=150;laptop_arms.tilt @ laptop_arms.tilt:deg1:22 @ laptop_arms.tilt=22;laptop_arms.wide @ laptop_arms.wide:mm1:22 @ laptop_arms.wide=22;laptop.deep @ laptop.deep:mm1:220 @ laptop.deep=220;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;end_left.pitch @ end_left.pitch:mm1:33 @ end_left.pitch=33;5u6no:layout=457000,588.8,588.3,715.5,-42.3,22,196,86;ci4er:layout=393000,588.3,619.4,717.9,-18.8,22,196,86;8k3yb:layout=0,0,144,0,0,22,196,86;bqgc8:layout=55500,0,72,-49.9,-0.6,22,196,86;rol4g:layout=106000,0,72,-24.7,111.9,22,196,86;making=iyvxux;weighed=k3fr8x,qhhciq;#=oiymgh",
+  "touches": "0=1;0:ci4er=1;1=1;1:bqgc8=1;2=1;2:ci4er=1",
+  "strength": "formed=",
+  "answer": "source=drwl18m2166136261;axis=z;solid=3115303584;strength=4051710540;up=[0,0,1];asked=2078728383;seconds=11",
+  "edges": "e2vf50=y -11~5 -11.18~46 near min:-11.18 min0:9,z -8~0 -22.35~0 near max:0 min:-22.35|pin_hole flat [0,1,0] from [-4.7,9,0] to [4.7,9,15.64] 0t7z-bt4j-100-nnry-@r34j;5hg5xe=x 0~0 -9~9 middle min:-9 max:9,y -86~-86 -97.35~-11.13 near max0:-93.73 min1:-68.06,z -22.75~-22.75 -27.33~7.5 near max2:-22.5 min:-27.33|arm flat [0,0.93,0.37] from [-11,-94.85,-22.03] to [11,-94.1,-20.18] 0t7z-mady-108-irus-fjke-@bkgw|arm concave [1,0,0] from [-11,-76.06,-27.12] to [11,-74,-25.62] 0t7z-vogy-142-maa0-qvys-@8upt|arm flat [0,0.37,-0.93] from [-9,-101.06,-35.83] to [9,-68.06,-22.5] 0t7z-nbtd-108-uqjx-xzx9-@idy1;1ur1eip=x 0~0 -9~9 middle min:-9 max:9,y 33~33 0~46 middle min0:20.8 max:46,z -22.35~-22.35 -22.35~-22.35 near min:-22.35 min:-22.35|pin_hole flat [0,-1,0] from [-4.7,20.8,-33.65] to [4.7,20.8,-22.35] 0t7z-m3x4-100-ych2-@ouct"
+ },
+ "partBox": [
+  [-11,-150,-57.38],
+  [11,46,28.63]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": "3600000 s",
+ "clamps": [
+  {
+   "name": "Front dowel",
+   "faces": [
+    "arm concave [1,0,0] from [-11,-11.18,-22.35] to [11,0,0] 0t7z-bhir-157-zl83-krzv-@m88h",
+    "arm flat [0,0,-1] from [-11,0,0] to [11,46,0] 0t7z-j8fi-91-kfxj-wrom-@zd50"
+   ],
+   "between": {
+    "y": ["-11 mm","5 mm"],
+    "z": ["-8 mm",0]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Half the laptop",
+   "faces": [
+    "arm flat [0,-0.37,0.93] from [-11,-97.35,-27.33] to [11,-11.13,7.5] 0t7z-jyec-68-wd7q-vkpu-@85kw"
+   ],
+   "spot": [0,"-86.37 mm","-22.88 mm"],
+   "force": [0,0,"-9.80665 N"],
+   "supports": false
+  },
+  {
+   "name": "Second dowel",
+   "faces": [
+    "arm flat [0,0,1] from [-11,0,-22.35] to [11,46,-22.35] 0t7z-kcpd-100-g4df-p3mb-@0seg"
+   ],
+   "spot": [0,"33 mm","-22.35 mm"],
+   "force": [0,0,"-22.6969466 N"],
+   "supports": true
+  }
+ ]
+}

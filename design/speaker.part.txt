@@ -1,0 +1,23 @@
+partdown 3
+part "Your speaker" {
+  color "#e8e6e1"
+  bought
+  designation ""
+  mass 2.5 kg
+
+  // rough: the outside size of an active Edifier MR4, from its published figures. The passive one is 184 mm deep. Rounding, cones and knob are guessed, and the back isn't drawn.
+  param wide: length = 140 mm in 100..200 mm "Width"
+  param deep: length = 197.5 mm in 120..260 mm "Depth"
+  param tall: length = 228 mm in 150..320 mm "Height"
+  // y = 0 is the back, and the front is toward -Y.
+  sketch plan on xy { outline = rect(wide, deep, center: [0, -deep / 2], corner: 5 mm) }
+  box = extrude(plan, tall)
+  sketch woofer_plan on box.front { ring = circle(d: 112 mm, center: [0, 84 mm]) }
+  woofer = cut(woofer_plan, depth: 4 mm)
+  color woofer.floor "#3a3f45"
+  sketch dome_plan on box.front { ring = circle(d: 52 mm, center: [0, 178 mm]) }
+  tweeter = cut(dome_plan, depth: 3 mm)
+  color tweeter.floor "#3a3f45"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

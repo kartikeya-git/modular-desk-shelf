@@ -1,0 +1,41 @@
+partdown 3
+part "Speaker rail" {
+  material "PLA"
+  color "#7d9c86"
+  made by print(walls: 2, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: tipped back, since on a shelf these speakers stand below the ears. Sized for an Edifier MR4: 140 mm wide, and 184 or 197.5 mm deep.
+  param tilt: angle = 8 deg in 0..12 deg "Tilts the speaker up"
+  param long: length = 186 mm in 150..200 mm "Length, front to back"
+  param wide: length = 20 mm in 20..40 mm "Width"
+  param back_h: length = 15 mm in 15..40 mm "Back height"
+  param lip: length = 7 mm in 0..12 mm "Back lip"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let b = long / 2
+  let k = tan(tilt)
+  let top = formula(y, is: back_h + (b - y) * k)
+
+  // One of a pair. It rests on the dowels, high at the front (-Y), with a lip at the back that the speaker leans on.
+  sketch side_view on yz {
+    outer = polygon([[-b + 9 mm, 0], [b, 0], [b, top(b) + lip], [b - 5 mm, top(b) + lip], [b - 5 mm, top(b - 5 mm)], [-b, top(-b)], [-b, top(-b) - 9 mm]], corner: [5 mm, 2 mm, 2 mm, 2 mm, 0, 4 mm, 5 mm])
+    // Open truss on both sides of the key.
+    windows = polygon([[-b + 18 mm, 7 mm], [-54 mm, 7 mm], [-b + 18 mm, top(-b + 18 mm) - 7 mm]], corner: 2 mm) + polygon([[-46 mm, 7 mm], [-46 mm, top(-46 mm) - 7 mm], [-b + 26 mm, top(-b + 26 mm) - 7 mm]], corner: 1.5 mm) + polygon([[-39 mm, 6.5 mm], [-14 mm, 6.5 mm], [-14 mm, top(-14 mm) - 6.5 mm], [-39 mm, top(-39 mm) - 6.5 mm]], corner: 3 mm) + polygon([[15 mm, 6.5 mm], [40 mm, 6.5 mm], [40 mm, top(40 mm) - 6.5 mm], [15 mm, top(15 mm) - 6.5 mm]], corner: 3 mm)
+    outline = outer - windows
+  }
+  rail = extrude(side_view, wide, both: true)
+  soft_edges = chamfer(edges(rail.start + rail.end, rail.side(outer)), 0.8 mm)
+  // Seats for two 10 mm stick-on rubber feet, which also keep the speaker's hum out of the shelf.
+  foot_seats = hole(rail.side(outer.edge[4]), at: [[0, -b + 16 mm, top(-b + 16 mm)], [0, b - 22 mm, top(b - 22 mm)]], d: 10.4 mm, depth: 0.8 mm)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(wide / 2 + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 mm + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, b - 5 mm, top(b - 5 mm) + 1.2 mm], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  // why: on its side it needs no support, and the layers run along the rail.
+  frame print_bed = place(rail.start, at: [0, 0])
+}

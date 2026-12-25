@@ -41,7 +41,6 @@
    "duct": [],
    "keys": [],
    "phone": [],
-   "speaker": [],
    "dowel_clamp": [],
    "desk_clamp": [],
    "clamp_pad": [],
@@ -69,7 +68,10 @@
    "board_post": [],
    "board_dowel_clamp": [],
    "board_desk_clamp": [],
-   "loose_post": []
+   "loose_post": [],
+   "charger_dock": [],
+   "under_shelf": [],
+   "board_store": []
   }
  },
  "props": {
@@ -117,9 +119,9 @@
    "model": "book",
    "size": 0.85,
    "at": [
-    "93 mm",
-    0,
-    "long_dowels.zmax"
+    "780 mm",
+    "-40 mm",
+    0
    ],
    "color": "#8a4b3c"
   },
@@ -127,8 +129,8 @@
    "model": "book",
    "size": 0.8,
    "at": [
-    "75 mm",
-    "-275 mm",
+    "790 mm",
+    "-330 mm",
     0
    ],
    "turn": [
@@ -197,7 +199,6 @@
     "door_keys on drawer",
     "my_phone on tray",
     "mug on cover",
-    "novel on long_dowels",
     "paperback on novel",
     "joint of drawer_pull under 3 mm",
     "joint of tray_pull under 3 mm"
@@ -208,6 +209,24 @@
     "end_right.ymin >= -115 mm"
    ],
    "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "charger_dock",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "under_shelf",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "board_store",
+     "opacity": 0
+    },
     {
      "t": 0,
      "for": "0.05 s",
@@ -386,12 +405,6 @@
      "t": 0,
      "for": "0.05 s",
      "change": "phone",
-     "opacity": 0
-    },
-    {
-     "t": 0,
-     "for": "0.05 s",
-     "change": "speaker",
      "opacity": 0
     },
     {

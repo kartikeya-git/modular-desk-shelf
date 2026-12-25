@@ -1,0 +1,53 @@
+partdown 3
+part "Charger dock" {
+  material "PLA"
+  color "#7d9c86"
+  made by print(walls: 2, infill: 10)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: the listed outside size of a Toreto Mag Swift is 100 x 110 x 80 mm. Measure its foot, and set these two before printing.
+  param foot_w: length = 100 mm in 50..140 mm "Charger's foot, width"
+  param foot_d: length = 110 mm in 50..140 mm "Charger's foot, depth"
+  param rim: length = 5 mm in 3..12 mm "Rim height"
+  param foot_round: length = 12 mm in 1..70 mm "Rounding of the foot's corners"
+  use key = part("twist_key.part")
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let deck = kz + 3.2 mm
+  let wall = 4 mm
+  let w = foot_w + 1 mm + 2 * wall
+  // why: at least 90 deep, so it stands on four dowels.
+  let l = max(foot_d + 1 mm + 2 * wall, 90 mm)
+  let rr = min(foot_round + 0.5 mm, min(foot_w, foot_d) / 2)
+
+  // A low pebble that rests on the dowels, with a raised corner at each side of the charger's foot.
+  sketch plan on xy { outline = rect(w, l, corner: rr + wall) }
+  dock = extrude(plan, deck + rim)
+  sketch well_plan on dock.top { well = rect(foot_w + 1 mm, foot_d + 1 mm, corner: rr) }
+  well = cut(well_plan, depth: rim)
+  // Low sides, so the phone, watch and earbuds are easy to reach, and the cable can leave on any side.
+  sketch dip_front on xz { dip = polygon([[-w / 2 + 30 mm, deck], [-w / 2 + 24 mm, deck + rim + 1 mm], [w / 2 - 24 mm, deck + rim + 1 mm], [w / 2 - 30 mm, deck]]) }
+  dips = cut(dip_front)
+  sketch dip_side on yz { dip = polygon([[-l / 2 + 30 mm, deck], [-l / 2 + 24 mm, deck + rim + 1 mm], [l / 2 - 24 mm, deck + rim + 1 mm], [l / 2 - 30 mm, deck]]) }
+  side_dips = cut(dip_side)
+  // Two flutes round the side, like the legs' grooves.
+  sketch flute_plan on xy(2.6 mm) { ring = rect(w + 4 mm, l + 4 mm, corner: rr + wall + 2 mm) - rect(w - 1.6 mm, l - 1.6 mm, corner: rr + wall - 0.8 mm) }
+  flute_low = cut(flute_plan, depth: 1.2 mm)
+  sketch flute_plan_2 on xy(6.6 mm) { ring = rect(w + 4 mm, l + 4 mm, corner: rr + wall + 2 mm) - rect(w - 1.6 mm, l - 1.6 mm, corner: rr + wall - 0.8 mm) }
+  flute_high = cut(flute_plan_2, depth: 1.2 mm)
+  // Slots that let the charger's heat out downward, between the dowels.
+  sketch vent_plan on xy(deck) {
+    vents = repeat(slot(from: [-foot_w / 2 + 18 mm, 0], to: [foot_w / 2 - 18 mm, 0], width: 7 mm), at: [[0, -33 mm], [0, 33 mm]])
+  }
+  vents = cut(vent_plan)
+  // The cable drops through here, between the two rear dowels, and leaves under the shelf. Wide enough for a USB-C plug.
+  sketch cable_plan on xy(deck + rim + 1 mm) { gate = rect(14 mm, 17 mm, center: [0, l / 2 - 2 mm], corner: 2 mm) }
+  cable_gate = cut(cable_plan)
+  // Keyway for the twist key: open at one side, and closed just past the middle.
+  sketch keyway_plan on yz(w / 2 + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: w / 2 + 1 mm + ks)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(dock.bottom, at: [0, 0])
+}
