@@ -1,0 +1,63 @@
+partdown 3
+part "Laptop bracket, leg clamp" {
+  material "PLA"
+  color "#c58b6a"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the second way the user asked for, alongside the hanging brackets: it grips a leg instead of the dowels. Two hooked tabs ride in the leg's tray slots and carry the weight, and a screw clamps a jaw round the leg's front edge. Make one for each leg, the second mirrored.
+  use leg = part("end_leg.part")
+  param laptop_wide: length = 340.4 mm in 290..370 mm "Laptop width"
+  param bay: length = 425.2 mm in 250..440 mm "Between the legs"
+  param long: length = 180 mm in 120..200 mm "Length, front to back"
+  // From the leg's face to the laptop's side.
+  let gap = (bay - laptop_wide) / 2 - 1.5 mm
+  let t = 7 mm
+  let floor_t = 6 mm
+  let under = 12 mm
+  let tall = 2 * leg.step + 6.6 mm
+  let front = -leg.width / 2 - 0.4 mm
+  let jaw = 17 mm
+  // Outer face of the jaw, clear of an end cover.
+  let out_in = leg.thick + 4.5 mm
+  let out_far = out_in + 13 mm
+  // why: the screw tries to spread the C, so the leg side of it is thick at the front.
+  let hip = 16 mm
+  let screw_y = front + 8 mm
+  let screw_z = 12 mm
+
+  // x = 0 is the leg's inner face, y = 0 the middle of the leg, and z = 0 the floor of the lower tray slot it uses.
+  sketch end_view on xz(-(front + long)) { outline = polygon([[-0.6 mm, -floor_t], [-0.6 mm, tall], [-t - 0.6 mm, tall], [-t - 0.6 mm, 0], [-gap - under, 0], [-gap - under, -floor_t]], corner: [1 mm, 2 mm, 3 mm, 4 mm, 2 mm, 2 mm]) }
+  bracket = extrude(end_view, long + 0.4 mm)
+  // why: two heels below the floor press on the leg's face lower down, so the hooks pull far less on the thin ledges in the leg's slots. Each starts on a slope, so it prints without support.
+  let heel = 18 mm
+  let heel_long = 24 mm
+  let back_heel = front + long - 46 mm
+  sketch heel_side on yz(-t - 0.6 mm) { outline = polygon([[front + 6 mm, -floor_t + 0.5 mm], [front + 6.5 mm + heel, -floor_t - heel], [front + 6 mm + heel + heel_long, -floor_t - heel], [front + 6 mm + heel + heel_long, -floor_t + 0.5 mm]]) + polygon([[back_heel - heel - 0.5 mm, -floor_t + 0.5 mm], [back_heel, -floor_t - heel], [back_heel + heel_long, -floor_t - heel], [back_heel + heel_long, -floor_t + 0.5 mm]]) }
+  heels = extrude(heel_side, t)
+  // why: the tabs start short of the front. Joined to the C, their tips would be where it cracks.
+  sketch tab_view on xz(-(front + long)) { outline = repeat(polygon([[-2 mm, 0], [2.3 mm, 0], [3 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, leg.slot_h - 0.3 mm], [-2 mm, leg.slot_h - 0.3 mm]]), at: [[0, 0], [0, 2 * leg.step]]) }
+  tabs = extrude(tab_view, long - 10 mm)
+  // The C that wraps the leg's front edge.
+  sketch jaw_plan on xy(-floor_t) { outline = polygon([[-hip, front - jaw], [out_far, front - jaw], [out_far, front + 22 mm], [out_in, front + 22 mm], [out_in, front], [-0.6 mm, front], [-0.6 mm, front + 30 mm], [-hip, front + 30 mm]], corner: [5 mm, 6 mm, 4 mm, 1 mm, 4 mm, 3 mm, 1 mm, 6 mm]) }
+  clamp = extrude(jaw_plan, floor_t + tall + 5 mm)
+  // The screw and its nut, which drops into a trap on the leg side, so tightening seats it.
+  sketch screw_plan on yz(out_far + 1 mm) { screw = circle(d: 6.6 mm, center: [screw_y, screw_z]) }
+  screw_hole = cut(screw_plan, depth: out_far - out_in + 2 mm)
+  sketch nut_plan on yz(out_in + 5.4 mm) { nut = ngon(6, across: 10.3 mm, center: [screw_y, screw_z]) }
+  nut_trap = cut(nut_plan, depth: 6 mm)
+  // A low fence keeps the laptop from drifting sideways, and two rubber feet keep it from sliding out.
+  sketch fence_plan on xz(-(front + long - 12 mm)) { fence = polygon([[-gap, -1 mm], [-gap, 4 mm], [-gap + 1 mm, 5 mm], [-gap + 3 mm, 5 mm], [-gap + 3 mm, -1 mm]]) }
+  fence = extrude(fence_plan, long - 26 mm)
+  sketch seat_plan on xy { seats = repeat(circle(d: 10.4 mm), at: [[-gap - 6 mm, front + 36 mm], [-gap - 6 mm, front + long - 30 mm]]) }
+  foot_seats = cut(seat_plan, depth: 0.8 mm)
+  // Openings between the leg and the fence save plastic and let air past.
+  sketch vent_plan on xy { vents = repeat(rect(gap - t - 16 mm, 40 mm, center: [-(gap + t) / 2 - 1 mm, 0], corner: 8 mm), at: [[0, front + 45 mm], [0, front + 95 mm], [0, front + 145 mm]]) }
+  vents = cut(vent_plan, depth: floor_t + 1 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // The laptop's bottom, on its rubber feet, this far above the frame above.
+  let feet_up = 2.2 mm
+  // why: standing on the jaw at its front, the tabs and ledge grow straight up with no support.
+  frame print_bed = place(clamp.front, at: [0, 0])
+}

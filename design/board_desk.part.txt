@@ -19,8 +19,6 @@ part "Name board, Desk items and device holders" {
     t13 = text("clipped on a cover", height: 9.5 mm, at: [162.57 mm, 182.98 mm], stroke: 1.52 mm, align: center)
     t9 = text("27 Phone and", height: 9.5 mm, at: [375.14 mm, 195.98 mm], stroke: 1.52 mm, align: center)
     t10 = text("tablet holder", height: 9.5 mm, at: [375.14 mm, 182.98 mm], stroke: 1.52 mm, align: center)
-    t11 = text("56 Wireless", height: 9.5 mm, at: [533.57 mm, 195.98 mm], stroke: 1.52 mm, align: center)
-    t12 = text("charger dock", height: 9.5 mm, at: [533.57 mm, 182.98 mm], stroke: 1.52 mm, align: center)
   }
   words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"

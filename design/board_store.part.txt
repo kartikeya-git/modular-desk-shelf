@@ -5,11 +5,12 @@ part "Name board, Laptop under the shelf" {
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4 mm) { outline = rect(532 mm, 330 mm, center: [266 mm, 165 mm], corner: 6 mm) }
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(1100 mm, 330 mm, center: [550 mm, 165 mm], corner: 6 mm) }
   plate = extrude(plate_plan, 1 mm)
   sketch word_plan on xy(-0.5 mm) {
     t1 = text("Laptop stored under the shelf", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
     t2 = text("55 Laptop brackets, a pair, with four twist keys (12)", height: 9.5 mm, at: [14 mm, 40 mm], stroke: 1.52 mm, align: left)
+    t3 = text("56 Laptop brackets that clamp on the legs, with two knobs", height: 9.5 mm, at: [574 mm, 40 mm], stroke: 1.52 mm, align: left)
   }
   words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"

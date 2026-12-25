@@ -1,0 +1,21 @@
+partdown 3
+part "Clamp knob" {
+  material "PLA"
+  color "#d9a441"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Takes an M6 hex bolt's head, or an M6 nut, so it turns by hand.
+  param across: length = 24 mm in 20..28 mm "Diameter"
+  sketch plan on xy { outline = circle(d: across) - spin(circle(d: 4.4 mm, center: [across / 2 + 0.6 mm, 0]), count: 12) }
+  knob = extrude(plan, 10 mm)
+  soft_ends = chamfer(edges(knob.start + knob.end, knob.sides), 0.6 mm)
+  sketch trap_plan on knob.end { trap = ngon(6, across: 10.3 mm) }
+  trap = cut(trap_plan, depth: 5.5 mm)
+  bore = hole(knob.start, at: [0, 0], d: 6.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the bolt head or nut sits.
+  frame trap_floor = place(origin: [0, 0, 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(knob.start, at: [0, 0])
+}

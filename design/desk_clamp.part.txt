@@ -9,6 +9,8 @@ part "Desk clamp" {
   // rough: a common desk. Measure yours.
   param desk: length = 25 mm in 12..45 mm "Desk thickness"
   param wide: length = 30 mm in 24..40 mm "Width"
+  // why: under the laptop mount it is printed with a short front, which clears a back plate there.
+  param front: length = 20.4 mm in 6..24 mm "Reach in front of the dowel"
   let zd = leg.height - 8 mm - (leg.dowel_d + leg.clearance) / 2
   let jaw = desk + 10 mm
   let r = leg.dowel_d / 2 + 0.4 mm
@@ -17,7 +19,7 @@ part "Desk clamp" {
 
   // Hooks over the rear dowel and reaches down round the desk's edge. z = 0 is the desk top, and y = 0 the dowel.
   sketch side_view on yz {
-    body = polygon([[-r - 9 mm, zd - 4 mm], [edge, zd - 4 mm], [edge, -jaw], [-14 mm, -jaw], [-14 mm, -jaw - 14 mm], [edge + 14 mm, -jaw - 14 mm], [edge + 14 mm, leg.height], [-r - 9 mm, leg.height]], corner: [2 mm, 7 mm, 6 mm, 2 mm, 3 mm, 12 mm, 14 mm, 8 mm])
+    body = polygon([[-front, zd - 4 mm], [edge, zd - 4 mm], [edge, -jaw], [-14 mm, -jaw], [-14 mm, -jaw - 14 mm], [edge + 14 mm, -jaw - 14 mm], [edge + 14 mm, leg.height], [-front, leg.height]], corner: [2 mm, 7 mm, 6 mm, 2 mm, 3 mm, 12 mm, 14 mm, 8 mm])
     outline = body - circle(r: r, center: [0, zd]) - rect(2 * r, 20 mm, center: [0, zd - 10 mm])
   }
   clamp = extrude(side_view, wide, both: true)

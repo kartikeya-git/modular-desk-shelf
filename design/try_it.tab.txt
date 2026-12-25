@@ -1,13 +1,16 @@
 {
  "title": "Try it",
  "show": "world",
+ "floor": {
+  "z": 0
+ },
  "format": "4.156",
  "migratedFrom": "5ofg1j=qjb000",
  "physics": 8,
  "result": "simulated",
  "place": {
   "like": "desk",
-  "wall": "end_left.ymax + 4 mm",
+  "wall": "end_left.ymax + 100 mm",
   "edge": "-470 mm"
  },
  "design": {
@@ -69,7 +72,10 @@
    "board_dowel_clamp": [],
    "board_desk_clamp": [],
    "loose_post": [],
-   "charger_dock": [],
+   "laptop_clamp": [],
+   "laptop_clamp_screw": [],
+   "laptop_pad": [],
+   "under_shelf_legs": [],
    "under_shelf": [],
    "board_store": []
   }
@@ -104,8 +110,8 @@
   "mug": {
    "model": "mug",
    "at": [
-    "690 mm",
-    "-215 mm",
+    "260 mm",
+    "-300 mm",
     0
    ],
    "turn": [
@@ -198,7 +204,7 @@
    "expect": [
     "door_keys on drawer",
     "my_phone on tray",
-    "mug on cover",
+    "mug on long_dowels",
     "paperback on novel",
     "joint of drawer_pull under 3 mm",
     "joint of tray_pull under 3 mm"
@@ -212,13 +218,13 @@
     {
      "t": 0,
      "for": "0.05 s",
-     "change": "charger_dock",
+     "change": "under_shelf",
      "opacity": 0
     },
     {
      "t": 0,
      "for": "0.05 s",
-     "change": "under_shelf",
+     "change": "under_shelf_legs",
      "opacity": 0
     },
     {
@@ -584,10 +590,10 @@
      "for": "1.6 s",
      "carry": "mug",
      "to": [
-      "cover",
-      "cover.length / 2",
+      "end_left",
+      "372 mm",
       "-20 mm",
-      "cover.height + 1.5 mm"
+      "end_left.height - 6.5 mm"
      ],
      "turn": [
       0,

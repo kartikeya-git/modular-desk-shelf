@@ -1,0 +1,46 @@
+partdown 3
+part "Speaker stand" {
+  material "PLA"
+  color "#c9a06a"
+  made by print(walls: 2, infill: 5)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: one solid piece per speaker, as the user wants. It tips the speaker back so the tweeter points at the ears, and soft pads above and strips below keep its hum out of the shelf or desk. Print two.
+  param tilt: angle = 10 deg in 0..15 deg "Tilt back"
+  param wide: length = 150 mm in 144..180 mm "Width"
+  // why: the active MR4's depth. Its front sits level with the stand's front, so the stand top doesn't bounce sound, and the lip catches its back. The passive one, 184 mm, can be printed for with 184.
+  param speaker_deep: length = 197.5 mm in 160..215 mm "Speaker depth"
+  param back_h: length = 16 mm in 12..60 mm "Height at the back"
+  let lip_t = 6 mm
+  let lip_h = 6 mm
+  let deep = speaker_deep + 0.75 mm + lip_t
+  let f = -deep / 2
+  let k = tan(tilt)
+  // The top slopes down toward the back.
+  let top = formula(y, is: back_h + (deep / 2 - y) * k)
+  let lip_y = deep / 2 - lip_t
+
+  sketch side_view on yz { outline = polygon([[f, 0], [-f, 0], [-f, top(-f)], [f, top(f)]], corner: [3 mm, 3 mm, 2 mm, 3 mm]) }
+  body = extrude(side_view, wide, both: true)
+  // A low lip behind the speaker.
+  sketch lip_view on yz { outline = polygon([[lip_y, top(lip_y) - 1 mm], [-f, top(-f) - 1 mm], [-f, top(-f) + lip_h], [lip_y, top(lip_y) + lip_h]], corner: [0, 0, 2.5 mm, 2.5 mm]) }
+  lip = extrude(lip_view, wide - 36 mm, both: true)
+  // Round corners, seen from above.
+  sketch plan on xy { footprint = rect(wide, deep, corner: 16 mm) }
+  corners = cut(plan, outside: true)
+  // Two lines all round, like the slots on the shelf's legs.
+  sketch band_plan on xy(6.5 mm) { ring = rect(wide + 4 mm, deep + 4 mm) - rect(wide - 2.4 mm, deep - 2.4 mm, corner: 14.8 mm) }
+  low_line = cut(band_plan, depth: 2 mm)
+  sketch band_plan_2 on xy(12.5 mm) { ring = rect(wide + 4 mm, deep + 4 mm) - rect(wide - 2.4 mm, deep - 2.4 mm, corner: 14.8 mm) }
+  high_line = cut(band_plan_2, depth: 2 mm)
+  // Seats for four 20 mm stick-on silicone or sorbothane pads, which the speaker sits on.
+  pad_seats = hole(body.side(edge[2]), at: [[-48 mm, f + 30 mm, top(f + 30 mm)], [48 mm, f + 30 mm, top(f + 30 mm)], [-48 mm, f + 150 mm, top(f + 150 mm)], [48 mm, f + 150 mm, top(f + 150 mm)]], d: 21 mm, depth: 1.2 mm)
+  // Seats for two strips of 2 mm cork or foam. Running front to back, they bridge the dowels however the stand is turned.
+  sketch strip_plan on body.bottom { strips = repeat(rect(22 mm, deep - 36 mm, corner: 4 mm), at: [[-45 mm, 0], [45 mm, 0]]) }
+  strip_seats = cut(strip_plan, depth: 1.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the speaker's bottom back edge sits: its front level with the stand's, on pads that stand 1.8 mm proud.
+  frame seat = place(origin: [0, f + speaker_deep * cos(tilt) + 1.8 mm * sin(tilt), top(f) - speaker_deep * sin(tilt) + 1.8 mm * cos(tilt)], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

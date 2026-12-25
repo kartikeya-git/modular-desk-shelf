@@ -1,0 +1,55 @@
+partdown 3
+assembly "Laptop under the shelf, leg clamps" {
+  // The same one-section store as the hanging brackets, held by brackets clamped to the legs instead.
+  param laptop_wide: length = 340.4 mm in 290..370 mm "Laptop width"
+  param laptop_deep: length = 237.6 mm in 200..260 mm "Laptop depth"
+  param laptop_thick: length = 11.5 mm in 11..19 mm "Laptop thickness"
+  // why: its tabs take this slot and the one two above, so the highest choice is 4. Below 2, the brackets' heels would meet the desk.
+  param rung: count = 4 in 2..4 "Lower tray slot the brackets use"
+  use left = part("end_leg.part")
+  use right = part("end_leg.part", mirror: yz)
+  use dowels = part("dowel.part", copies: 6)
+  use wedges = part("dowel_wedge.part", copies: 6)
+  use near_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide, mirror: yz)
+  use far_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide)
+  use knobs = part("laptop_knob.part", copies: 2)
+  use bolts = part("hex_bolt.part", thread_d: 6 mm, length: 30 mm, head_af: 10 mm, head_h: 4 mm, copies: 2)
+  use laptop = part("laptop_closed.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick)
+
+  let span = 2 * left.thick + dowels.length - 2 * left.dowel_in
+  let slot_z = left.first_rung + rung * left.step
+
+  frame at_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint left_place = fixed(at_left, left.base, same_way: true)
+  frame at_right = place(origin: [span, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint right_place = fixed(at_right, right.base, same_way: true)
+  joint dowels_in = fixed(left.seats, dowels.seat)
+  frame at_near = place(origin: [left.thick, 0, slot_z], z: [0, 0, 1], x: [0, 1, 0])
+  joint near_place = fixed(at_near, near_bracket.base, same_way: true)
+  frame at_far = place(origin: [span - left.thick, 0, slot_z], z: [0, 0, 1], x: [0, 1, 0])
+  joint far_place = fixed(at_far, far_bracket.base, same_way: true)
+  // The knobs' screws press on the outer faces of the legs. M6 x 30 bolts, drawn tightened.
+  let screw_z = slot_z + near_bracket.screw_z
+  let jaw_far = 30 mm - 4.5 mm
+  frame at_knob_0 = place(origin: [-jaw_far, near_bracket.screw_y, screw_z], z: [-1, 0, 0], x: [0, 1, 0])
+  joint knob_0 = fixed(at_knob_0, knobs[0].base, same_way: true)
+  frame at_knob_1 = place(origin: [span + jaw_far, near_bracket.screw_y, screw_z], z: [1, 0, 0], x: [0, 1, 0])
+  joint knob_1 = fixed(at_knob_1, knobs[1].base, same_way: true)
+  frame at_bolt_0 = place(origin: [-jaw_far - 4.5 mm, near_bracket.screw_y, screw_z], z: [1, 0, 0], x: [0, 0, 1])
+  joint bolt_0 = fixed(at_bolt_0, bolts[0].seat, same_way: true)
+  frame at_bolt_1 = place(origin: [span + jaw_far + 4.5 mm, near_bracket.screw_y, screw_z], z: [-1, 0, 0], x: [0, 0, 1])
+  joint bolt_1 = fixed(at_bolt_1, bolts[1].seat, same_way: true)
+  // It lies on rubber feet, 2.2 mm up.
+  frame at_laptop = place(origin: [span / 2, -laptop_deep / 2, slot_z + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint laptop_place = fixed(at_laptop, laptop.base, same_way: true)
+
+  joint wedge_1 = fixed(left.lock_1, wedges[0].base, same_way: true)
+  joint wedge_2 = fixed(left.lock_2, wedges[1].base, same_way: true)
+  joint wedge_3 = fixed(left.lock_3, wedges[2].base, same_way: true)
+  joint wedge_4 = fixed(right.lock_1, wedges[3].base, same_way: true)
+  joint wedge_5 = fixed(right.lock_2, wedges[4].base, same_way: true)
+  joint wedge_6 = fixed(right.lock_3, wedges[5].base, same_way: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  check no_collisions(sweep: [])
+}

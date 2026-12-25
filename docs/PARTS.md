@@ -58,8 +58,7 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 | 25 | Watch stand | `watch_stand` | 3 | 10% |
 | 26 | Gridfinity top, and four clips | `grid_top`, `grid_clip` | 3, 4 | 15%, 100% |
 | 27 | Phone and tablet holder | `phone_holder` | 3 | 10% |
-| 35 | Speaker rail, two per speaker | `speaker_rail` | 2 | 10% |
-| 56 | Wireless charger dock | `charger_dock` | 2 | 10% |
+| 35 | Speaker stand, one per speaker | `speaker_stand` | 2 | 5% |
 | 39 | Dowel clamp, two halves | `dowel_clamp` | 6 | 60% |
 | 40 | Desk clamp, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% |
 | 42 | Cable clip | `cable_clip` | 5 | 100% |
@@ -68,20 +67,48 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 
 ## Laptop parts
 
-| # | Part | File | Walls | Infill | About |
-|---|---|---|---|---|---|
-| 54 | Laptop stand: platform | `laptop_platform` | 3 | 15% | 107 g |
-| 54 | Arm (two) | `laptop_arm` | 6 | 40% | 102 g each |
-| 54 | Pin (two) | `laptop_pin` | 5 | 100% | 5 g each |
-| 54 | Foot (two) | `laptop_foot` | 3 | 20% | 16 g each |
-| 55 | Under-shelf bracket (two, with four twist keys) | `laptop_hanger` | 3 | 15% | 29 g each |
+Weights are PLA per piece, plus any supports.
 
-![Laptop stand from above and below](../pictures/laptop_stand.png)
+**Laptop mount on the shelf (54)**
 
-- **Sizes:** one stand suits a 311 x 220 mm and a 340 x 238 mm laptop.
-- **Keep both feet on** unless the shelf is clamped to the desk. By hand calculation, a light shelf without them could tip from about 1 kg pressed on the laptop's front edge. On risers, set `lift` in `laptop_foot`.
-- **Brackets** need an 18 in section with no drawer, tray, hanging wall or back plate in it.
-- **Charger dock:** measure the charger's foot and set `foot_w` and `foot_d` before printing.
+| Part | File | Walls | Infill | About |
+|---|---|---|---|---|
+| Platform, with its X brace (prints top face down) | `laptop_platform` | 4 | 30% | 223 g |
+| Front lips (two), glued into the platform's slots | `laptop_lip` | 4 | 40% | 5 g each |
+| Head under the platform, sets the 22 degree slope | `laptop_head` | 4 | 32% | 148 g |
+| Sliding plate with the turntable seat | `laptop_slide` | 8 | 50% | 320 g |
+| Clamp bars under the dowels (two) | `laptop_bar` | 5 | 40% | 28 g each |
+| Knobs (six) | `laptop_knob` | 4 | 40% | 4 g each |
+| Desk clamp at the back, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% | 83 g, 6 g |
+
+![Laptop mount from four sides](../pictures/laptop_stand.png)
+
+- **How it holds:** the two bars and the sliding plate grip three dowels between them. Nothing reaches down to the desk at the front.
+- **Do up the desk clamp before use.** It is what stops a loaded shelf tipping forward. It is drawn for a 25 mm desk: set `desk` in `desk_clamp` to yours.
+- **Moves:** it slides forward and back and turns on a turntable. Loosen the knobs to slide it, and the middle knob to turn it. The slope is fixed at 22 degrees.
+- **Sizes:** one mount suits a 311 x 220 mm and a 340 x 238 mm laptop.
+
+**Speaker stand (35)**
+
+![Speaker stand](../pictures/speaker_stand.png)
+
+- One solid piece per speaker, about 152 g. It tips the speaker back 10 degrees so the tweeter points at your ears.
+- The speaker's front sits level with the stand's front, so the stand's top doesn't bounce sound. Leave about 10 cm behind a rear bass port.
+- `speaker_deep` is 197.5 mm, for the active Edifier MR4. Print the passive one's stand with 184 mm. `back_h` raises the speaker.
+
+**Under the shelf (55): two ways to hold a closed laptop**
+
+| Part | File | Walls | Infill | About |
+|---|---|---|---|---|
+| Hanging bracket (two, with four twist keys) | `laptop_hanger` | 3 | 15% | 29 g each |
+| Leg-clamped bracket (two, one mirrored, with two knobs) | `laptop_leg_clamp` | 4 | 30% | 114 g each |
+
+![Leg-clamped brackets](../pictures/laptop_leg_brackets.png)
+
+- **Hanging brackets** slide along the dowels to fit either laptop.
+- **Leg brackets** hook into the legs' tray slots, which carry the weight, and a screw holds each one on. They are drawn for a 340 mm laptop: set `laptop_wide` to 311 mm before printing for the smaller one, and read the strength note in [`COMPONENT_PLAN.md`](../COMPONENT_PLAN.md). They use tray slots 2 to 4.
+- Both need an 18 in section with no drawer, tray, hanging wall or back plate in it.
+
 - `laptop`, `laptop_closed` and `speaker` are stand-ins for the picture. Don't print them.
 
 ## Shopping list
@@ -91,7 +118,13 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 | 22 mm wooden dowel, 18 in (457 mm) | 6 | The long section, uncut |
 | 22 mm wooden dowel, 12 in (305 mm) | 6 | The short section, cut to 176.9 mm |
 | PLA filament | about 0.9 kg for the legs, wedges and end covers; more for covers, trays and drawers | |
-| 10 mm stick-on rubber feet | 2 per leg, 4 per laptop stand, 2 per speaker rail, 2 per laptop bracket | Stops sliding |
+| 10 mm stick-on rubber feet | 2 per leg, 4 per laptop mount, 2 per laptop bracket | Stops sliding |
+| M6 hex bolts | four 50 mm, one 45 mm, one 35 mm | Laptop mount and its desk clamp |
+| M6 nuts and washers | 6 nuts, 5 washers | Laptop mount |
+| 4 x 20 mm countersunk screws | 4 | Laptop platform to its head |
+| Glue | a few drops | Laptop front lips |
+| M6 x 30 hex bolts and nuts | 2 each | Leg-clamped brackets only |
+| 20 mm soft pads, and cork or foam strips | 4 pads and 2 strips per speaker stand | Speaker stand |
 | M6 x 40 thumb screw and M6 nut | 1 each | Desk clamp only |
 | 1/4-20 hex bolts | 2 per clamp, one long enough for what you mount | Dowel clamp only |
 | Cork disc, 90 mm across, 3 mm thick | 1 | Coaster; PLA softens under hot drinks |

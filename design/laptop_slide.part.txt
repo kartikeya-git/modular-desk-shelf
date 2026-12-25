@@ -1,0 +1,52 @@
+partdown 3
+part "Laptop mount, slide plate" {
+  material "PLA"
+  color "#5f7a68"
+  made by print(walls: 8, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Lies on the dowels. Slacken the four knobs and it slides to and fro over its screws, which stay in the gaps between dowels.
+  use leg = part("end_leg.part")
+  param travel: length = 60 mm in 20..70 mm "Slides"
+  // why: far enough out that the knobs stand clear of the turntable, where fingers get round them, as on the video's sliding base.
+  param apart: length = 210 mm in 150..230 mm "Between the slots"
+  // why: pulled forward it hangs well past the front dowel with hands on the laptop, so it is thick.
+  param thick: length = 12 mm in 8..14 mm "Thickness"
+  let p = leg.pitch
+  // y = 0 is the turning point. Slid right back, it lies this far behind the front dowel.
+  let behind = 52.5 mm
+  let front_screw = p / 2 - behind
+  let rear_screw = 1.5 * p - behind
+  let wide = apart + 30 mm
+  let ends = rear_screw + travel + 13 mm
+
+  sketch plan on xy {
+    plate = rect(wide, ends + 60 mm, center: [0, (ends - 60 mm) / 2], corner: 15 mm)
+    // Open at the back, to save plastic.
+    back_gap = rect(apart - 34 mm, 40 mm, center: [0, ends + 6 mm], corner: 12 mm)
+    slot_shape = slot(from: [apart / 2, front_screw], to: [apart / 2, rear_screw + travel], width: 6.8 mm)
+    outline = plate - back_gap - slot_shape - mirror(slot_shape, across: y)
+  }
+  plate = extrude(plan, thick)
+  soft_rim = chamfer(edges(plate.top + plate.bottom, plate.sides), 0.8 mm)
+  // The turntable rides on a raised ring, high enough to pass over the knobs as it turns. A hub in the middle locates it, and an M6 bolt comes up through the hub, its head trapped underneath.
+  let drum_h = 13 mm
+  sketch ring_plan on plate.top { outline = circle(d: 128 mm) - circle(d: 108 mm) }
+  drum = extrude(ring_plan, drum_h)
+  // why: a rounded root, since hands on the laptop push hard down through the ring's front.
+  root = fillet(edges(drum.sides, plate.top, concave), 3 mm)
+  sketch hub_plan on plate.top { hub_round = circle(d: 36 mm) }
+  hub = extrude(hub_plan, drum_h + 3 mm)
+  bolt_hole = hole(hub.end, at: [0, 0], d: 6.6 mm)
+  sketch head_plan on xy(4.5 mm) { head_trap = ngon(6, across: 10.3 mm) }
+  head_pocket = cut(head_plan, depth: 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Its z points the way it slides: toward the front, and the shelf's underside of it stays on the dowels.
+  frame base_slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // Where the middle bolt's head sits, its thread up.
+  frame pocket = place(origin: [0, 0, 4.5 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Where the turntable's underside rides.
+  frame pivot = place(origin: [0, 0, thick + drum_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

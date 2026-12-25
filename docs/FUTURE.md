@@ -26,6 +26,7 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 | Controller stand | `controller_stand` | **Redesign**, shaped to the controller |
 | **Charging** | | |
 | Phone charger stand, watch charger | `charger_stand` | Charger sizes |
+| Wireless charger dock | `charger_dock` | **Redesign** from photos of the charger; the square tray doesn't fit it |
 | Earbud rest | `earbud_rest` | **Redesign** for our own earbuds |
 | **Laptop** | | |
 | Laptop wedges | `wedge_stand` | Laptop size |
@@ -52,11 +53,12 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - Wedge splitting in the end cap and the space-saving corner.
 - The cable clip, dowel clamp and desk clamp on 22.5 mm dowels.
 - A shove on a raised end leg, one of the lower strength results.
-- Tipping of a loaded shelf, by an open drawer or the laptop stand.
-- The laptop stand's pull on the second dowel, its feet, the speaker rails and the charger dock. These were only judged by hand.
+- Tipping of a loaded shelf, by an open drawer or the laptop mount. The mount relies on its desk clamp.
+- How well the laptop mount's screw clamp grips the dowels, so it doesn't creep or slip.
+- Whether the glued front lips and the knobs are comfortable to use.
 
 ## Still to decide
 
 - Which printer, and its bed size.
 - The desk's thickness, for the desk clamp.
-- Size of the wireless charger's foot, where the speakers' own feet sit, and sizes of the phone, earbuds and controller.
+- Shape and size of the wireless charger, and sizes of the phone, earbuds and controller.

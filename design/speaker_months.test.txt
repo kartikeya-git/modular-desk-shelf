@@ -1,0 +1,54 @@
+{
+ "title": "Speaker, for months",
+ "format": "4.156",
+ "target": 2,
+ "maxDeflection": "1 mm",
+ "body": "speaker_stand",
+ "inputs": [
+  "speaker.mass",
+  "speaker_stand.tilt",
+  "speaker_stand.speaker_deep"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=drm67ag2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,1 425dx,1,0 547oh,4,0 5u6no,21,1 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,2,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,8,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,8,0 ky4gm,5,1 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,1 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;3iv3f:contact=-75,75,-75,75 -102.1,102.1,-102.1,102.1 0,51.4,0,0;5u6no:contact=-75,75,75,75 -102.1,102.1,-102.1,102.1 0,51.4,0,0;ky4gm:contact=-75,75,-75,-75 -102.1,102.1,-102.1,102.1 0,51.4,0,0;ojlhd:contact=-75,75,-70,70 -102.1,102.1,-101.8,102.1 0,51.4,19.5,51.4;speaker.mass @ speaker.mass:g1:2500 @ speaker.mass=2500;speaker_stand.tilt @ speaker_stand.tilt:deg1:10 @ speaker_stand.tilt=10;speaker_stand.speaker_deep @ speaker_stand.speaker_deep:mm1:197.5 @ speaker_stand.speaker_deep=197.5;ojlhd:layout=45000,0,0,15.2,148.9,150,204.3,51.4;making=iyvxux;weighed=1is0y0c,qhhciq;#=8rd6bu",
+  "strength": "formed=",
+  "answer": "source=drm67ag2166136261;axis=z;solid=2465018564;strength=3592725329;up=[0,0,1];asked=2516215221;seconds=37"
+ },
+ "partBox": [
+  [-75,-102.13,0],
+  [75,102.13,51.43]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": "3600000 s",
+ "clamps": [
+  {
+   "name": "Left strip",
+   "faces": [
+    "strip_seats flat [0,0,-1] from [-56,-84.13,1.2] to [-34,84.13,1.2] 0t7z-m3x4-100-90qo-@41a8"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Right strip",
+   "faces": [
+    "strip_seats flat [0,0,-1] from [34,-84.13,1.2] to [56,84.13,1.2] 0t7z-s0yb-100-snwp-@41a8"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Speaker",
+   "faces": [
+    "pad_seats flat [0,0.17,0.98] from [-58.5,-82.67,43.72] to [-37.5,-61.99,47.37] 0t7z-c520-79-ickq-eva6-@44s3",
+    "pad_seats flat [0,0.17,0.98] from [37.5,-82.67,43.72] to [58.5,-61.99,47.37] 0t7z-nsam-79-qyfv-qlq7-@hpna",
+    "pad_seats flat [0,0.17,0.98] from [-58.5,37.33,22.56] to [-37.5,58.01,26.21] 0t7z-bkrc-79-qlq7-qyfv-@gj7l",
+    "pad_seats flat [0,0.17,0.98] from [37.5,37.33,22.56] to [58.5,58.01,26.21] 0t7z-seke-79-eva6-ickq-@jhac"
+   ],
+   "force": [0,0,"-24.52 N"],
+   "supports": false
+  }
+ ]
+}
