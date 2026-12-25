@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Upright laptop stand" {
   material "PLA"
   color "#7d9c86"
@@ -6,35 +6,35 @@ part "Upright laptop stand" {
   or made by print(process: "SLS"), material "PA12"
 
   // rough: a closed laptop of about 18 mm, plus 3 mm of room. Measure yours.
-  param slot: length = 21 in 12..40 "Slot for a closed laptop"
+  param slot: length = 21 mm in 12..40 mm "Slot for a closed laptop"
   param laptops: count = 2 in 1..3 "Laptops"
-  param wall_h: length = 75 in 50..100 "Wall height"
-  param wide: length = 110 in 80..160 "Length of the slots"
+  param wall_h: length = 75 mm in 50..100 mm "Wall height"
+  param wide: length = 110 mm in 80..160 mm "Length of the slots"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
-  let t = 8
-  let base_h = kz + 4.4
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let t = 8 mm
+  let base_h = kz + 4.4 mm
   // why: at least 106 deep, so it stands on four dowels and doesn't rock.
-  let deep = max(110, (laptops + 1) * t + laptops * slot + 16)
+  let deep = max(110 mm, (laptops + 1) * t + laptops * slot + 16 mm)
   let first = -(laptops * (slot + t)) / 2
 
-  sketch base_plan on xy { outline = rect(wide, deep, corner: 10) }
+  sketch base_plan on xy { outline = rect(wide, deep, corner: 10 mm) }
   base_block = extrude(base_plan, base_h)
-  soft_rim = fillet(edges(base_block.top, base_block.sides), 1.2)
+  soft_rim = fillet(edges(base_block.top, base_block.sides), 1.2 mm)
   // Rounded walls, with a slot for a laptop between each two.
-  sketch wall_plan on xz(-first + t / 2) { wall = rect(wide - 8, base_h + wall_h - 3, center: [0, (base_h + wall_h + 3) / 2], corner: [0, 0, 24, 24]) }
+  sketch wall_plan on xz(-first + t / 2) { wall = rect(wide - 8 mm, base_h + wall_h - 3 mm, center: [0, (base_h + wall_h + 3 mm) / 2], corner: [0, 0, 24 mm, 24 mm]) }
   wall = extrude(wall_plan, t)
   more_walls = repeat(wall, count: laptops + 1, by: [0, slot + t, 0])
   // Two keyways, so the slots can run along the dowels or across them. Use one at a time.
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(wide / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: wide / 2 + 1 + ks)
-  sketch side_keyway_plan on xz(-(deep / 2 + 1 - ks) / 2) { keyway = move(polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]), by: [-30, 0]) }
-  side_keyway = cut(side_keyway_plan, both: true, depth: deep / 2 + 1 + ks)
+  sketch keyway_plan on yz(wide / 2 + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 mm + ks)
+  sketch side_keyway_plan on xz(-(deep / 2 + 1 mm - ks) / 2) { keyway = move(polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]), by: [-30 mm, 0]) }
+  side_keyway = cut(side_keyway_plan, both: true, depth: deep / 2 + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame side_base = place(origin: [-30, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame side_base = place(origin: [-30 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(base_block.bottom, at: [0, 0])
 }

@@ -1,24 +1,24 @@
-partdown 2
+partdown 3
 part "Name board, the back" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 62, center: [321, 31], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("8 Back plate", height: 9.5, at: [558, 47], stroke: 1.52, align: center)
-    t2 = text("8 Back plate", height: 9.5, at: [427, 47], stroke: 1.52, align: center)
-    t3 = text("8 Back plate", height: 9.5, at: [267, 47], stroke: 1.52, align: center)
-    t4 = text("8 Back plate", height: 9.5, at: [95, 47], stroke: 1.52, align: center)
-    t5 = text("7 Hanging wall", height: 9.5, at: [352, 33], stroke: 1.52, align: center)
-    t6 = text("2 Middle leg", height: 9.5, at: [181, 33], stroke: 1.52, align: center)
-    t7 = text("1 End leg", height: 9.5, at: [638, 33], stroke: 1.52, align: right)
-    t8 = text("1 End leg", height: 9.5, at: [4, 33], stroke: 1.52, align: left)
-    t9 = text("The shelf, from the back", height: 16, at: [10, 9], stroke: 2.56, align: left)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 62 mm, center: [321 mm, 31 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("8 Back plate", height: 9.5 mm, at: [558 mm, 47 mm], stroke: 1.52 mm, align: center)
+    t2 = text("8 Back plate", height: 9.5 mm, at: [427 mm, 47 mm], stroke: 1.52 mm, align: center)
+    t3 = text("8 Back plate", height: 9.5 mm, at: [267 mm, 47 mm], stroke: 1.52 mm, align: center)
+    t4 = text("8 Back plate", height: 9.5 mm, at: [95 mm, 47 mm], stroke: 1.52 mm, align: center)
+    t5 = text("7 Hanging wall", height: 9.5 mm, at: [352 mm, 33 mm], stroke: 1.52 mm, align: center)
+    t6 = text("2 Middle leg", height: 9.5 mm, at: [181 mm, 33 mm], stroke: 1.52 mm, align: center)
+    t7 = text("1 End leg", height: 9.5 mm, at: [638 mm, 33 mm], stroke: 1.52 mm, align: right)
+    t8 = text("1 End leg", height: 9.5 mm, at: [4 mm, 33 mm], stroke: 1.52 mm, align: left)
+    t9 = text("The shelf, from the back", height: 16 mm, at: [10 mm, 9 mm], stroke: 2.56 mm, align: left)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

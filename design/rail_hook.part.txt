@@ -1,42 +1,42 @@
-partdown 2
+partdown 3
 part "Rail hook" {
   material "PLA"
   color "#d9a441"
   made by print(walls: 5, infill: 60)
   or made by print(process: "SLS"), material "PA12"
 
-  param wide: length = 26 in 24..50 "Width"
-  param drop: length = 44 in 30..70 "Drop"
-  param reach: length = 18 in 12..30 "Opening"
+  param wide: length = 26 mm in 24..50 mm "Width"
+  param drop: length = 44 mm in 30..70 mm "Drop"
+  param reach: length = 18 mm in 12..30 mm "Opening"
   use rail = part("accessory_rail.part")
 
   // A sample mount: copy its top half to put anything else on the rail. Heights are the rail's own.
-  let n = rail.neck + 0.3
-  let m = rail.wide + 0.3
-  let za = rail.slope_z + 0.05
+  let n = rail.neck + 0.3 mm
+  let m = rail.wide + 0.3 mm
+  let za = rail.slope_z + 0.05 mm
   let zb = za - m + n
-  let zf = rail.under - 0.2
-  let zt = -13.4
-  let ze = zf - 7
+  let zf = rail.under - 0.2 mm
+  let zt = -13.4 mm
+  let ze = zf - 7 mm
   sketch end_view on yz {
-    block = rect(40, zt - ze, center: [0, (zt + ze) / 2], corner: 2)
-    hook = round(stroke([[12, ze + 4], [12, ze - drop], [4 - reach, ze - drop], [4 - reach, ze - drop + 16]], width: 8), 3)
-    groove = polygon([[-n, zt + 1], [n, zt + 1], [n, za], [m, zb], [m, zf], [-m, zf], [-m, zb], [-n, za]])
+    block = rect(40 mm, zt - ze, center: [0, (zt + ze) / 2], corner: 2 mm)
+    hook = round(stroke([[12 mm, ze + 4 mm], [12 mm, ze - drop], [4 mm - reach, ze - drop], [4 mm - reach, ze - drop + 16 mm]], width: 8 mm), 3 mm)
+    groove = polygon([[-n, zt + 1 mm], [n, zt + 1 mm], [n, za], [m, zb], [m, zf], [-m, zf], [-m, zb], [-n, za]])
     outline = block + hook - groove
   }
   body = extrude(end_view, wide, both: true)
   // A springy finger in the groove's floor, free at one end, with a small ridge that clicks into the rail's notches.
   let free = wide / 2
-  sketch under_plan on xz { gap = rect(23, 2.2, center: [free - 9.5, zf - 3.1]) }
-  under_finger = cut(under_plan, both: true, depth: 12)
-  sketch side_plan on xy(zf + 0.1) { slits = rect(23, 1, center: [free - 9.5, 5.5]) + rect(23, 1, center: [free - 9.5, -5.5]) }
-  finger_sides = cut(side_plan, depth: 3)
-  sketch ridge_plan on xz { ridge = polygon([[free - 4.2, zf - 0.1], [free - 3, zf + 0.95], [free - 1.8, zf - 0.1]]) }
-  ridge = extrude(ridge_plan, 8, both: true)
+  sketch under_plan on xz { gap = rect(23 mm, 2.2 mm, center: [free - 9.5 mm, zf - 3.1 mm]) }
+  under_finger = cut(under_plan, both: true, depth: 12 mm)
+  sketch side_plan on xy(zf + 0.1 mm) { slits = rect(23 mm, 1 mm, center: [free - 9.5 mm, 5.5 mm]) + rect(23 mm, 1 mm, center: [free - 9.5 mm, -5.5 mm]) }
+  finger_sides = cut(side_plan, depth: 3 mm)
+  sketch ridge_plan on xz { ridge = polygon([[free - 4.2 mm, zf - 0.1 mm], [free - 3 mm, zf + 0.95 mm], [free - 1.8 mm, zf - 0.1 mm]]) }
+  ridge = extrude(ridge_plan, 8 mm, both: true)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   // How far the ridge sits from the middle.
-  let click_x = free - 3
+  let click_x = free - 3 mm
   // why: on this end the hook's layers run along its curve, and the finger prints upright.
   frame print_bed = place(body.start, at: [0, 0])
 }

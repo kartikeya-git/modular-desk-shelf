@@ -1,33 +1,33 @@
-partdown 2
+partdown 3
 assembly "Joining, step by step" {
   // How the two leg joints go together, with the legs stood on their front edges, so the pieces drop in from above. Slide each joint to 0 to finish it.
   // On the left, two legs back to back: the two long keys go in from the back edge first, then the short one from the foot.
-  param keys_out: length = 55 in 0..95 "Long keys, how far out"
-  param front_out: length = 32 in 0..60 "Short key, how far out"
-  param cover_out: length = 70 in 0..160 "End cover, how far out"
+  param keys_out: length = 55 mm in 0..95 mm "Long keys, how far out"
+  param front_out: length = 32 mm in 0..60 mm "Short key, how far out"
+  param cover_out: length = 70 mm in 0..160 mm "End cover, how far out"
 
   use leg_1 = part("end_leg.part", mirror: yz)
   use leg_2 = part("end_leg.part")
   use keys = part("join_key.part", copies: 2)
-  use front_key = part("join_key.part", long: 50)
+  use front_key = part("join_key.part", long: 50 mm)
   use leg_3 = part("end_leg.part")
   // why: the real bump is 1.2 mm and bends the panel out as it rides over the leg. Nothing bends here, so this one is drawn lower.
-  use cover = part("end_cover.part", click: 0.5)
+  use cover = part("end_cover.part", click: 0.5 mm)
 
   let w = leg_1.width / 2
   frame at_pair = place(origin: [0, 0, w], z: [0, 1, 0], x: [0, 0, 1])
   joint leg_1_place = fixed(at_pair, leg_1.base, same_way: true)
   joint leg_2_place = fixed(at_pair, leg_2.base, same_way: true)
-  joint key_1_slide = prismatic(leg_2.key_low, keys[0].base, limit: -95..0, at: -keys_out, same_way: true)
-  joint key_2_slide = prismatic(leg_2.key_high, keys[1].base, limit: -95..0, at: -keys_out, same_way: true)
-  joint key_3_slide = prismatic(leg_2.key_front, front_key.base, limit: -60..0, at: -front_out, same_way: true)
+  joint key_1_slide = prismatic(leg_2.key_low, keys[0].base, limit: -95 mm..0, at: -keys_out, same_way: true)
+  joint key_2_slide = prismatic(leg_2.key_high, keys[1].base, limit: -95 mm..0, at: -keys_out, same_way: true)
+  joint key_3_slide = prismatic(leg_2.key_front, front_key.base, limit: -60 mm..0, at: -front_out, same_way: true)
   // On the right, one leg: the end cover's rails slide down the two long grooves until it clicks.
-  frame at_single = place(origin: [105, 0, w], z: [0, 1, 0], x: [0, 0, 1])
+  frame at_single = place(origin: [105 mm, 0, w], z: [0, 1, 0], x: [0, 0, 1])
   joint leg_3_place = fixed(at_single, leg_3.base, same_way: true)
-  joint cover_slide = prismatic(leg_3.cover_way, cover.slide, limit: 0..160, at: cover_out, same_way: true)
+  joint cover_slide = prismatic(leg_3.cover_way, cover.slide, limit: 0..160 mm, at: cover_out, same_way: true)
 
   // On its way in, the cover's bump rides on the leg's face and bends the panel's edge out a little.
-  fit bump_rides = pinched(leg_3, cover, by: 0.5)
+  fit bump_rides = pinched(leg_3, cover, by: 0.5 mm)
 
   check no_collisions(sweep: [])
 }

@@ -1,13 +1,14 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "3.156",
+ "format": "4.156",
+ "migratedFrom": "5ofg1j=qjb000",
  "physics": 8,
  "result": "simulated",
  "place": {
   "like": "desk",
-  "wall": "end_left.ymax + 4",
-  "edge": -470
+  "wall": "end_left.ymax + 4 mm",
+  "edge": "-470 mm"
  },
  "design": {
   "fixed": true,
@@ -75,40 +76,40 @@
   "door_keys": {
    "model": "keys",
    "at": [
-    560,
-    -335,
+    "560 mm",
+    "-335 mm",
     0
    ],
    "turn": [
     0,
     0,
-    10
+    "10 deg"
    ]
   },
   "my_phone": {
    "model": "phone",
    "at": [
-    400,
-    -335,
+    "400 mm",
+    "-335 mm",
     0
    ],
    "turn": [
     0,
     0,
-    8
+    "8 deg"
    ]
   },
   "mug": {
    "model": "mug",
    "at": [
-    690,
-    -215,
+    "690 mm",
+    "-215 mm",
     0
    ],
    "turn": [
     0,
     0,
-    -30
+    "-30 deg"
    ],
    "color": "#3f6f73"
   },
@@ -116,7 +117,7 @@
    "model": "book",
    "size": 0.85,
    "at": [
-    93,
+    "93 mm",
     0,
     "long_dowels.zmax"
    ],
@@ -126,14 +127,14 @@
    "model": "book",
    "size": 0.8,
    "at": [
-    75,
-    -275,
+    "75 mm",
+    "-275 mm",
     0
    ],
    "turn": [
     0,
     0,
-    12
+    "12 deg"
    ],
    "color": "#4f6d8f"
   }
@@ -143,8 +144,8 @@
    "kind": "edge",
    "at": [
     0,
-    "drawer.depth - 1.6",
-    "drawer.height - 16"
+    "drawer.depth - 1.6 mm",
+    "drawer.height - 16 mm"
    ],
    "from": [
     0,
@@ -161,8 +162,8 @@
    "kind": "edge",
    "at": [
     0,
-    "tray.depth - 4",
-    4
+    "tray.depth - 4 mm",
+    "4 mm"
    ],
    "from": [
     0,
@@ -178,20 +179,20 @@
  },
  "camera": {
   "from": [
-   16,
-   12
+   "16 deg",
+   "12 deg"
   ],
   "at": [
-   335,
-   -90,
-   100
+   "335 mm",
+   "-90 mm",
+   "100 mm"
   ],
-  "span": 980
+  "span": "980 mm"
  },
  "scenes": [
   {
    "title": "Tidy the desk",
-   "seconds": 19,
+   "duration": "19 s",
    "expect": [
     "door_keys on drawer",
     "my_phone on tray",
@@ -209,316 +210,316 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "test_key",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "joined",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "joint_steps",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_dowels",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "dowel_joining",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_joint",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_post",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_dowel_clamp",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_desk_clamp",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "loose_post",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "clip",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "calibration",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "coupon",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "fit_tester",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "key_test",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "cap",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "end_riser",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "middle_riser",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "pegs",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "strip",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "tray_post",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "grid_cover",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "can_holder",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "coaster",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "glasses",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "watch",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "organizer",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "duct",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "keys",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "phone",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "speaker",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "dowel_clamp",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "desk_clamp",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "clamp_pad",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "corner_90",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "corner_45",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "cap_wedge",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_front",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_back",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_main",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_tests",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_keys",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_corners",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_desk",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "board_mounts",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "grid_top",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "grid_clips",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "cover_test",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "corner_tight",
      "opacity": 0
     },
     {
-     "t": 1,
-     "for": 1.2,
+     "t": "1 s",
+     "for": "1.2 s",
      "drive": "drawer_pull",
-     "to": 145,
+     "to": "145 mm",
      "grip": "drawer",
      "button": "Put the keys away"
     },
     {
-     "t": 3,
-     "for": 1.4,
+     "t": "3 s",
+     "for": "1.4 s",
      "carry": "door_keys",
-     "lift": 70,
+     "lift": "70 mm",
      "to": [
       "drawer",
       0,
-      "drawer.depth - 75",
-      5
+      "drawer.depth - 75 mm",
+      "5 mm"
      ],
      "turn": [
       0,
@@ -527,75 +528,75 @@
      ]
     },
     {
-     "t": 5,
-     "for": 1.2,
+     "t": "5 s",
+     "for": "1.2 s",
      "drive": "drawer_pull",
      "to": 0,
      "grip": "drawer"
     },
     {
-     "t": 7,
-     "for": 1.2,
+     "t": "7 s",
+     "for": "1.2 s",
      "drive": "tray_pull",
-     "to": 165,
+     "to": "165 mm",
      "grip": "tray",
      "button": "Park the phone"
     },
     {
-     "t": 8.8,
-     "for": 1.4,
+     "t": "8.8 s",
+     "for": "1.4 s",
      "carry": "my_phone",
-     "lift": 45,
+     "lift": "45 mm",
      "to": [
       "tray",
       0,
-      "tray.depth - 80",
-      "tray.height + 1.5"
+      "tray.depth - 80 mm",
+      "tray.height + 1.5 mm"
      ],
      "turn": [
       0,
       0,
-      180
+      "180 deg"
      ]
     },
     {
-     "t": 11,
-     "for": 1.2,
+     "t": "11 s",
+     "for": "1.2 s",
      "drive": "tray_pull",
      "to": 0,
      "grip": "tray"
     },
     {
-     "t": 13,
-     "for": 1.6,
+     "t": "13 s",
+     "for": "1.6 s",
      "carry": "mug",
      "to": [
       "cover",
       "cover.length / 2",
-      -20,
-      "cover.height + 1.5"
+      "-20 mm",
+      "cover.height + 1.5 mm"
      ],
      "turn": [
       0,
       0,
-      -30
+      "-30 deg"
      ],
      "button": "Set down the mug"
     },
     {
-     "t": 15.4,
-     "for": 1.4,
+     "t": "15.4 s",
+     "for": "1.4 s",
      "carry": "paperback",
      "to": [
       "novel",
       0,
       0,
-      26
+      "26 mm"
      ],
      "turn": [
       0,
       0,
-      6
+      "6 deg"
      ],
      "button": "Stack a book"
     }

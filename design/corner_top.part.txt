@@ -1,21 +1,21 @@
-partdown 2
+partdown 3
 part "Corner top" {
   material "PLA"
   color "#d9c29a"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 22)
   or made by print(process: "SLS"), material "PA12"
 
-  param turn: angle = 90 in 30..90 "Corner angle"
-  param front: length = 14 in 8..40 "Gap at the inside corner"
-  param skin: length = 5 in 3..8 "Top thickness"
+  param turn: angle = 90 deg in 30..90 deg "Corner angle"
+  param front: length = 14 mm in 8..40 mm "Gap at the inside corner"
+  param skin: length = 5 mm in 3..8 mm "Top thickness"
   use leg = part("end_leg.part")
 
   // It joins two middle legs: pegs on both sides go into their empty sockets. X = 0 is the first leg's face.
   let w = leg.width / 2
   let top = leg.height
-  let zc = top - 8 - (leg.dowel_d + leg.clearance) / 2
-  let low = zc - 11.35
-  let gap = 0.3
+  let zc = top - 8 mm - (leg.dowel_d + leg.clearance) / 2
+  let low = zc - 11.35 mm
+  let gap = 0.3 mm
   let c = cos(turn)
   let s = sin(turn)
   let bx = front * cos(turn / 2)
@@ -25,49 +25,49 @@ part "Corner top" {
   let run = (w - ay - 2 * w * c) / s
   let qx = ax + 2 * w * s - c * run
   // The post stands right under the rounded outer corner, so weight there goes straight down and can't tip the shelf.
-  let round_r = 50
-  let post_out = round_r - 21
+  let round_r = 50 mm
+  let post_out = round_r - 21 mm
   let px = qx - round_r * tan(turn / 2) + post_out * sin(turn / 2)
   let py = w - round_r + post_out * cos(turn / 2)
 
-  let plan = formula(is: polygon([[gap, -w], [ax, ay], [ax + 2 * w * s, ay + 2 * w * c], [qx, w], [gap, w]], corner: [1.5, 1.5, 1.5, round_r, 1.5]))
+  let plan = formula(is: polygon([[gap, -w], [ax, ay], [ax + 2 * w * s, ay + 2 * w * c], [qx, w], [gap, w]], corner: [1.5 mm, 1.5 mm, 1.5 mm, round_r, 1.5 mm]))
   sketch top_plan on xy(low) { outline = plan() }
   body = extrude(top_plan, top - low)
-  soft_rim = chamfer(edges(body.top, body.sides), 1.2)
+  soft_rim = chamfer(edges(body.top, body.sides), 1.2 mm)
   // Hollow below, with ribs under the top and a ring that the post fits in.
   sketch hollow_plan on xy(top - skin) {
-    ribs = repeat(rect(600, 2.4), at: row(from: [0, -78], to: [0, 78], count: 4)) + repeat(rect(2.4, 600), at: row(from: [52, 0], to: [208, 0], count: 4))
-    outline = offset(plan(), -5) - ribs - circle(r: 18, center: [px, py])
+    ribs = repeat(rect(600 mm, 2.4 mm), at: row(from: [0, -78 mm], to: [0, 78 mm], count: 4)) + repeat(rect(2.4 mm, 600 mm), at: row(from: [52 mm, 0], to: [208 mm, 0], count: 4))
+    outline = offset(plan(), -5 mm) - ribs - circle(r: 18 mm, center: [px, py])
   }
-  hollow = cut(hollow_plan, depth: top - skin - low + 1)
+  hollow = cut(hollow_plan, depth: top - skin - low + 1 mm)
   // The post's socket has a solid roof.
-  let roof = 13
-  sketch post_plan on xy(top - roof) { socket = circle(d: 24.5, center: [px, py]) }
-  post_socket = cut(post_plan, depth: top - roof - low + 1)
+  let roof = 13 mm
+  sketch post_plan on xy(top - roof) { socket = circle(d: 24.5 mm, center: [px, py]) }
+  post_socket = cut(post_plan, depth: top - roof - low + 1 mm)
 
   // Two keyways let the post's lugs in, and a ring-shaped track lets it turn. A quarter turn locks it.
-  let lug_low = top - roof - 0.3 - 12.7
-  sketch keyway_plan on xy(lug_low + 6) { keyway = rect(7.8, 29.6, center: [px, py]) }
-  keyway = cut(keyway_plan, depth: lug_low + 6 - low + 1)
+  let lug_low = top - roof - 0.3 mm - 12.7 mm
+  sketch keyway_plan on xy(lug_low + 6 mm) { keyway = rect(7.8 mm, 29.6 mm, center: [px, py]) }
+  keyway = cut(keyway_plan, depth: lug_low + 6 mm - low + 1 mm)
   frame post_axis = place(origin: [px, py, 0], z: [0, -1, 0], x: [1, 0, 0])
-  sketch track_plan on post_axis { track = polygon([[11, lug_low - 0.6], [14.8, lug_low + 3.2], [14.8, lug_low + 6], [11, lug_low + 6]]) }
+  sketch track_plan on post_axis { track = polygon([[11 mm, lug_low - 0.6 mm], [14.8 mm, lug_low + 3.2 mm], [14.8 mm, lug_low + 6 mm], [11 mm, lug_low + 6 mm]]) }
   track = cut(track_plan, axis: y)
 
   // Pegs for all six of each leg's sockets, so that the legs' wedges lock them.
-  sketch peg_a_plan on yz(gap + 1) { pegs = repeat(circle(d: 21.8), at: row(from: [-2.5 * leg.pitch, zc], to: [2.5 * leg.pitch, zc], count: 6)) }
-  pegs_a = extrude(peg_a_plan, 9, down: true)
+  sketch peg_a_plan on yz(gap + 1 mm) { pegs = repeat(circle(d: 21.8 mm), at: row(from: [-2.5 * leg.pitch, zc], to: [2.5 * leg.pitch, zc], count: 6)) }
+  pegs_a = extrude(peg_a_plan, 9 mm, down: true)
   frame side_b = place(origin: [bx + w * s, by + w * c, 0], z: [c, -s, 0], x: [s, c, 0])
-  sketch peg_b_plan on side_b { pegs = repeat(circle(d: 21.8), at: row(from: [-2.5 * leg.pitch, zc], to: [2.5 * leg.pitch, zc], count: 6)) }
-  pegs_b = extrude(peg_b_plan, 9, from: -1.3)
+  sketch peg_b_plan on side_b { pegs = repeat(circle(d: 21.8 mm), at: row(from: [-2.5 * leg.pitch, zc], to: [2.5 * leg.pitch, zc], count: 6)) }
+  pegs_b = extrude(peg_b_plan, 9 mm, from: -1.3 mm)
   // why: the pegs slope at 45 degrees on top, so the part prints upside down without support. Their full lower half carries the load.
-  sketch slope_a_plan on xz { wedge = polygon([[gap, zc + 11.5], [-9, zc + 2.2], [-9, zc + 13], [gap, zc + 13]]) }
+  sketch slope_a_plan on xz { wedge = polygon([[gap, zc + 11.5 mm], [-9 mm, zc + 2.2 mm], [-9 mm, zc + 13 mm], [gap, zc + 13 mm]]) }
   slope_a = cut(slope_a_plan)
   frame end_b = place(origin: [bx + w * s, by + w * c, 0], z: [s, c, 0], x: [-c, s, 0])
-  sketch slope_b_plan on end_b { wedge = polygon([[gap, zc + 11.5], [-9, zc + 2.2], [-9, zc + 13], [gap, zc + 13]]) }
+  sketch slope_b_plan on end_b { wedge = polygon([[gap, zc + 11.5 mm], [-9 mm, zc + 2.2 mm], [-9 mm, zc + 13 mm], [gap, zc + 13 mm]]) }
   slope_b = cut(slope_b_plan, both: true, depth: 2 * w)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame second_leg = place(origin: [bx + w * s, by + w * c, 0], z: [0, 0, 1], x: [s, c, 0])
   frame post_seat = place(origin: [px, py, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(body.top, at: [80, 0])
+  frame print_bed = place(body.top, at: [80 mm, 0])
 }

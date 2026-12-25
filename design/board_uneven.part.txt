@@ -1,29 +1,29 @@
-partdown 2
+partdown 3
 part "Name board, Dowels that differ" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 208, center: [321, 104], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("Dowels that differ: one leg holds them all", height: 16, at: [14, 10], stroke: 2.56, align: left)
-    d1 = text("21.5", height: 8, at: [42.5, 42], stroke: 1.28, align: center)
-    d2 = text("22.5", height: 8, at: [75.5, 42], stroke: 1.28, align: center)
-    d3 = text("22", height: 8, at: [108.5, 42], stroke: 1.28, align: center)
-    d4 = text("short", height: 8, at: [141.5, 42], stroke: 1.28, align: center)
-    d5 = text("22.5", height: 8, at: [174.5, 42], stroke: 1.28, align: center)
-    d6 = text("22.5", height: 8, at: [207.5, 42], stroke: 1.28, align: center)
-    n1 = text("Each wedge pushes its two dowels into", height: 9.5, at: [262, 172], stroke: 1.52, align: left)
-    n2 = text("seats, so thick and thin ones both hold.", height: 9.5, at: [262, 157], stroke: 1.52, align: left)
-    n3 = text("1. Push every dowel fully into the", height: 9.5, at: [262, 127], stroke: 1.52, align: left)
-    n4 = text("middle leg, and wedge it.", height: 9.5, at: [262, 112], stroke: 1.52, align: left)
-    n5 = text("2. Push the end leg on, and wedge it.", height: 9.5, at: [262, 92], stroke: 1.52, align: left)
-    n6 = text("Dowels up to 10 mm short still hold.", height: 9.5, at: [262, 77], stroke: 1.52, align: left)
-    n7 = text("3. Saw a longer one to match the rest.", height: 9.5, at: [262, 57], stroke: 1.52, align: left)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 208 mm, center: [321 mm, 104 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("Dowels that differ: one leg holds them all", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
+    d1 = text("21.5", height: 8 mm, at: [42.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    d2 = text("22.5", height: 8 mm, at: [75.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    d3 = text("22", height: 8 mm, at: [108.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    d4 = text("short", height: 8 mm, at: [141.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    d5 = text("22.5", height: 8 mm, at: [174.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    d6 = text("22.5", height: 8 mm, at: [207.5 mm, 42 mm], stroke: 1.28 mm, align: center)
+    n1 = text("Each wedge pushes its two dowels into", height: 9.5 mm, at: [262 mm, 172 mm], stroke: 1.52 mm, align: left)
+    n2 = text("seats, so thick and thin ones both hold.", height: 9.5 mm, at: [262 mm, 157 mm], stroke: 1.52 mm, align: left)
+    n3 = text("1. Push every dowel fully into the", height: 9.5 mm, at: [262 mm, 127 mm], stroke: 1.52 mm, align: left)
+    n4 = text("middle leg, and wedge it.", height: 9.5 mm, at: [262 mm, 112 mm], stroke: 1.52 mm, align: left)
+    n5 = text("2. Push the end leg on, and wedge it.", height: 9.5 mm, at: [262 mm, 92 mm], stroke: 1.52 mm, align: left)
+    n6 = text("Dowels up to 10 mm short still hold.", height: 9.5 mm, at: [262 mm, 77 mm], stroke: 1.52 mm, align: left)
+    n7 = text("3. Saw a longer one to match the rest.", height: 9.5 mm, at: [262 mm, 57 mm], stroke: 1.52 mm, align: left)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

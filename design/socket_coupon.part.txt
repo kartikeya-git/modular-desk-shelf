@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Leg fit test piece" {
   material "PLA"
   color "#b0b4ba"
@@ -6,46 +6,46 @@ part "Leg fit test piece" {
 
   use leg = part("end_leg.part")
   // A slice of a leg, printed the same way up, with every catch that a printed part clicks into: a dowel socket, a tray slot, a drawer lane, a riser pocket, and a groove underneath for a join key.
-  let right = 58
-  sketch block_plan on xy { outline = rect(right + 20, 46, center: [(right - 20) / 2, 0], corner: 4) }
+  let right = 58 mm
+  sketch block_plan on xy { outline = rect(right + 20 mm, 46 mm, center: [(right - 20 mm) / 2, 0], corner: 4 mm) }
   block = extrude(block_plan, leg.thick)
   // The leg's socket outline: a round with a seat on one side. o is -1 for a seat toward the front, 1 toward the back.
   let room = formula(o, is: circle(r: leg.room_r, center: [-o * leg.in_y, leg.in_z]) + polygon([[-o * leg.in_y, leg.in_z], [o * (cos(30 deg) * leg.room_r - leg.in_y), leg.in_z + 0.5 * leg.room_r], [o * (cos(30 deg) * leg.room_r + 0.5 * leg.far - leg.in_y), leg.in_z + 0.5 * leg.room_r - cos(30 deg) * leg.far], [o * (0.5 * leg.room_r + cos(30 deg) * leg.far - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r + 0.5 * leg.far], [o * (0.5 * leg.room_r - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r]]))
   sketch socket_plan on block.top { outline = room(1) }
   socket = cut(socket_plan, depth: leg.socket_depth)
-  socket_mouth = chamfer(edges(block.top, socket.walls), 0.6)
-  socket_floor = fillet(edges(socket.floor), 0.4)
+  socket_mouth = chamfer(edges(block.top, socket.walls), 0.6 mm)
+  socket_floor = fillet(edges(socket.floor), 0.4 mm)
   // The slot's floor is on its left, towards the socket. Its front is at +Y, the way the click tester goes in from.
   let z0 = leg.thick - leg.slot_d
-  let slot_low = 15
-  sketch slot_plan on xz { slot = polygon([[slot_low, leg.thick + 1], [slot_low + leg.slot_h, leg.thick + 1], [slot_low + leg.slot_h, z0], [slot_low - leg.hook, z0], [slot_low - leg.hook, z0 + 1], [slot_low, z0 + 1 + leg.hook]]) }
+  let slot_low = 15 mm
+  sketch slot_plan on xz { slot = polygon([[slot_low, leg.thick + 1 mm], [slot_low + leg.slot_h, leg.thick + 1 mm], [slot_low + leg.slot_h, z0], [slot_low - leg.hook, z0], [slot_low - leg.hook, z0 + 1 mm], [slot_low, z0 + 1 mm + leg.hook]]) }
   tray_slot = cut(slot_plan)
-  let front = leg.width / 2 - 23
+  let front = leg.width / 2 - 23 mm
   let notch_y = -leg.click_y - front
-  sketch notch_plan on yz(slot_low + leg.slot_h) { notch = polygon([[notch_y - 1.55, z0 + 0.5], [notch_y - 1.55, z0], [notch_y - 0.35, z0 - 1.2], [notch_y + 0.35, z0 - 1.2], [notch_y + 1.55, z0], [notch_y + 1.55, z0 + 0.5]]) }
+  sketch notch_plan on yz(slot_low + leg.slot_h) { notch = polygon([[notch_y - 1.55 mm, z0 + 0.5 mm], [notch_y - 1.55 mm, z0], [notch_y - 0.35 mm, z0 - 1.2 mm], [notch_y + 0.35 mm, z0 - 1.2 mm], [notch_y + 1.55 mm, z0], [notch_y + 1.55 mm, z0 + 0.5 mm]]) }
   click_notch = cut(notch_plan, depth: leg.slot_h)
   // The lane that stops a drawer, closed at the front.
   let lane_x = slot_low + 3 * leg.step + leg.lane_up
   let lane_y = -leg.stop_y - front
-  sketch lane_plan on block.top { lane = rect(2 * leg.lane_half, 24 + lane_y, center: [lane_x, (lane_y - 24) / 2]) }
+  sketch lane_plan on block.top { lane = rect(2 * leg.lane_half * 1 mm, 24 mm + lane_y, center: [lane_x, (lane_y - 24 mm) / 2]) }
   stop_lane = cut(lane_plan, depth: leg.lane_d)
   sketch pocket_plan on yz(right) { pocket = rect(leg.pocket_l, leg.pocket_w, center: [0, leg.thick / 2]) }
   riser_pocket = cut(pocket_plan, both: true, depth: 2 * leg.pocket_h)
   sketch peg_catch_plan on xy((leg.thick + leg.pocket_w) / 2) {
-    one = polygon([[right - leg.catch_low, leg.pocket_l / 2 - 0.5], [right - leg.catch_low, leg.pocket_l / 2], [right - leg.catch_low - leg.catch_run, leg.pocket_l / 2 + leg.catch_d], [right - 9.05, leg.pocket_l / 2 + leg.catch_d], [right - 9.05, leg.pocket_l / 2 - 0.5]])
+    one = polygon([[right - leg.catch_low, leg.pocket_l / 2 - 0.5 mm], [right - leg.catch_low, leg.pocket_l / 2], [right - leg.catch_low - leg.catch_run, leg.pocket_l / 2 + leg.catch_d], [right - 9.05 mm, leg.pocket_l / 2 + leg.catch_d], [right - 9.05 mm, leg.pocket_l / 2 - 0.5 mm]])
     outline = one + mirror(one, across: x)
   }
   peg_catches = cut(peg_catch_plan, depth: leg.pocket_w)
-  let key_x = 21
-  sketch groove_plan on xz { groove = polygon([[key_x - leg.neck, -1], [key_x - leg.neck, leg.lip], [key_x - leg.head, leg.lip + leg.head - leg.neck], [key_x - leg.head, leg.groove_d], [key_x + leg.head, leg.groove_d], [key_x + leg.head, leg.lip + leg.head - leg.neck], [key_x + leg.neck, leg.lip], [key_x + leg.neck, -1]]) }
+  let key_x = 21 mm
+  sketch groove_plan on xz { groove = polygon([[key_x - leg.neck, -1 mm], [key_x - leg.neck, leg.lip], [key_x - leg.head, leg.lip + leg.head - leg.neck], [key_x - leg.head, leg.groove_d], [key_x + leg.head, leg.groove_d], [key_x + leg.head, leg.lip + leg.head - leg.neck], [key_x + leg.neck, leg.lip], [key_x + leg.neck, -1 mm]]) }
   key_groove = cut(groove_plan)
   // The key goes in from the front, until its end is just inside.
-  sketch key_catch_plan on xy(1.9) {
-    side = polygon([[leg.neck - 0.5, 4.95], [leg.neck, 4.95], [leg.neck + 0.95, 5.9], [leg.neck + 0.95, 7.2], [leg.neck, 10.6], [leg.neck - 0.5, 10.6]])
-    outline = repeat(side + mirror(side, across: y), at: [[key_x, 0.8 - 23]])
+  sketch key_catch_plan on xy(1.9 mm) {
+    side = polygon([[leg.neck - 0.5 mm, 4.95 mm], [leg.neck, 4.95 mm], [leg.neck + 0.95 mm, 5.9 mm], [leg.neck + 0.95 mm, 7.2 mm], [leg.neck, 10.6 mm], [leg.neck - 0.5 mm, 10.6 mm]])
+    outline = repeat(side + mirror(side, across: y), at: [[key_x, 0.8 mm - 23 mm]])
   }
-  key_catches = cut(key_catch_plan, depth: 2.9)
+  key_catches = cut(key_catch_plan, depth: 2.9 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(block.bottom, at: [19, 18])
+  frame print_bed = place(block.bottom, at: [19 mm, 18 mm])
 }

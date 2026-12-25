@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Can holder" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 3, infill: 15)
+  made by print(walls: 3, infill: 10)
   or made by print(process: "SLS"), material "PA12"
 
-  param inside_d: length = 69 in 55..80 "Inside diameter"
-  param rim_h: length = 55 in 30..80 "Rim above the floor"
+  param inside_d: length = 69 mm in 55..80 mm "Inside diameter"
+  param rim_h: length = 55 mm in 30..80 mm "Rim above the floor"
   // why: one shared body, so all three keep the same cork seat and keyway.
   use holder = part("drink_body.part", inside_d: inside_d, rim_h: rim_h)
   dish = import(holder)

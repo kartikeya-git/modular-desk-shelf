@@ -1,44 +1,44 @@
-partdown 2
+partdown 3
 part "Headphone stand" {
   material "PLA"
   color "#e6dac4"
   made by print(walls: 4, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  param height: length = 230 in 180..240 "Height to the headband"
-  param foot_d: length = 112 in 106..130 "Foot diameter"
-  param post_d: length = 26 in 20..34 "Post diameter"
-  param saddle_w: length = 84 in 60..100 "Saddle width"
-  param saddle_d: length = 42 in 36..56 "Saddle depth"
+  param height: length = 230 mm in 180..240 mm "Height to the headband"
+  param foot_d: length = 112 mm in 106..130 mm "Foot diameter"
+  param post_d: length = 26 mm in 20..34 mm "Post diameter"
+  param saddle_w: length = 84 mm in 60..100 mm "Saddle width"
+  param saddle_d: length = 42 mm in 36..56 mm "Saddle depth"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
   let rf = foot_d / 2
   let rp = post_d / 2
-  let sag = 80 - sqrt(6400 - 2500)
+  let sag = 80 mm - sqrt(6400 mm2 - 2500 mm2)
 
   // Wide foot that rests on four dowels and sweeps up into the post.
-  sketch foot_plan on xz { half = path([0, 0], line([rf - 0.6, 0]), line([rf, 0.6]), line([rf, 11]), arc([rp, 66], through: [rp + 11, 31]), line([rp, height - 50]), line([0, height - 50])) }
+  sketch foot_plan on xz { half = path([0, 0], line([rf - 0.6 mm, 0]), line([rf, 0.6 mm]), line([rf, 11 mm]), arc([rp, 66 mm], through: [rp + 11 mm, 31 mm]), line([rp, height - 50 mm]), line([0, height - 50 mm])) }
   foot = revolve(foot_plan, axis: y)
   // Rings on the post, at the legs' groove spacing.
-  sketch ring_plan on xz { rings = repeat(rect(1.6, 1.6, center: [rp, 0]), at: row(from: [0, height - 90], to: [0, height - 90 + 4 * 6.8], count: 5)) }
+  sketch ring_plan on xz { rings = repeat(rect(1.6 mm, 1.6 mm, center: [rp, 0]), at: row(from: [0, height - 90 mm], to: [0, height - 90 mm + 4 * 6.8 mm], count: 5)) }
   rings = cut(ring_plan, axis: y)
   // The post opens out into the saddle, steep enough to print without support.
-  sketch neck_low on xy(height - 50) { outline = circle(d: post_d) }
-  sketch neck_high on xy(height - 12) { outline = rect(saddle_w, saddle_d, corner: 12) }
+  sketch neck_low on xy(height - 50 mm) { outline = circle(d: post_d) }
+  sketch neck_high on xy(height - 12 mm) { outline = rect(saddle_w, saddle_d, corner: 12 mm) }
   neck = loft([neck_low, neck_high])
-  sketch saddle_plan on xy(height - 12) { outline = rect(saddle_w, saddle_d, corner: 12) }
-  saddle = extrude(saddle_plan, 18)
+  sketch saddle_plan on xy(height - 12 mm) { outline = rect(saddle_w, saddle_d, corner: 12 mm) }
+  saddle = extrude(saddle_plan, 18 mm)
   // Rounded across the top, to follow a headband.
-  sketch lip_plan on xz { above = path([-50, height + 5 - sag], arc([50, height + 5 - sag], through: [0, height + 5]), line([50, height + 30]), line([-50, height + 30])) }
+  sketch lip_plan on xz { above = path([-50 mm, height + 5 mm - sag], arc([50 mm, height + 5 mm - sag], through: [0, height + 5 mm]), line([50 mm, height + 30 mm]), line([-50 mm, height + 30 mm])) }
   lip_top = cut(lip_plan)
   // The band rests lower, between a front and a back lip.
-  sketch band_plan on xz { above = path([-50, height - sag], arc([50, height - sag], through: [0, height]), line([50, height + 30]), line([-50, height + 30])) }
-  band_seat = cut(band_plan, both: true, depth: saddle_d - 8)
+  sketch band_plan on xz { above = path([-50 mm, height - sag], arc([50 mm, height - sag], through: [0, height]), line([50 mm, height + 30 mm]), line([-50 mm, height + 30 mm])) }
+  band_seat = cut(band_plan, both: true, depth: saddle_d - 8 mm)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(rf + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: rf + 1 + ks)
+  sketch keyway_plan on yz(rf + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: rf + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(foot.bottom, at: [0, 0])

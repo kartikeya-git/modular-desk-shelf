@@ -1,28 +1,28 @@
-partdown 2
+partdown 3
 part "Name board, Desk items and device holders" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 375.88, center: [321, 187.94], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("Desk items and device holders", height: 16, at: [14, 10], stroke: 2.56, align: left)
-    t2 = text("21 Can holder", height: 9.5, at: [110.24, 48], stroke: 1.52, align: center)
-    t3 = text("22 Coaster", height: 9.5, at: [270.98, 48], stroke: 1.52, align: center)
-    t4 = text("23 Glasses", height: 9.5, at: [420.32, 48], stroke: 1.52, align: center)
-    t5 = text("stand", height: 9.5, at: [420.32, 35], stroke: 1.52, align: center)
-    t6 = text("25 Watch", height: 9.5, at: [550.16, 48], stroke: 1.52, align: center)
-    t7 = text("stand", height: 9.5, at: [550.16, 35], stroke: 1.52, align: center)
-    t8 = text("26 Gridfinity top,", height: 9.5, at: [162.57, 195.98], stroke: 1.52, align: center)
-    t13 = text("clipped on a cover", height: 9.5, at: [162.57, 182.98], stroke: 1.52, align: center)
-    t9 = text("27 Phone and", height: 9.5, at: [375.14, 195.98], stroke: 1.52, align: center)
-    t10 = text("tablet holder", height: 9.5, at: [375.14, 182.98], stroke: 1.52, align: center)
-    t11 = text("35 Speaker", height: 9.5, at: [533.57, 195.98], stroke: 1.52, align: center)
-    t12 = text("stand", height: 9.5, at: [533.57, 182.98], stroke: 1.52, align: center)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 375.88 mm, center: [321 mm, 187.94 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("Desk items and device holders", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
+    t2 = text("21 Can holder", height: 9.5 mm, at: [110.24 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t3 = text("22 Coaster", height: 9.5 mm, at: [270.98 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t4 = text("23 Glasses", height: 9.5 mm, at: [420.32 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t5 = text("stand", height: 9.5 mm, at: [420.32 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t6 = text("25 Watch", height: 9.5 mm, at: [550.16 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t7 = text("stand", height: 9.5 mm, at: [550.16 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t8 = text("26 Gridfinity top,", height: 9.5 mm, at: [162.57 mm, 195.98 mm], stroke: 1.52 mm, align: center)
+    t13 = text("clipped on a cover", height: 9.5 mm, at: [162.57 mm, 182.98 mm], stroke: 1.52 mm, align: center)
+    t9 = text("27 Phone and", height: 9.5 mm, at: [375.14 mm, 195.98 mm], stroke: 1.52 mm, align: center)
+    t10 = text("tablet holder", height: 9.5 mm, at: [375.14 mm, 182.98 mm], stroke: 1.52 mm, align: center)
+    t11 = text("35 Speaker", height: 9.5 mm, at: [533.57 mm, 195.98 mm], stroke: 1.52 mm, align: center)
+    t12 = text("stand", height: 9.5 mm, at: [533.57 mm, 182.98 mm], stroke: 1.52 mm, align: center)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

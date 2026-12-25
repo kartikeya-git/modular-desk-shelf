@@ -1,32 +1,32 @@
-partdown 2
+partdown 3
 part "Watch stand" {
   material "PLA"
   color "#4f6f7f"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 10)
   or made by print(process: "SLS"), material "PA12"
 
-  param bar_len: length = 62 in 50..75 "Length"
-  param height: length = 66 in 55..80 "Height to the bar"
+  param bar_len: length = 62 mm in 50..75 mm "Length"
+  param height: length = 66 mm in 55..80 mm "Height to the bar"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
   let half = bar_len / 2
 
   // Everything grows from one end, so it prints on that end without support: the foot and the bar run the full length.
   sketch long_plan on yz(-half) {
-    foot = rect(56, 11, center: [0, 5.5], corner: 2)
-    bar = move(turn(slot(from: [-6, 0], to: [6, 0], width: 28), -20 deg), by: [-4, height])
+    foot = rect(56 mm, 11 mm, center: [0, 5.5 mm], corner: 2 mm)
+    bar = move(turn(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 28 mm), -20 deg), by: [-4 mm, height])
     outline = foot + bar
   }
   foot_and_bar = extrude(long_plan, bar_len)
   // The upright, at one end only, so a closed strap slides on from the other.
-  sketch upright_plan on yz(-half) { upright = stroke([[-16, 6], [-4, height]], width: 18) }
-  upright = extrude(upright_plan, 10)
-  soft_tip = fillet(edges(foot_and_bar.end, foot_and_bar.side(bar)), 2)
+  sketch upright_plan on yz(-half) { upright = stroke([[-16 mm, 6 mm], [-4 mm, height]], width: 18 mm) }
+  upright = extrude(upright_plan, 10 mm)
+  soft_tip = fillet(edges(foot_and_bar.end, foot_and_bar.side(bar)), 2 mm)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(half + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: half + 1 + ks)
+  sketch keyway_plan on yz(half + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: half + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(foot_and_bar.start, at: [0, 0])

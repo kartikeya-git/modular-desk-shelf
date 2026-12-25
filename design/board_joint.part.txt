@@ -1,22 +1,22 @@
-partdown 2
+partdown 3
 part "Name board, Joining shelves, or ending one" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 292, center: [321, 146], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("Joining shelves, or ending one", height: 16, at: [14, 10], stroke: 2.56, align: left)
-    t2 = text("1 Two end legs back to back,", height: 9.5, at: [215, 48], stroke: 1.52, align: center)
-    t3 = text("held by 51, ends closed by 50", height: 9.5, at: [215, 35], stroke: 1.52, align: center)
-    t4 = text("51 Join keys", height: 9.5, at: [480, 48], stroke: 1.52, align: center)
-    t5 = text("going in", height: 9.5, at: [480, 35], stroke: 1.52, align: center)
-    t6 = text("50 End cover", height: 9.5, at: [582, 48], stroke: 1.52, align: center)
-    t7 = text("sliding on", height: 9.5, at: [582, 35], stroke: 1.52, align: center)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 292 mm, center: [321 mm, 146 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("Joining shelves, or ending one", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
+    t2 = text("1 Two end legs back to back,", height: 9.5 mm, at: [215 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t3 = text("held by 51, ends closed by 50", height: 9.5 mm, at: [215 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t4 = text("51 Join keys", height: 9.5 mm, at: [480 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t5 = text("going in", height: 9.5 mm, at: [480 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t6 = text("50 End cover", height: 9.5 mm, at: [582 mm, 48 mm], stroke: 1.52 mm, align: center)
+    t7 = text("sliding on", height: 9.5 mm, at: [582 mm, 35 mm], stroke: 1.52 mm, align: center)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,40 +1,40 @@
-partdown 2
+partdown 3
 part "Tray post" {
   material "PLA"
   color "#b98f5a"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 3, infill: 10)
 
   use leg = part("end_leg.part")
-  param deep: length = 60 in 45..90 "Depth"
-  param lift: length = 0 in 0..60 "Extra height, to match leg risers"
+  param deep: length = 60 mm in 45..90 mm "Depth"
+  param lift: length = 0 in 0..60 mm "Extra height, to match leg risers"
   let half = leg.thick / 2
   // why: the legs' lowest slot is left out, since it would fall in the wide foot.
   let rungs = leg.rungs - 1
   let first_rung = leg.first_rung + leg.step + lift
-  let top = first_rung + (rungs - 1) * leg.step + leg.slot_h + 7
+  let top = first_rung + (rungs - 1) * leg.step + leg.slot_h + 7 mm
 
   // A slim leg that stands under the seam where two trays meet. Its slots match the legs' at every height but the lowest.
   sketch front_view on xz {
-    post = path([-half - 8.5, 0], line([half + 8.5, 0]), line([half + 8.5, 2.5]), arc([half, 11], center: [half + 8.5, 11], way: cw), line([half, top - 1.5]), line([half - 1.5, top]), line([1.5 - half, top]), line([-half, top - 1.5]), line([-half, 11]), arc([-half - 8.5, 2.5], center: [-half - 8.5, 11], way: cw))
+    post = path([-half - 8.5 mm, 0], line([half + 8.5 mm, 0]), line([half + 8.5 mm, 2.5 mm]), arc([half, 11 mm], center: [half + 8.5 mm, 11 mm], way: cw), line([half, top - 1.5 mm]), line([half - 1.5 mm, top]), line([1.5 mm - half, top]), line([-half, top - 1.5 mm]), line([-half, 11 mm]), arc([-half - 8.5 mm, 2.5 mm], center: [-half - 8.5 mm, 11 mm], way: cw))
     outline = post
   }
   post = extrude(front_view, deep, both: true)
   sketch slot_plan on xz {
-    slots = repeat(polygon([[half + 1, 0], [half + 1, leg.slot_h], [half - leg.slot_d, leg.slot_h], [half - leg.slot_d, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs))
+    slots = repeat(polygon([[half + 1 mm, 0], [half + 1 mm, leg.slot_h], [half - leg.slot_d, leg.slot_h], [half - leg.slot_d, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs))
     outline = slots + mirror(slots, across: y)
   }
-  tray_slots = cut(slot_plan, both: true, depth: deep + 2)
+  tray_slots = cut(slot_plan, both: true, depth: deep + 2 mm)
   // Notches that catch the trays' click fingers, so the post can't creep along their edges. Its front then lines up with the trays'.
-  let notch_y = 18 - deep / 2
+  let notch_y = 18 mm - deep / 2
   let slot_x = half - leg.slot_d
   sketch notch_plan on xy(first_rung + leg.slot_h) {
-    notch = polygon([[slot_x + 0.5, notch_y - 1.55], [slot_x, notch_y - 1.55], [slot_x - 1.2, notch_y - 0.35], [slot_x - 1.2, notch_y + 0.35], [slot_x, notch_y + 1.55], [slot_x + 0.5, notch_y + 1.55]])
+    notch = polygon([[slot_x + 0.5 mm, notch_y - 1.55 mm], [slot_x, notch_y - 1.55 mm], [slot_x - 1.2 mm, notch_y - 0.35 mm], [slot_x - 1.2 mm, notch_y + 0.35 mm], [slot_x, notch_y + 1.55 mm], [slot_x + 0.5 mm, notch_y + 1.55 mm]])
     outline = notch + mirror(notch, across: y)
   }
   notch = cut(notch_plan, depth: leg.slot_h)
   notches = repeat(notch, count: rungs, by: [0, 0, leg.step])
   // Same rubber feet as the legs, so it stands at the same height.
-  foot_seats = hole(post.bottom, at: [[0, -10], [0, 10]], d: 10.4, depth: 1.2)
+  foot_seats = hole(post.bottom, at: [[0, -10 mm], [0, 10 mm]], d: 10.4 mm, depth: 1.2 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(post.end, at: [0, 0])

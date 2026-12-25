@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 part "Clamp pad" {
   material "PLA"
   color "#b98f5a"
   made by print(walls: 5, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
-  param across: length = 26 in 18..40 "Diameter"
+  param across: length = 26 mm in 18..40 mm "Diameter"
   // Sits on the end of the desk clamp's screw, so it doesn't mark the desk.
   sketch pad_plan on xy { outline = circle(d: across) }
-  pad = extrude(pad_plan, 8)
-  soft_rim = chamfer(edges(pad.bottom, pad.sides), 0.8)
-  socket = hole(pad.top, at: [0, 0], d: 6.5, depth: 5, countersink_d: 8)
+  pad = extrude(pad_plan, 8 mm)
+  soft_rim = chamfer(edges(pad.bottom, pad.sides), 0.8 mm)
+  socket = hole(pad.top, at: [0, 0], d: 6.5 mm, depth: 5 mm, countersink_d: 8 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(pad.bottom, at: [0, 0])

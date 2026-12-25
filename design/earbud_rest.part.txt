@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Earbud rest" {
   material "PLA"
   color "#4f6f7f"
@@ -6,35 +6,35 @@ part "Earbud rest" {
   or made by print(process: "SLS"), material "PA12"
 
   // rough: a common earbud case and watch charger. Measure yours.
-  param case_w: length = 61 in 40..80 "Case width"
-  param case_d: length = 46 in 40..70 "Case depth"
-  param puck_d: length = 28 in 24..38 "Charger diameter"
-  param puck_t: length = 7.5 in 4..10 "Charger thickness"
+  param case_w: length = 61 mm in 40..80 mm "Case width"
+  param case_d: length = 46 mm in 40..70 mm "Case depth"
+  param puck_d: length = 28 mm in 24..38 mm "Charger diameter"
+  param puck_t: length = 7.5 mm in 4..10 mm "Charger thickness"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
-  let floor_z = kz + 3.4 + puck_t
-  let top = floor_z + 4
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let floor_z = kz + 3.4 mm + puck_t
+  let top = floor_z + 4 mm
 
-  sketch block_plan on xy { outline = rect(case_w + 9, case_d + 9, corner: 14) }
+  sketch block_plan on xy { outline = rect(case_w + 9 mm, case_d + 9 mm, corner: 14 mm) }
   block = extrude(block_plan, top)
-  soft_rim = fillet(edges(block.top, block.sides), 1.2)
+  soft_rim = fillet(edges(block.top, block.sides), 1.2 mm)
   // Shallow tray for the case, over a round pocket for the charger.
-  sketch tray_plan on xy(top) { tray = rect(case_w + 1, case_d + 1, corner: 11) }
-  tray = cut(tray_plan, depth: 4)
-  sketch puck_plan on xy(floor_z) { pocket = circle(d: puck_d + 0.4) }
+  sketch tray_plan on xy(top) { tray = rect(case_w + 1 mm, case_d + 1 mm, corner: 11 mm) }
+  tray = cut(tray_plan, depth: 4 mm)
+  sketch puck_plan on xy(floor_z) { pocket = circle(d: puck_d + 0.4 mm) }
   puck_pocket = cut(puck_plan, depth: puck_t)
   // The cable lies in a groove that is open at the top, so the plug never has to pass through.
-  sketch cable_plan on xy(top) { groove = rect(5, case_d, center: [0, case_d / 2 + 4]) }
-  cable_groove = cut(cable_plan, depth: 4 + puck_t)
+  sketch cable_plan on xy(top) { groove = rect(5 mm, case_d, center: [0, case_d / 2 + 4 mm]) }
+  cable_groove = cut(cable_plan, depth: 4 mm + puck_t)
   // Two grooves round the outside.
-  sketch ring_plan on xy(6.2) { ring = rect(case_w + 12, case_d + 12) - rect(case_w + 7.4, case_d + 7.4, corner: 13.2) }
-  ring = cut(ring_plan, depth: 1.6)
-  upper_ring = repeat(ring, count: 2, by: [0, 0, 6.8])
+  sketch ring_plan on xy(6.2 mm) { ring = rect(case_w + 12 mm, case_d + 12 mm) - rect(case_w + 7.4 mm, case_d + 7.4 mm, corner: 13.2 mm) }
+  ring = cut(ring_plan, depth: 1.6 mm)
+  upper_ring = repeat(ring, count: 2, by: [0, 0, 6.8 mm])
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz((case_w + 9) / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: (case_w + 9) / 2 + 1 + ks)
+  sketch keyway_plan on yz((case_w + 9 mm) / 2 + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: (case_w + 9 mm) / 2 + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(block.bottom, at: [0, 0])

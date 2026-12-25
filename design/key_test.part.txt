@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Twist key test piece" {
   material "PLA"
   color "#b0b4ba"
   made by print
 
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
   // The keyway in a small pad: try the key's grip on two dowels before printing a cup or stand.
-  sketch pad_plan on xy { outline = rect(44, 56, corner: 6) }
-  pad = extrude(pad_plan, kz + 2.4)
+  sketch pad_plan on xy { outline = rect(44 mm, 56 mm, corner: 6 mm) }
+  pad = extrude(pad_plan, kz + 2.4 mm)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(22 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: 22 + 1 + ks)
+  sketch keyway_plan on yz(22 mm + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: 22 mm + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(pad.bottom, at: [0, 0])

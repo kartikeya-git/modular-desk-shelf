@@ -1,11 +1,11 @@
-partdown 2
+partdown 3
 assembly "Corner, space-saving" {
   // The space-saving corner in use: hooked on the front two dowels of a shelf, with six new dowels running toward you.
-  param bay: length = 152.4 in 100..250 "Gap between the legs"
+  param bay: length = 152.4 mm in 100..250 mm "Gap between the legs"
 
   use end_left = part("end_leg.part")
   use end_right = part("end_leg.part", mirror: yz)
-  use dowels = part("dowel.part", length: 304.8, copies: 6)
+  use dowels = part("dowel.part", length: 304.8 mm, copies: 6)
   use left_cover = part("end_cover.part")
   use right_cover = part("end_cover.part", mirror: yz)
   use new_cover = part("end_cover.part")
@@ -16,7 +16,7 @@ assembly "Corner, space-saving" {
   use corner_wedges = part("dowel_wedge.part", copies: 3)
 
   // why: an uncut 12 in dowel leaves room for the corner between the legs.
-  let gap = 304.8 - 2 * end_left.dowel_in
+  let gap = 304.8 mm - 2 * end_left.dowel_in
   frame at_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   joint left_place = fixed(at_left, end_left.base, same_way: true)
   frame at_right = place(origin: [2 * end_left.thick + gap, 0, 0], z: [0, 0, 1], x: [0, 1, 0])

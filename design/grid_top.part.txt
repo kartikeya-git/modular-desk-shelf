@@ -1,35 +1,35 @@
-partdown 2
+partdown 3
 part "Gridfinity top" {
   material "PLA"
   color "#b98f5a"
-  made by print(walls: 4, infill: 25)
+  made by print(walls: 3, infill: 15)
 
   // Lies on the plain top cover and clips to it, so any cover can take Gridfinity bins.
   use cover = part("cover.part")
   param across: count = 3 in 1..6 "Bins along the dowels"
   let length = cover.length
-  let cells = grid(center: [length / 2, 0], count: [across, 4], step: [42, 42])
-  let tall = 4.5
+  let cells = grid(center: [length / 2, 0 mm], count: [across, 4], step: [42 mm, 42 mm])
+  let tall = 4.5 mm
 
-  sketch plate_plan on xy { outline = rect(length, 170, center: [length / 2, 0], corner: 2) }
+  sketch plate_plan on xy { outline = rect(length, 170 mm, center: [length / 2, 0], corner: 2 mm) }
   plate = extrude(plate_plan, tall)
-  soft_rim = chamfer(edges(plate.top, plate.sides), 0.8)
+  soft_rim = chamfer(edges(plate.top, plate.sides), 0.8 mm)
   // The open Gridfinity foot shape. It goes right through, so the bins stand on the cover, which carries the weight.
   // why: 41.6 at the top, not 42, leaves a printable 0.4 mm ridge. The slopes still match, so bins drop in with the usual gap.
-  sketch mouth_plan on xy(tall) { mouths = repeat(rect(41.6, 41.6, corner: 3.8), at: cells) }
-  mouths = cut(mouth_plan, depth: 1.95, draft: 45 deg)
-  sketch straight_plan on xy(tall - 1.9) { straights = repeat(rect(37.7, 37.7, corner: 1.85), at: cells) }
-  straights = cut(straight_plan, depth: 1.95)
-  sketch toe_plan on xy(tall - 3.8) { toes = repeat(rect(37.7, 37.7, corner: 1.85), at: cells) }
-  toes = cut(toe_plan, depth: 0.7, draft: 45 deg)
+  sketch mouth_plan on xy(tall) { mouths = repeat(rect(41.6 mm, 41.6 mm, corner: 3.8 mm), at: cells) }
+  mouths = cut(mouth_plan, depth: 1.95 mm, draft: 45 deg)
+  sketch straight_plan on xy(tall - 1.9 mm) { straights = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: cells) }
+  straights = cut(straight_plan, depth: 1.95 mm)
+  sketch toe_plan on xy(tall - 3.8 mm) { toes = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: cells) }
+  toes = cut(toe_plan, depth: 0.7 mm, draft: 45 deg)
 
   // A slot at each clip, with a step for its head.
-  let head_h = 1.6
+  let head_h = 1.6 mm
   sketch slot_plan on xy { slots = repeat(rect(2 * cover.notch_x, cover.notch_w), at: [[0, -cover.clip_y], [0, cover.clip_y], [length, -cover.clip_y], [length, cover.clip_y]]) }
   slots = cut(slot_plan)
-  sketch step_plan on xy(tall) { steps = repeat(rect(2 * cover.notch_x, cover.notch_w + 4.6), at: [[0, -cover.clip_y], [0, cover.clip_y], [length, -cover.clip_y], [length, cover.clip_y]]) }
+  sketch step_plan on xy(tall) { steps = repeat(rect(2 * cover.notch_x, cover.notch_w + 4.6 mm), at: [[0, -cover.clip_y], [0, cover.clip_y], [length, -cover.clip_y], [length, cover.clip_y]]) }
   steps = cut(step_plan, depth: head_h)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame print_bed = place(plate.bottom, at: [length / 2, 80])
+  frame print_bed = place(plate.bottom, at: [length / 2, 80 mm])
 }

@@ -1,7 +1,7 @@
-partdown 2
+partdown 3
 assembly "Two shelves joined" {
   // Two short shelves chained end to end: three join keys hold their legs back to back. An end cover finishes each far end.
-  param bay: length = 152.4 in 100..250 "Gap between the legs"
+  param bay: length = 152.4 mm in 100..250 mm "Gap between the legs"
 
   use leg_1 = part("end_leg.part")
   use leg_2 = part("end_leg.part", mirror: yz)
@@ -12,7 +12,7 @@ assembly "Two shelves joined" {
   use dowels_a = part("dowel.part", length: bay + 2 * leg_1.dowel_in, copies: 6)
   use dowels_b = part("dowel.part", length: bay + 2 * leg_1.dowel_in, copies: 6)
   use keys = part("join_key.part", copies: 2)
-  use front_key = part("join_key.part", long: 50)
+  use front_key = part("join_key.part", long: 50 mm)
   use wedges = part("dowel_wedge.part", copies: 12)
 
   let shelf = 2 * leg_1.thick + bay

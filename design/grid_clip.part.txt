@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Grid clip" {
   material "PLA"
   color "#d9a441"
@@ -8,15 +8,15 @@ part "Grid clip" {
   // Holds the Gridfinity top on a cover: push one down at each corner notch. Z = 0 is the cover's top.
   use cover = part("cover.part")
   use grid = part("grid_top.part")
-  let half = cover.notch_w / 2 - 0.2
-  let thick = cover.notch_x - 0.4
+  let half = cover.notch_w / 2 - 0.2 mm
+  let thick = cover.notch_x - 0.4 mm
   let tall = grid.tall
   // rough: how firmly it clicks is worked out, not tried yet.
-  param catch: length = 0.5 in 0.2..0.6 "Click"
-  let prong = 1.7
+  param catch: length = 0.5 mm in 0.2..0.6 mm "Click"
+  let prong = 1.7 mm
 
   sketch clip_plan on yz {
-    half_side = polygon([[0, tall], [half + 2.1, tall], [half + 2.1, tall - grid.head_h + 0.1], [half, tall - grid.head_h + 0.1], [half, -6.05], [half + 0.2 + catch, -6.65 - catch / 2], [half + 0.2 + catch, -7.3], [half - 1, -9.8], [half - prong, -9.8], [half - prong, tall - 2.4], [half - prong - 0.8, tall - 1.6 - 0], [0, tall - 1.6]])
+    half_side = polygon([[0, tall], [half + 2.1 mm, tall], [half + 2.1 mm, tall - grid.head_h + 0.1 mm], [half, tall - grid.head_h + 0.1 mm], [half, -6.05 mm], [half + 0.2 mm + catch, -6.65 mm - catch / 2], [half + 0.2 mm + catch, -7.3 mm], [half - 1 mm, -9.8 mm], [half - prong, -9.8 mm], [half - prong, tall - 2.4 mm], [half - prong - 0.8 mm, tall - 1.6 mm - 0], [0, tall - 1.6 mm]])
     outline = half_side + mirror(half_side, across: y)
   }
   clip = extrude(clip_plan, thick, both: true)

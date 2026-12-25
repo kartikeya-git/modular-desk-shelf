@@ -1,84 +1,84 @@
-partdown 2
+partdown 3
 part "Drawer" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 3, infill: 40)
+  made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  param bay: length = 152.4 in 80..250 "Gap between the legs"
-  param height: length = 48 in 48..70 "Height"
-  param wall: length = 2.4 in 1.6..4 "Side wall"
-  param depth: length = 202 in 195..202 "Depth"
-  param scoop: length = 70 in 40..90 "Finger scoop width"
+  param bay: length = 152.4 mm in 80..250 mm "Gap between the legs"
+  param height: length = 48 mm in 48..70 mm "Height"
+  param wall: length = 1.6 mm in 1.6..4 mm "Side wall"
+  param depth: length = 202 mm in 195..202 mm "Depth"
+  param scoop: length = 70 mm in 40..90 mm "Finger scoop width"
 
   use leg = part("end_leg.part")
   // why: thicker than the trays' tabs, for less play in the slot, so the drawer droops less when it is open.
-  let base_t = 3.2
+  let base_t = 3.2 mm
   // why: thicker than its edges, so a full drawer doesn't sag onto the desk.
-  let floor_t = 4.2
-  let tab_gap = 1.5
+  let floor_t = 3.4 mm
+  let tab_gap = 1.5 mm
   let xi = bay / 2 - tab_gap
-  let front_t = 3.2
-  let tab_out = bay / 2 + 3.6
+  let front_t = 3.2 mm
+  let tab_out = bay / 2 + 3.6 mm
   // The click finger: its nub reaches 0.6 past the slot floor, into the leg's notch.
-  let click_out = bay / 2 + leg.slot_d + 0.6
+  let click_out = bay / 2 + leg.slot_d + 0.6 mm
   let click_y = leg.click_run
   let nub = click_out - tab_out
 
   // The floor runs on past the walls, so its edges are the runners in the leg slots. In the lowest slot it glides 4 mm above the desk.
   sketch base_plan on xy {
     deck = rect(2 * xi, depth, center: [0, depth / 2])
-    tab = polygon([[xi - 4, 0], [tab_out - 2.4, 0], [tab_out, 4], [tab_out, depth], [xi - 4, depth]])
-    click = polygon([[tab_out - 0.5, click_y - nub - 1], [click_out, click_y - 0.5], [click_out, click_y + 0.5], [tab_out - 0.5, click_y + nub + 1]])
+    tab = polygon([[xi - 4 mm, 0], [tab_out - 2.4 mm, 0], [tab_out, 4 mm], [tab_out, depth], [xi - 4 mm, depth]])
+    click = polygon([[tab_out - 0.5 mm, click_y - nub - 1 mm], [click_out, click_y - 0.5 mm], [click_out, click_y + 0.5 mm], [tab_out - 0.5 mm, click_y + nub + 1 mm]])
     outline = deck + tab + mirror(tab, across: y) + click + mirror(click, across: y)
   }
   base = extrude(base_plan, base_t)
   // Relief for the first printed layer spreading.
-  foot = chamfer(edges(base.bottom, base.sides), 0.5)
+  foot = chamfer(edges(base.bottom, base.sides), 0.5 mm)
   // The box, with a thicker front.
   sketch box_plan on xy {
-    outer = rect(2 * xi, depth, center: [0, depth / 2], corner: 6)
-    inner = rect(2 * (xi - wall), depth - wall - front_t, center: [0, wall + (depth - wall - front_t) / 2], corner: 4)
+    outer = rect(2 * xi, depth, center: [0, depth / 2], corner: 6 mm)
+    inner = rect(2 * (xi - wall), depth - wall - front_t, center: [0, wall + (depth - wall - front_t) / 2], corner: 4 mm)
     outline = outer - inner
   }
   box = extrude(box_plan, height)
-  sketch floor_plan on xy { floor = rect(2 * xi, depth, center: [0, depth / 2], corner: 6) }
+  sketch floor_plan on xy { floor = rect(2 * xi, depth, center: [0, depth / 2], corner: 6 mm) }
   floor = extrude(floor_plan, floor_t)
   // Stiffens the runners where they leave the box. It stays clear of the legs.
-  runner_roots = fillet(edges(base.top, box.side(outer.left) + box.side(outer.right), concave), 1.2)
+  runner_roots = fillet(edges(base.top, box.side(outer.left) + box.side(outer.right), concave), 1.2 mm)
   // Cleans out easily, and stiffens the corner.
-  inner_floor = fillet(edges(floor.top, box.side(inner), concave), 2)
+  inner_floor = fillet(edges(floor.top, box.side(inner), concave), 2 mm)
   // Pull-out stop: near the back, a springy tongue in each side has a nub that runs in a lane in the leg, unbent. The lane's closed front end stops the drawer 150 mm out. There the tongues' front ends stand clear of the legs: squeeze both inward to take the drawer out.
   // why: the wall passes behind each tongue unbroken, since the open drawer hangs by that stretch. The tongues are open at the top, so they print without support.
-  let tongue_t = 3
-  let tongue_from = 20
-  let tongue_to = 74
-  let gap_x = xi - tongue_t - 2.2
-  let nub_out = tab_gap + 0.9
+  let tongue_t = 3 mm
+  let tongue_from = 20 mm
+  let tongue_to = 74 mm
+  let gap_x = xi - tongue_t - 2.2 mm
+  let nub_out = tab_gap + 0.9 mm
   let nub_z = 3 * leg.step + leg.lane_up
-  let nub_end = leg.stop_run - 0.3 - 150
-  sketch boss_plan on xy { boss = polygon([[xi - 1, tongue_from - 12], [gap_x - wall, tongue_from - 5], [gap_x - wall, tongue_to + 5], [xi - 1, tongue_to + 12]]) }
+  let nub_end = leg.stop_run - 0.3 mm - 150 mm
+  sketch boss_plan on xy { boss = polygon([[xi - 1 mm, tongue_from - 12 mm], [gap_x - wall, tongue_from - 5 mm], [gap_x - wall, tongue_to + 5 mm], [xi - 1 mm, tongue_to + 12 mm]]) }
   boss_right = extrude(boss_plan, height)
-  sketch nub_side on xz(-nub_end) { nub = polygon([[xi - 1, nub_z - nub_out - 1.1], [xi + nub_out, nub_z - 0.1], [xi + nub_out, nub_z + 1.2], [xi - 1, nub_z + 1.2]]) }
-  nub_right = extrude(nub_side, 12)
-  sketch nub_slope on xy(nub_z + 2) { slope = polygon([[xi + 0.2, nub_end - 12.5], [xi + nub_out + 1, nub_end - 12.5], [xi + nub_out + 1, nub_end - 0.5], [xi + nub_out, nub_end - 1.5]]) }
-  nub_ramp = cut(nub_slope, depth: 12)
+  sketch nub_side on xz(-nub_end) { nub = polygon([[xi - 1 mm, nub_z - nub_out - 1.1 mm], [xi + nub_out, nub_z - 0.1 mm], [xi + nub_out, nub_z + 1.2 mm], [xi - 1 mm, nub_z + 1.2 mm]]) }
+  nub_right = extrude(nub_side, 12 mm)
+  sketch nub_slope on xy(nub_z + 2 mm) { slope = polygon([[xi + 0.2 mm, nub_end - 12.5 mm], [xi + nub_out + 1 mm, nub_end - 12.5 mm], [xi + nub_out + 1 mm, nub_end - 0.5 mm], [xi + nub_out, nub_end - 1.5 mm]]) }
+  nub_ramp = cut(nub_slope, depth: 12 mm)
   // why: the tongue is thicker at its foot, where a yank on the drawer strains it most.
-  sketch gap_side on xz(0.7 - tongue_from) { gap = polygon([[gap_x, height + 1], [xi - tongue_t, height + 1], [xi - tongue_t, 14], [gap_x, 8]]) }
-  gap_right = cut(gap_side, depth: tongue_to - tongue_from + 1.4)
-  sketch tongue_slits on yz(xi + 0.5) { slits = repeat(slot(from: [0, 6.5], to: [0, height + 3], width: 1.4) + circle(d: 4.4, center: [0, 8.1]), at: [[tongue_from - 0.7, 0], [tongue_to + 0.7, 0]]) }
-  free_right = cut(tongue_slits, depth: xi + 0.5 - gap_x)
+  sketch gap_side on xz(0.7 mm - tongue_from) { gap = polygon([[gap_x, height + 1 mm], [xi - tongue_t, height + 1 mm], [xi - tongue_t, 14 mm], [gap_x, 8 mm]]) }
+  gap_right = cut(gap_side, depth: tongue_to - tongue_from + 1.4 mm)
+  sketch tongue_slits on yz(xi + 0.5 mm) { slits = repeat(slot(from: [0, 6.5 mm], to: [0, height + 3 mm], width: 1.4 mm) + circle(d: 4.4 mm, center: [0, 8.1 mm]), at: [[tongue_from - 0.7 mm, 0], [tongue_to + 0.7 mm, 0]]) }
+  free_right = cut(tongue_slits, depth: xi + 0.5 mm - gap_x)
   left_stop = mirror(boss_right + nub_right + nub_ramp + gap_right + free_right, across: yz)
   // A dip in the front to pull it by, so nothing sticks out.
-  sketch scoop_plan on xz(-depth - 1) { dip = path([-scoop / 2 - 8, height + 1], line([-scoop / 2, height]), arc([-scoop / 2 + 12, height - 13], through: [-scoop / 2 + 5, height - 9]), line([scoop / 2 - 12, height - 13]), arc([scoop / 2, height], through: [scoop / 2 - 5, height - 9]), line([scoop / 2 + 8, height + 1])) }
-  scoop_cut = cut(scoop_plan, both: true, depth: 14)
+  sketch scoop_plan on xz(-depth - 1 mm) { dip = path([-scoop / 2 - 8 mm, height + 1 mm], line([-scoop / 2, height]), arc([-scoop / 2 + 12 mm, height - 13 mm], through: [-scoop / 2 + 5 mm, height - 9 mm]), line([scoop / 2 - 12 mm, height - 13 mm]), arc([scoop / 2, height], through: [scoop / 2 - 5 mm, height - 9 mm]), line([scoop / 2 + 8 mm, height + 1 mm])) }
+  scoop_cut = cut(scoop_plan, both: true, depth: 14 mm)
   // Two grooves in the front, in line with the leg slots.
-  sketch groove_plan on xz(-depth) { grooves = repeat(slot(from: [-xi + 12, 0], to: [xi - 12, 0], width: 1.4), at: [[0, leg.step + leg.slot_h / 2], [0, 2 * leg.step + leg.slot_h / 2]]) }
-  front_grooves = cut(groove_plan, both: true, depth: 1.6)
+  sketch groove_plan on xz(-depth) { grooves = repeat(slot(from: [-xi + 12 mm, 0], to: [xi - 12 mm, 0], width: 1.4 mm), at: [[0, leg.step + leg.slot_h / 2], [0, 2 * leg.step + leg.slot_h / 2]]) }
+  front_grooves = cut(groove_plan, both: true, depth: 1.6 mm)
   // why: a stop that needs no loose pieces. The slit frees a finger that bends as the drawer clicks shut; its width limits the bend.
   sketch finger_plan on xy {
-    slit = slot(from: [tab_out - 3.6, click_y - 22], to: [tab_out - 3.6, click_y + 4.8], width: 1.6)
-    tip = rect(6, 1.6, center: [tab_out - 0.6, click_y + 4.8])
+    slit = slot(from: [tab_out - 3.6 mm, click_y - 22 mm], to: [tab_out - 3.6 mm, click_y + 4.8 mm], width: 1.6 mm)
+    tip = rect(6 mm, 1.6 mm, center: [tab_out - 0.6 mm, click_y + 4.8 mm])
     outline = slit + tip + mirror(slit, across: y) + mirror(tip, across: y)
   }
   click_fingers = cut(finger_plan)

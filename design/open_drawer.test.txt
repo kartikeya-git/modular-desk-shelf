@@ -1,8 +1,8 @@
 {
  "title": "Open drawer, 3 kg",
- "format": "3.156",
+ "format": "4.156",
  "target": 2,
- "maxDeflection_mm": 1,
+ "maxDeflection": "1 mm",
  "body": "drawer",
  "inputs": [
   "drawer.depth",
@@ -11,10 +11,10 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=dyko4f82166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,17,1 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bvlgv,1,0 ci4er,74,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ky4gm,5,1 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,76,0 lvct4,1,0 m06qf,6,0 mkdce,1,0 mlwgt,1,0 noimb,1,0 oo4rb,1,0 p61gr,1,0 qua0v,2,0 r889p,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,1,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xk8k9,1,0 z36xo,4,1 zwee5,1,0 zydtg,1,0;5u6no:contact=-80.8,80.8,-80.8,-76.2 0,202,0,202 0,48,0,48;ky4gm:contact=-80.8,80.8,76.2,80.8 0,202,0,202 0,48,0,48;z36xo:contact=-80.8,80.8,-75.7,75.7 0,202,0,54.1 0,48,0,48;5u6no:material=PLA;ky4gm:material=PLA;drawer.depth=202;drawer.bay=152.4;end_right.width=208.28;5u6no:layout=409000,488.9,18.8,-609.9,61.9,161.6,202,48;ky4gm:layout=120000,291.9,66,-373.5,53.7,161.6,202,48;z36xo:layout=58700,155.8,241.5,24.6,50.2,161.6,202,48;#=1ws060k",
-  "touches": "0=1;0:5u6no=1;1=1;1:ky4gm=1;2=0.25;2:z36xo=0.25;3=1;3:5u6no=1;4=1;4:ky4gm=1",
+  "loads": "source=du3il0s2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,17,1 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bvlgv,1,0 ci4er,74,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ky4gm,5,1 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,76,0 lvct4,1,0 m06qf,6,0 mkdce,1,0 mlwgt,1,0 noimb,1,0 oo4rb,1,0 p61gr,1,0 qua0v,2,0 r889p,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,1,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xk8k9,1,0 z36xo,4,1 zwee5,1,0 zydtg,1,0;5u6no:contact=-80.8,80.8,-80.8,-76.2 0,202,0,202 0,48,0,48;ky4gm:contact=-80.8,80.8,76.2,80.8 0,202,0,202 0,48,0,48;z36xo:contact=-80.8,80.8,-75.7,75.7 0,202,0,54.1 0,48,0,48;5u6no:material=PLA;ky4gm:material=PLA;drawer.depth @ drawer.depth:mm1:202=202;drawer.bay @ drawer.bay:mm1:152.4=152.4;end_right.width @ end_right.width:mm1:208.28=208.28;5u6no:layout=409000,488.9,18.8,-609.9,61.9,161.6,202,48;ky4gm:layout=120000,291.9,66,-373.5,53.7,161.6,202,48;z36xo:layout=58700,155.8,241.5,24.6,50.2,161.6,202,48;#=4fyalx",
+  "touches": "0=1;0:5u6no=1;1=1;1:ky4gm=1;2=0.26;2:z36xo=0.26;3=1;3:5u6no=1;4=1;4:ky4gm=1",
   "strength": "formed=",
-  "answer": "source=dyko4f82166136261;axis=z;solid=807947647;strength=674749465;up=[0,0,1];asked=4221587607;seconds=37",
+  "answer": "source=du3il0s2166136261;axis=z;solid=3188185871;strength=1665553895;up=[0,0,1];asked=2567360405;seconds=46",
   "edges": "tvpnrp=x -79.6~-76.2 -80.3~80.3 near max0:-79.1 max1:-76.92,y 46~52 0~202 median max2:4 min3:161.2|foot flat [-0.71,0,-0.71] from [-79.8,4,0] to [-79.3,182.71,0.5] 0t7z-r8c9-141-hvzt-trth-@tfkf|foot flat [-0.61,-0.36,-0.71] from [-79.8,0,0] to [-77.12,4.14,0.5] 0t7z-s0yb-28-2dbw-@rjoy|base flat [-0.86,-0.51,0] from [-79.8,0,0.5] to [-77.4,4,3.2] 0t7z-lpm3-117-@qs12|click_fingers concave [0,0,-1] from [-77,161.2,0] to [-75.4,162,3.31] 0t7z-lbb2-153-fcxb-ndwh-@0p77;ug3qnv=x 76.2~79.6 -80.3~80.3 near min0:79.1 min1:76.92,y 46~52 0~202 median max2:4 min3:161.2|foot flat [0.71,0,-0.71] from [79.3,4,0] to [79.8,182.71,0.5] 0t7z-lbb2-141-oy0y-33eu-@i3j2|foot flat [0.61,-0.36,-0.71] from [77.12,0,0] to [79.8,4.14,0.5] 0t7z-m3x4-28-k3wf-@wj27|base flat [0.86,-0.51,0] from [77.4,0,0.5] to [79.8,4,3.2] 0t7z-lpm3-117-@7tdf|click_fingers concave [0,0,-1] from [75.4,161.2,0] to [77,162,3.31] 0t7z-xpmj-153-ena8-ttw6-@8d6q;1mc2anp=x -78.5~-78.5 -80.8~-72.68 near min0:-79.6 min1:-75.9,y 8~8 0~188 near max2:4 min3:161.2,z 3.2~3.2 3.2~3.2 near min:3.2 min:3.2|base flat [-1,0,0] from [-79.8,4,0.5] to [-79.8,182.5,3.2] 0t7z-r8c9-100-9nwj-ne2d-@f63z|runner_roots concave [0,-1,0] from [-75.9,6,3.2] to [-74.7,196,4.4] 0t7z-m3x4-150-4y6o-@j273|base flat [-0.86,-0.51,0] from [-79.8,0,0.5] to [-77.4,4,3.2] 0t7z-lpm3-117-@qs12|click_fingers concave [0,0,-1] from [-77,161.2,0] to [-75.4,162,3.31] 0t7z-lbb2-153-fcxb-ndwh-@0p77;1sy1r4e=x 78.5~78.5 72.68~80.8 near min0:79.6 max1:75.9,y 8~8 0~188 near max2:4 min3:161.2,z 3.2~3.2 3.2~3.2 near min:3.2 min:3.2|base flat [1,0,0] from [79.8,4,0.5] to [79.8,182.5,3.2] 0t7z-lbb2-100-rcbw-wp7i-@rhb2|runner_roots concave [0,1,0] from [74.7,6,3.2] to [75.9,196,4.4] 0t7z-s0yb-150-q94z-@3im4|base flat [0.86,-0.51,0] from [77.4,0,0.5] to [79.8,4,3.2] 0t7z-lpm3-117-@7tdf|click_fingers concave [0,0,-1] from [75.4,161.2,0] to [77,162,3.31] 0t7z-xpmj-153-ena8-ttw6-@8d6q"
  },
  "partBox": [
@@ -23,7 +23,7 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
- "seconds": 3600,
+ "duration": "3600 s",
  "clamps": [
   {
    "name": "Left slot mouth",
@@ -31,8 +31,8 @@
     "box flat [0,0,-1] from [-80.3,0,0] to [80.3,202,0] 0t7z-lpm3-98-@5bdm"
    ],
    "between": {
-    "x": [-79.8,-76.4],
-    "y": [46,52]
+    "x": ["-79.8 mm","-76.4 mm"],
+    "y": ["46 mm","52 mm"]
    }
   },
   {
@@ -41,8 +41,8 @@
     "box flat [0,0,-1] from [-80.3,0,0] to [80.3,202,0] 0t7z-lpm3-98-@5bdm"
    ],
    "between": {
-    "x": [76.4,79.8],
-    "y": [46,52]
+    "x": ["76.4 mm","79.8 mm"],
+    "y": ["46 mm","52 mm"]
    }
   }
  ],
@@ -50,9 +50,9 @@
   {
    "name": "Contents",
    "faces": [
-    "floor flat [0,0,1] from [-70.3,4.4,4.2] to [70.3,196.8,4.2] 0t7z-lpm3-98-@p34e"
+    "floor flat [0,0,1] from [-71.1,3.6,3.4] to [71.1,196.8,3.4] 0t7z-lpm3-98-@p34e"
    ],
-   "newtons": [0,0,-29.41995],
+   "force": [0,0,"-29.41995 N"],
    "supports": false
   },
   {
@@ -60,8 +60,8 @@
    "faces": [
     "base flat [0,0,1] from [-80.8,0,3.2] to [-72.68,188,3.2] 0t7z-lbb2-46-e5yn-nsx6-@mx67"
    ],
-   "spot": [-78.7,8,3.2],
-   "newtons": [0,0,-19.8],
+   "spot": ["-78.7 mm","8 mm","3.2 mm"],
+   "force": [0,0,"-19.8 N"],
    "supports": false
   },
   {
@@ -69,8 +69,8 @@
    "faces": [
     "base flat [0,0,1] from [72.68,0,3.2] to [80.8,188,3.2] 0t7z-xpmj-46-6og4-nuhh-@mx67"
    ],
-   "spot": [78.7,8,3.2],
-   "newtons": [0,0,-19.8],
+   "spot": ["78.7 mm","8 mm","3.2 mm"],
+   "force": [0,0,"-19.8 N"],
    "supports": false
   }
  ]

@@ -1,31 +1,31 @@
-partdown 2
+partdown 3
 part "Glasses stand" {
   material "PLA"
   color "#e6dac4"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 10)
   or made by print(process: "SLS"), material "PA12"
 
-  param height: length = 62 in 50..80 "Height"
-  param tip: length = 11 in 8..16 "Width at the top"
+  param height: length = 62 mm in 50..80 mm "Height"
+  param tip: length = 11 mm in 8..16 mm "Width at the top"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
 
   // Rounded foot over two dowels.
-  sketch foot_plan on xy { outline = rect(46, 46, corner: 14) }
-  foot = extrude(foot_plan, kz + 4)
-  soft_foot = fillet(edges(foot.top, foot.sides), 3)
+  sketch foot_plan on xy { outline = rect(46 mm, 46 mm, corner: 14 mm) }
+  foot = extrude(foot_plan, kz + 4 mm)
+  soft_foot = fillet(edges(foot.top, foot.sides), 3 mm)
   // A tapered wedge for the nose pads.
-  sketch low on xy(kz + 3) { outline = rect(34, 32, corner: 9) }
-  sketch high on xy(height) { outline = rect(tip, 24, corner: 5) }
+  sketch low on xy(kz + 3 mm) { outline = rect(34 mm, 32 mm, corner: 9 mm) }
+  sketch high on xy(height) { outline = rect(tip, 24 mm, corner: 5 mm) }
   wedge = loft([low, high])
   // A saddle across the top stops the bridge sliding off.
-  sketch saddle_plan on yz { saddle = circle(r: 9, center: [2, height + 5.5]) }
+  sketch saddle_plan on yz { saddle = circle(r: 9 mm, center: [2 mm, height + 5.5 mm]) }
   saddle = cut(saddle_plan)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(24) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: 24 + ks)
+  sketch keyway_plan on yz(24 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: 24 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(foot.bottom, at: [0, 0])

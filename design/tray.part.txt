@@ -1,53 +1,60 @@
-partdown 2
+partdown 3
 part "Sliding tray" {
   material "PLA"
   color "#8fae8b"
-  made by print(walls: 4, infill: 100)
+  made by print(walls: 3, infill: 30)
   or made by cnc_router, material "Plywood" (density: 0.0006 g/mm3)
 
-  param bay: length = 152.4 in 80..250 "Gap between the legs"
-  param depth: length = 202 in 195..202 "Depth"
-  param height: length = 8 in 6..12 "Thickness"
-  param engage: length = 3.4 in 2..3.6 "Tab reach into the slot"
-  param tab_gap: length = 1.5 in 0.5..2.5 "Gap to each leg"
+  param bay: length = 152.4 mm in 80..250 mm "Gap between the legs"
+  param depth: length = 202 mm in 195..202 mm "Depth"
+  param height: length = 7 mm in 6..12 mm "Thickness"
+  param engage: length = 3.4 mm in 2..3.6 mm "Tab reach into the slot"
+  param tab_gap: length = 1.5 mm in 0.5..2.5 mm "Gap to each leg"
 
   use leg = part("end_leg.part")
-  let base_t = 3
+  let base_t = 3 mm
+  let skin = 1.2 mm
+  let rib = 1.6 mm
+  let cell = 20 mm
   let xi = bay / 2 - tab_gap
-  let ix = xi - 4
-  let iy = depth - 8
-  let tab_in = bay / 2 - tab_gap - 4
+  let ix = xi - 4 mm
+  let iy = depth - 8 mm
+  let tab_in = bay / 2 - tab_gap - 4 mm
   let tab_out = bay / 2 + engage
   // The click finger: its nub reaches 0.6 past the slot floor, into the leg's notch.
-  let click_out = bay / 2 + leg.slot_d + 0.6
+  let click_out = bay / 2 + leg.slot_d + 0.6 mm
   let click_y = leg.click_run
   let nub = click_out - tab_out
-  let kx = floor((ix - 0.8) / 12)
-  let ky = floor((iy / 2 - 0.8) / 12)
+  let kx = floor((ix - 0.8 mm) / cell)
+  let ky = floor((iy / 2 - 0.8 mm) / cell)
+
+  let long_ribs = formula(is: repeat(rect(rib, iy + 0.02 mm, center: [0, depth / 2]), at: row(from: [-kx * cell, 0], to: [kx * cell, 0], count: 2 * kx + 1)))
+  let cross_ribs = formula(is: repeat(rect(2 * ix + 0.02 mm, rib, center: [0, depth / 2]), at: row(from: [0, -ky * cell], to: [0, ky * cell], count: 2 * ky + 1)))
 
   // Flat base with a thin tab on each side that rides in the leg slots, nose tapered to go in easily.
   sketch base_plan on xy {
     deck = rect(2 * xi, depth, center: [0, depth / 2])
-    tab = polygon([[tab_in, 0], [tab_out - 2.4, 0], [tab_out, 4], [tab_out, depth], [tab_in, depth]])
-    click = polygon([[tab_out - 0.5, click_y - nub - 1], [click_out, click_y - 0.5], [click_out, click_y + 0.5], [tab_out - 0.5, click_y + nub + 1]])
+    tab = polygon([[tab_in, 0], [tab_out - 2.4 mm, 0], [tab_out, 4 mm], [tab_out, depth], [tab_in, depth]])
+    click = polygon([[tab_out - 0.5 mm, click_y - nub - 1 mm], [click_out, click_y - 0.5 mm], [click_out, click_y + 0.5 mm], [tab_out - 0.5 mm, click_y + nub + 1 mm]])
     outline = deck + tab + mirror(tab, across: y) + click + mirror(click, across: y)
   }
   base = extrude(base_plan, base_t)
-  // Side walls, front and back rims, and a 12 mm rib grid on top.
+  // Side walls, front and back rims, and a rib grid on top.
   sketch grid_plan on base.top {
     frame_ring = rect(2 * xi, depth, center: [0, depth / 2]) - rect(2 * ix, iy, center: [0, depth / 2])
-    long_ribs = repeat(rect(1.6, iy + 0.02, center: [0, depth / 2]), at: row(from: [-kx * 12, 0], to: [kx * 12, 0], count: 2 * kx + 1))
-    cross_ribs = repeat(rect(2 * ix + 0.02, 1.6, center: [0, depth / 2]), at: row(from: [0, -ky * 12], to: [0, ky * 12], count: 2 * ky + 1))
-    outline = frame_ring + long_ribs + cross_ribs
+    outline = frame_ring + long_ribs() + cross_ribs()
   }
   grid = extrude(grid_plan, height - base_t)
+  // why: the deck is only as thick as its edges under the ribs and round the rim. Between the ribs it is a thin skin, which saves plastic.
+  sketch cell_plan on base.top { outline = rect(2 * ix, iy, center: [0, depth / 2]) - long_ribs() - cross_ribs() }
+  cells = cut(cell_plan, depth: base_t - skin)
   // Relief for the first printed layer spreading.
-  foot = chamfer(edges(base.bottom, base.sides), 0.5)
+  foot = chamfer(edges(base.bottom, base.sides), 0.5 mm)
 
   // why: a stop that needs no loose pieces. The slit frees a finger that bends as the tray clicks in; its width limits the bend.
   sketch finger_plan on xy {
-    slit = slot(from: [tab_out - 3.6, click_y - 22], to: [tab_out - 3.6, click_y + 4.8], width: 1.6)
-    tip = rect(6, 1.6, center: [tab_out - 0.6, click_y + 4.8])
+    slit = slot(from: [tab_out - 3.6 mm, click_y - 22 mm], to: [tab_out - 3.6 mm, click_y + 4.8 mm], width: 1.6 mm)
+    tip = rect(6 mm, 1.6 mm, center: [tab_out - 0.6 mm, click_y + 4.8 mm])
     outline = slit + tip + mirror(slit, across: y) + mirror(tip, across: y)
   }
   click_fingers = cut(finger_plan)

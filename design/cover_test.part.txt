@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Cover fit test piece" {
   material "PLA"
   color "#b0b4ba"
@@ -7,11 +7,11 @@ part "Cover fit test piece" {
   // A thin slice of the top cover that sits on two dowels, to feel how tightly it grips before a whole cover is printed.
   use cover = part("cover.part")
   // It takes in one rib and four fingers.
-  let from_x = cover.rib + 1
+  let from_x = cover.rib + 1 mm
   let slice = cover.step
   let reach = 34
   body = import(cover)
-  sketch rest_plan on xy(cover.height + 1) { rest = rect(700, 700) - rect(slice, 2 * reach, center: [from_x + slice / 2, 0]) }
+  sketch rest_plan on xy(cover.height + 1 mm) { rest = rect(700 mm, 700 mm) - rect(slice, 2 * reach * 1 mm, center: [from_x + slice / 2, 0]) }
   trimmed = cut(rest_plan)
 
   frame base = place(origin: [from_x + slice / 2, 0, cover.height], z: [0, 0, 1], x: [0, 1, 0])

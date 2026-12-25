@@ -2,6 +2,16 @@
 
 The design notes: what each part does, the reasons behind it, and the strength results. Nothing has been printed yet.
 
+## Lightened parts (25 December 2026)
+
+This section replaces older weights, print settings and strength figures below. Current settings are in [`docs/PARTS.md`](docs/PARTS.md). Nothing has been printed, so all of these are estimates.
+
+- **Filament:** the whole display went from about 9.9 kg to 8.35 kg, and a one-bay shelf (two end legs, two end covers, top cover, tray, drawer) from 1,059 g to 841 g.
+- **New shapes:** the tray is 7 mm tall with 20 mm cells and a thin skin; the drawer has 1.6 mm walls and a 3.4 mm floor; the end cover is hollowed on its hidden side; the back plate is thinner. Everything else changed only in walls and infill.
+- **Strength:** all 24 tests still reach the target of 2. The lowest are the dowel joiner over months 2.06, a tug on a chained shelf 2.07, a shove on the legs 2.10, the 45 degree corner 2.10 and the space-saving corner 2.16. A poorly printed end leg could break at about 0.7 times the tug load.
+- **Not strength-tested:** the stands, holders, back plates, tray post, corner post, grid top and cable duct.
+- **Tipping, by hand calculation:** the rubber feet moved from 75 to 95 mm off centre. With nothing on top, a single 6 in bay could still tip with about 2 kg in the open drawer, and the full display with 5 kg.
+
 ## Designed so far (24 December 2026)
 
 All in the [3D design](https://claude.ai/artifact/V7AaEAKfXrHrZLTSQmBT8z), not in `src/` or `exports/`, which are now out of date.

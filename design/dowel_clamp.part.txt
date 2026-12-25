@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Dowel clamp half" {
   material "PLA"
   color "#8f6f8f"
@@ -6,20 +6,20 @@ part "Dowel clamp half" {
   or made by print(process: "SLS"), material "PA12"
 
   use leg = part("end_leg.part")
-  param wide: length = 22 in 16..40 "Width along the dowel"
-  param bolt_x: length = 25 in 24..32 "Dowel to bolt"
+  param wide: length = 22 mm in 16..40 mm "Width along the dowel"
+  param bolt_x: length = 25 mm in 24..32 mm "Dowel to bolt"
   let r = leg.dowel_d / 2
 
   // why: the ears must stand above and below the dowel, within about 40 degrees, or they meet the next dowel.
   // Two of these close round one dowel at any angle. Two 1/4-20 bolts pull them together, and the longer one's end takes a camera, light or arm.
   sketch end_view on yz {
-    ring = circle(r: r + 6)
-    ears = rect(2 * bolt_x + 17, 9, center: [0, 5.25], corner: 2)
-    below = rect(100, 40, center: [0, 0.75 - 20])
+    ring = circle(r: r + 6 mm)
+    ears = rect(2 * bolt_x + 17 mm, 9 mm, center: [0, 5.25 mm], corner: 2 mm)
+    below = rect(100 mm, 40 mm, center: [0, 0.75 mm - 20 mm])
     outline = ring + ears - circle(r: r) - below
   }
   half = extrude(end_view, wide, both: true)
-  bolt_holes = hole(place(origin: [0, 0, 9.75], z: [0, 0, 1], x: [1, 0, 0]), at: [[0, -bolt_x], [0, bolt_x]], d: 6.8)
+  bolt_holes = hole(place(origin: [0, 0, 9.75 mm], z: [0, 0, 1], x: [1, 0, 0]), at: [[0, -bolt_x], [0, bolt_x]], d: 6.8 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(half.start, at: [0, 0])

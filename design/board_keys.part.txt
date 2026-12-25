@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 part "Name board, 12 Twist keys, to hold add-ons on the dowels" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 77, center: [321, 38.5], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("12 Twist keys, to hold add-ons on the dowels", height: 16, at: [14, 10], stroke: 2.56, align: left)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 77 mm, center: [321 mm, 38.5 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("12 Twist keys, to hold add-ons on the dowels", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

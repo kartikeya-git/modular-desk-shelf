@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Cable organizer" {
   material "PLA"
   color "#7f97ad"
@@ -8,30 +8,30 @@ part "Cable organizer" {
   use leg = part("end_leg.part")
   use clip = part("cable_clip.part")
   param slots: count = 4 in 2..6 "Cables"
-  param gap: length = 4.5 in 3..7 "Cable slot"
+  param gap: length = 4.5 mm in 3..7 mm "Cable slot"
   let ri = leg.dowel_d / 2
   let ro = ri + clip.wall
-  let step = gap * 1.42 + 6.2
-  let long = slots * step + 14
-  let ex = 40 * sin(65 deg)
-  let ez = 40 * cos(65 deg)
+  let step = gap * 1.42 + 6.2 mm
+  let long = slots * step + 14 mm
+  let ex = 40 mm * sin(65 deg)
+  let ez = 40 mm * cos(65 deg)
 
   // The cable clip's ring, longer, with a ledge in front that plugs rest on.
   sketch side_view on yz {
     ring_out = circle(r: ro)
     ring_in = circle(r: ri)
-    ledge = rect(21, 3.6, center: [-10.5, 1.8 - ro], corner: 1)
-    top_open = polygon([[0, 0], [ex, ez], [0, 60], [-ex, ez]])
+    ledge = rect(21 mm, 3.6 mm, center: [-10.5 mm, 1.8 mm - ro], corner: 1 mm)
+    top_open = polygon([[0, 0], [ex, ez], [0, 60 mm], [-ex, ez]])
     ends = circle(d: clip.wall, center: [(ri + clip.wall / 2) * sin(65 deg), (ri + clip.wall / 2) * cos(65 deg)]) + circle(d: clip.wall, center: [-(ri + clip.wall / 2) * sin(65 deg), (ri + clip.wall / 2) * cos(65 deg)])
     outline = ring_out + ledge - ring_in - top_open + ends
   }
   comb = extrude(side_view, long)
   // why: only the two ends snap on, so it doesn't take a big push. The far one starts at 45 degrees to print without support.
-  sketch relief_plan on xz { relief = polygon([[14, -3], [14, 20], [long - 3, 20], [long - 26, -3]]) }
+  sketch relief_plan on xz { relief = polygon([[14 mm, -3 mm], [14 mm, 20 mm], [long - 3 mm, 20 mm], [long - 26 mm, -3 mm]]) }
   relief = cut(relief_plan)
   // Slanted slots: they print without support on end, and cables don't slip straight out.
-  sketch slot_plan on xy(3.8 - ro) { slots = repeat(slot(from: [0, -11], to: [20, -31], width: gap), at: row(from: [6, 0], to: [6 + (slots - 1) * step, 0], count: slots)) }
-  cable_slots = cut(slot_plan, depth: 5)
+  sketch slot_plan on xy(3.8 mm - ro) { slots = repeat(slot(from: [0, -11 mm], to: [20 mm, -31 mm], width: gap), at: row(from: [6 mm, 0], to: [6 mm + (slots - 1) * step, 0], count: slots)) }
+  cable_slots = cut(slot_plan, depth: 5 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(comb.start, at: [0, 0])

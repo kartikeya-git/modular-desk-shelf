@@ -1,30 +1,30 @@
-partdown 2
+partdown 3
 part "Laptop bracket, hanging" {
   material "PLA"
   color "#c58b6a"
   made by print(walls: 5, infill: 40)
   or made by print(process: "SLS"), material "PA12"
 
-  param room: length = 27 in 18..45 "Room under the dowels"
-  param ledge: length = 40 in 25..55 "Ledge"
-  param long: length = 110 in 90..180 "Length, front to back"
+  param room: length = 27 mm in 18..45 mm "Room under the dowels"
+  param ledge: length = 40 mm in 25..55 mm "Ledge"
+  param long: length = 110 mm in 90..180 mm "Length, front to back"
   use leg = part("end_leg.part")
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
 
   // Hangs below the dowels: z = 0 touches their undersides. Use two, facing each other, with the laptop lying between.
-  sketch end_view on xz { outline = polygon([[-30, 0], [-30, -15], [-11, -room - 7], [23 + ledge, -room - 7], [23 + ledge, -room], [23, -room], [23, 0]], corner: [1, 1, 8, 2, 2, 5, 1]) }
+  sketch end_view on xz { outline = polygon([[-30 mm, 0], [-30 mm, -15 mm], [-11 mm, -room - 7 mm], [23 mm + ledge, -room - 7 mm], [23 mm + ledge, -room], [23 mm, -room], [23 mm, 0]], corner: [1 mm, 1 mm, 8 mm, 2 mm, 2 mm, 5 mm, 1 mm]) }
   bracket = extrude(end_view, long, both: true)
   // Two keyways for upside-down twist keys. They open away from the laptop, which then keeps the bracket from sliding off.
   sketch keyway_plan on yz(ks) {
-    keyway = mirror(polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]), across: x)
+    keyway = mirror(polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]), across: x)
     outline = move(keyway, by: [-leg.pitch, 0]) + move(keyway, by: [leg.pitch, 0])
   }
-  keyways = cut(keyway_plan, depth: 31 + ks)
+  keyways = cut(keyway_plan, depth: 31 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   // why: standing on this side, the keyways print upright and nothing needs support.
-  frame print_bed = place(bracket.left, at: [0, -7])
+  frame print_bed = place(bracket.left, at: [0, -7 mm])
 }

@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Name board, Cables" {
   color "#e9ecef"
   bought
   designation ""
 
   // Only names the items in the layout. Nothing to print or buy.
-  sketch plate_plan on xy(-1.4) { outline = rect(642, 112, center: [321, 56], corner: 6) }
-  plate = extrude(plate_plan, 1)
-  sketch word_plan on xy(-0.5) {
-    t1 = text("Cables", height: 16, at: [14, 10], stroke: 2.56, align: left)
-    t2 = text("42 Cable clip", height: 9.5, at: [110, 35], stroke: 1.52, align: center)
-    t3 = text("43 Cable organizer", height: 9.5, at: [300, 35], stroke: 1.52, align: center)
-    t4 = text("44 Cable duct", height: 9.5, at: [510, 35], stroke: 1.52, align: center)
+  sketch plate_plan on xy(-1.4 mm) { outline = rect(642 mm, 112 mm, center: [321 mm, 56 mm], corner: 6 mm) }
+  plate = extrude(plate_plan, 1 mm)
+  sketch word_plan on xy(-0.5 mm) {
+    t1 = text("Cables", height: 16 mm, at: [14 mm, 10 mm], stroke: 2.56 mm, align: left)
+    t2 = text("42 Cable clip", height: 9.5 mm, at: [110 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t3 = text("43 Cable organizer", height: 9.5 mm, at: [300 mm, 35 mm], stroke: 1.52 mm, align: center)
+    t4 = text("44 Cable duct", height: 9.5 mm, at: [510 mm, 35 mm], stroke: 1.52 mm, align: center)
   }
-  words = extrude(word_plan, 0.4)
+  words = extrude(word_plan, 0.4 mm)
   color words.top "#23303a"
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

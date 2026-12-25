@@ -1,35 +1,35 @@
-partdown 2
+partdown 3
 part "Hanging wall" {
   material "PLA"
   color "#c58b6a"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 2, infill: 8)
 
   use leg = part("end_leg.part")
-  param drop: length = 73.66 in 60..80 "Height below the dowels"
-  let zc = drop + 6
+  param drop: length = 73.66 mm in 60..80 mm "Height below the dowels"
+  let zc = drop + 6 mm
   let pitch = leg.pitch
   let width = leg.width
   let thick = leg.thick
   let dowel_r = leg.dowel_d / 2
   // why: wide enough for the thickest dowel, which also stands a little nearer its neighbour. The cradles sit as high as before, so the wedge bar still draws them snug and a tray on one side can't tilt the wall.
-  let cradle_r = dowel_r + leg.spread + 0.36
-  let cradle_z = zc + leg.spread + 0.1
-  let post_y = 2.5 * pitch + leg.dowel_d / 2 + 0.45
+  let cradle_r = dowel_r + leg.spread + 0.36 mm
+  let cradle_z = zc + leg.spread + 0.1 mm
+  let post_y = 2.5 * pitch + leg.dowel_d / 2 + 0.45 mm
   // Slots line up with the legs' slots.
-  let wall_low = leg.height - 8 - (leg.dowel_d + leg.clearance) / 2 - zc
+  let wall_low = leg.height - 8 mm - (leg.dowel_d + leg.clearance) / 2 - zc
   let leg_rung = leg.first_rung - wall_low
-  let first_rung = leg_rung + ceil((6 - leg_rung) / leg.step) * leg.step
-  let rungs = floor((zc - cradle_r - 10 - leg.slot_h - first_rung) / leg.step + 0.000001) + 1
+  let first_rung = leg_rung + ceil((6 mm - leg_rung) / leg.step) * leg.step
+  let rungs = floor((zc - cradle_r - 10 mm - leg.slot_h - first_rung) / leg.step + 0.000001) + 1
 
   // Plate with the legs' rounded outline and soft edges.
-  sketch outline_plan on yz { outline = rect(width, drop, center: [0, drop / 2], corner: [10, 10, 4, 4]) }
+  sketch outline_plan on yz { outline = rect(width, drop, center: [0, drop / 2], corner: [10 mm, 10 mm, 4 mm, 4 mm]) }
   body = extrude(outline_plan, thick)
-  soft_edges = chamfer(edges(body.start + body.end, body.sides), 1.2)
+  soft_edges = chamfer(edges(body.start + body.end, body.sides), 1.2 mm)
 
   // Five fingers that pass up between the dowels, and a post outside each end dowel.
   sketch comb_plan on yz {
-    fingers = repeat(rect(9.2, zc + 18.6 - drop + 8, center: [0, (zc + 18.6 + drop - 8) / 2], corner: 1.5), at: row(from: [-2 * pitch, 0], to: [2 * pitch, 0], count: 5))
-    post = rect(100 - post_y, zc + 4 - drop + 3, center: [(post_y + 100) / 2, (drop - 3 + zc + 4) / 2], corner: 1.5)
+    fingers = repeat(rect(9.2 mm, zc + 18.6 mm - drop + 8 mm, center: [0, (zc + 18.6 mm + drop - 8 mm) / 2], corner: 1.5 mm), at: row(from: [-2 * pitch, 0], to: [2 * pitch, 0], count: 5))
+    post = rect(100 mm - post_y, zc + 4 mm - drop + 3 mm, center: [(post_y + 100 mm) / 2, (drop - 3 mm + zc + 4 mm) / 2], corner: 1.5 mm)
     outline = fingers + post + mirror(post, across: y)
   }
   comb = extrude(comb_plan, thick)
@@ -38,18 +38,18 @@ part "Hanging wall" {
   cradles = cut(cradle_plan)
   // Windows for the wedge bar, which lies on top of the dowels. Their ceilings follow its slope.
   use bar = part("wall_bar.part")
-  let slope_z = 90 * bar.slope
-  sketch window_plan on yz(thick / 2) { window = polygon([[-90, zc + dowel_r - 0.5], [90, zc + dowel_r - 0.5], [90, zc + dowel_r + bar.mid - slope_z], [-90, zc + dowel_r + bar.mid + slope_z]]) }
-  windows = cut(window_plan, both: true, depth: bar.wide + 0.8)
+  let slope_z = 90 mm * bar.slope
+  sketch window_plan on yz(thick / 2) { window = polygon([[-90 mm, zc + dowel_r - 0.5 mm], [90 mm, zc + dowel_r - 0.5 mm], [90 mm, zc + dowel_r + bar.mid - slope_z], [-90 mm, zc + dowel_r + bar.mid + slope_z]]) }
+  windows = cut(window_plan, both: true, depth: bar.wide + 0.8 mm)
 
   // Tray slots like the legs': open at the front (-Y), stop 6 mm short of the back edge.
   let slot_x = thick - leg.slot_d
-  sketch slot_plan on xz(3.5) { slots = repeat(polygon([[thick + 1, 0], [thick + 1, leg.slot_h], [slot_x, leg.slot_h], [slot_x, -leg.hook], [slot_x + 1, -leg.hook], [slot_x + 1 + leg.hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs)) }
-  shelf_slots = cut(slot_plan, both: true, depth: width - 5)
+  sketch slot_plan on xz(3.5 mm) { slots = repeat(polygon([[thick + 1 mm, 0], [thick + 1 mm, leg.slot_h], [slot_x, leg.slot_h], [slot_x, -leg.hook], [slot_x + 1 mm, -leg.hook], [slot_x + 1 mm + leg.hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs)) }
+  shelf_slots = cut(slot_plan, both: true, depth: width - 5 mm)
   // Funnel at each slot's mouth, and the notch that catches the click finger of a tray or drawer.
   sketch funnel_plan on xy(first_rung + leg.slot_h) {
-    mouth = polygon([[slot_x, 12 - width / 2], [slot_x, -width / 2 - 1], [slot_x - 1, -width / 2 - 1]])
-    notch = polygon([[slot_x + 0.5, leg.click_y - 1.55], [slot_x, leg.click_y - 1.55], [slot_x - 1.2, leg.click_y - 0.35], [slot_x - 1.2, leg.click_y + 0.35], [slot_x, leg.click_y + 1.55], [slot_x + 0.5, leg.click_y + 1.55]])
+    mouth = polygon([[slot_x, 12 mm - width / 2], [slot_x, -width / 2 - 1 mm], [slot_x - 1 mm, -width / 2 - 1 mm]])
+    notch = polygon([[slot_x + 0.5 mm, leg.click_y - 1.55 mm], [slot_x, leg.click_y - 1.55 mm], [slot_x - 1.2 mm, leg.click_y - 0.35 mm], [slot_x - 1.2 mm, leg.click_y + 0.35 mm], [slot_x, leg.click_y + 1.55 mm], [slot_x + 0.5 mm, leg.click_y + 1.55 mm]])
     outline = mouth + notch
   }
   funnel = cut(funnel_plan, depth: leg.slot_h)
@@ -58,5 +58,5 @@ part "Hanging wall" {
   far_face = mirror(shelf_slots + funnel + funnels, across: yz(thick / 2))
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame print_bed = place(body.left, at: [0, 40])
+  frame print_bed = place(body.left, at: [0, 40 mm])
 }

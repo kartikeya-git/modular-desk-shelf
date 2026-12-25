@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Light mount" {
   material "PLA"
   color "#e6dac4"
@@ -6,30 +6,30 @@ part "Light mount" {
   or made by print(process: "SLS"), material "PA12"
 
   // rough: a typical stick-on LED puck. Measure yours.
-  param light_d: length = 60 in 40..80 "Light diameter"
-  param light_t: length = 12 in 6..25 "Light thickness"
-  param tilt: angle = 20 in 0..30 "Tilt"
+  param light_d: length = 60 mm in 40..80 mm "Light diameter"
+  param light_t: length = 12 mm in 6..25 mm "Light thickness"
+  param tilt: angle = 20 deg in 0..30 deg "Tilt"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
-  let r = light_d / 2 + 5
-  let mid = kz + 3.4 + light_t * cos(tilt) + r * sin(tilt)
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let r = light_d / 2 + 5 mm
+  let mid = kz + 3.4 mm + light_t * cos(tilt) + r * sin(tilt)
 
   // Its flat side goes against the dowels: hung below them it lights the desk, and on top it lights the wall.
   sketch body_plan on xy { outline = circle(r: r) }
-  body = extrude(body_plan, mid + r * tan(tilt) + 1)
+  body = extrude(body_plan, mid + r * tan(tilt) + 1 mm)
   frame face = place(origin: [0, 0, mid], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
-  sketch slope_plan on yz { above = polygon([[-r - 5, mid - (r + 5) * tan(tilt)], [r + 5, mid + (r + 5) * tan(tilt)], [r + 5, 200], [-r - 5, 200]]) }
+  sketch slope_plan on yz { above = polygon([[-r - 5 mm, mid - (r + 5 mm) * tan(tilt)], [r + 5 mm, mid + (r + 5 mm) * tan(tilt)], [r + 5 mm, 200 mm], [-r - 5 mm, 200 mm]]) }
   slope = cut(slope_plan)
   // The light sits in here on its own sticky pad.
-  sketch light_plan on face { pocket = circle(d: light_d + 0.4) }
+  sketch light_plan on face { pocket = circle(d: light_d + 0.4 mm) }
   light_pocket = cut(light_plan, depth: light_t)
-  sketch cable_plan on face { notch = rect(8, r + 6, center: [0, (r + 6) / 2]) }
+  sketch cable_plan on face { notch = rect(8 mm, r + 6 mm, center: [0, (r + 6 mm) / 2]) }
   cable_notch = cut(cable_plan, depth: light_t)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(r + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: r + 1 + ks)
+  sketch keyway_plan on yz(r + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: r + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(body.bottom, at: [0, 0])

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Wedge bar" {
   material "PLA"
   color "#d9a441"
@@ -6,17 +6,17 @@ part "Wedge bar" {
   or made by print(process: "SLS"), material "PA12"
 
   use leg = part("end_leg.part")
-  param wide: length = 11.4 in 9..11.6 "Width"
+  param wide: length = 11.4 mm in 9..11.6 mm "Width"
   // For thicker dowels print it 0.3 thinner, and for thinner ones 0.3 thicker, if it stops too early or goes in too far.
-  param mid: length = 4.2 in 3.6..4.8 "Thickness in the middle"
+  param mid: length = 4.2 mm in 3.6..4.8 mm "Thickness in the middle"
   // why: shallow enough that it can't work loose under load. Pushing it 10 mm further lifts the wall 0.12 mm.
   param slope: ratio = 0.012 in 0.008..0.02 "Taper"
   let r = leg.dowel_d / 2
 
   // Lies on all six dowels and carries the hanging wall's five fingers. Pushed in from the front, it draws the wall up snug.
   sketch side_view on yz {
-    bar = polygon([[-100, r], [90, r], [94, r + 1.2], [94, r + mid - 94 * slope], [-100, r + mid + 100 * slope]])
-    grip = rect(7, 7.6, center: [-100.5, r + 3.8], corner: 2)
+    bar = polygon([[-100 mm, r], [90 mm, r], [94 mm, r + 1.2 mm], [94 mm, r + mid - 94 mm * slope], [-100 mm, r + mid + 100 mm * slope]])
+    grip = rect(7 mm, 7.6 mm, center: [-100.5 mm, r + 3.8 mm], corner: 2 mm)
     outline = bar + grip
   }
   bar = extrude(side_view, wide, both: true)

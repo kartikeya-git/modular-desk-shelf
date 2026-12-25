@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Riser peg" {
   material "PLA"
   color "#b98f5a"
@@ -7,25 +7,25 @@ part "Riser peg" {
   use leg = part("end_leg.part")
   // One peg fills a pocket below and a pocket above, so it stops a stack from sliding or tilting.
   // why: a loose peg prints on its side, so its layers run along it. Pegs that are part of an upright riser snap more easily between layers.
-  let thick = leg.pocket_w - 0.4
-  let half_l = leg.pocket_l / 2 - 0.15
-  let half_h = leg.pocket_h - 0.4
+  let thick = leg.pocket_w - 0.4 mm
+  let half_l = leg.pocket_l / 2 - 0.15 mm
+  let half_h = leg.pocket_h - 0.4 mm
   // How far each bump stands out. It rests unbent in the pocket's recess, so it can't go slack over the years.
-  let bump = 0.95
-  let low = leg.catch_low + 0.1
-  let arm = 1.3
+  let bump = 0.95 mm
+  let low = leg.catch_low + 0.1 mm
+  let arm = 1.3 mm
 
   sketch side_view on yz {
-    plate = rect(2 * half_l, 2 * half_h, corner: 1)
+    plate = rect(2 * half_l, 2 * half_h, corner: 1 mm)
     // One long springy arm for the pocket above, and one at the other end for the pocket below. The peg fits either way up.
     // why: an arm that starts near the far edge is long enough to bend without cracking.
-    bump_up = polygon([[half_l - 0.5, low], [half_l, low], [half_l + bump, low + 0.55], [half_l + bump, 7], [half_l, 8.6], [half_l - 0.5, 8.6]])
-    slit_up = slot(from: [half_l - arm - 1, -6], to: [half_l - arm - 1, half_h + 3], width: 2)
+    bump_up = polygon([[half_l - 0.5 mm, low], [half_l, low], [half_l + bump, low + 0.55 mm], [half_l + bump, 7 mm], [half_l, 8.6 mm], [half_l - 0.5 mm, 8.6 mm]])
+    slit_up = slot(from: [half_l - arm - 1 mm, -6 mm], to: [half_l - arm - 1 mm, half_h + 3 mm], width: 2 mm)
     outline = plate + bump_up + mirror(mirror(bump_up, across: x), across: y) - slit_up - mirror(mirror(slit_up, across: x), across: y)
   }
   peg = extrude(side_view, thick, both: true)
   // Lead-in on the long edges.
-  lead_in = chamfer(edges(peg.start + peg.end, peg.top + peg.bottom), 0.8, run_on: false)
+  lead_in = chamfer(edges(peg.start + peg.end, peg.top + peg.bottom), 0.8 mm, run_on: false)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(peg.start, at: [0, 0])

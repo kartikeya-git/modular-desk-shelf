@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Middle leg" {
   material "PLA"
   color "#b98f5a"
-  made by print(walls: 6, infill: 50)
+  made by print(walls: 9, infill: 34)
 
-  param height: length = 115.5 in 100..150 "Leg height"
+  param height: length = 115.5 mm in 100..150 mm "Leg height"
   // why: sockets on both faces share the thickness, so these stay shallower than the end leg's.
-  param socket_depth: length = 8.5 in 6..8.5 "Socket depth, each side"
+  param socket_depth: length = 8.5 mm in 6..8.5 mm "Socket depth, each side"
   // why: sizes come from the end leg, so the two always match.
   use leg = part("end_leg.part")
   let dowel_d = leg.dowel_d
@@ -16,45 +16,45 @@ part "Middle leg" {
   let thick = leg.thick
 
   let bore = dowel_d + clearance
-  let socket_z = height - 8 - bore / 2
+  let socket_z = height - 8 mm - bore / 2
   // The same seven tray slots as the end leg.
   let first_rung = leg.first_rung
-  let rungs = floor((socket_z - dowel_d / 2 - 18 - first_rung) / leg.step + 0.000001) + 1
+  let rungs = floor((socket_z - dowel_d / 2 - 18 mm - first_rung) / leg.step + 0.000001) + 1
 
   // The end leg's outline, with a small bevel all round both faces.
   sketch outline_plan on yz { outline = rect(width, height, center: [0, height / 2], corner: [leg.foot_r, leg.foot_r, leg.corner_r, leg.corner_r]) }
   body = extrude(outline_plan, thick)
-  bevels = chamfer(edges(body.start + body.end, body.sides), 1.2)
+  bevels = chamfer(edges(body.start + body.end, body.sides), 1.2 mm)
 
   // Six blind sockets for the dowels, with a 0.6 lead-in at the mouth.
   // why: the same roomy sockets as the end leg's, each with a seat on the side away from its wedge, so thick and thin dowels both hold.
-  centres = hole(body.end, at: row(from: [-2.5 * pitch, socket_z], to: [2.5 * pitch, socket_z], count: 6), d: 3, depth: socket_depth + 0.3)
+  centres = hole(body.end, at: row(from: [-2.5 * pitch, socket_z], to: [2.5 * pitch, socket_z], count: 6), d: 3 mm, depth: socket_depth + 0.3 mm)
   // The leg's socket outline: a round with a seat on one side. o is -1 for a seat toward the front, 1 toward the back.
   let room = formula(o, is: circle(r: leg.room_r, center: [-o * leg.in_y, leg.in_z]) + polygon([[-o * leg.in_y, leg.in_z], [o * (cos(30 deg) * leg.room_r - leg.in_y), leg.in_z + 0.5 * leg.room_r], [o * (cos(30 deg) * leg.room_r + 0.5 * leg.far - leg.in_y), leg.in_z + 0.5 * leg.room_r - cos(30 deg) * leg.far], [o * (0.5 * leg.room_r + cos(30 deg) * leg.far - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r + 0.5 * leg.far], [o * (0.5 * leg.room_r - leg.in_y), leg.in_z - cos(30 deg) * leg.room_r]]))
   sketch socket_plan on body.end { rooms = repeat(room(-1), at: row(from: [-2.5 * pitch, socket_z], to: [1.5 * pitch, socket_z], count: 3)) + repeat(room(1), at: row(from: [-1.5 * pitch, socket_z], to: [2.5 * pitch, socket_z], count: 3)) }
   sockets = cut(socket_plan, depth: socket_depth)
-  socket_mouths = chamfer(edges(body.end, sockets.walls), 0.6)
+  socket_mouths = chamfer(edges(body.end, sockets.walls), 0.6 mm)
   // why: a slope over 0.4 stops the dowel short of the socket floor.
-  socket_floors = chamfer(edges(sockets.floor, sockets.walls), 0.4)
+  socket_floors = chamfer(edges(sockets.floor, sockets.walls), 0.4 mm)
 
   // Tray slots: open at the front (-Y), stop 6 mm short of the back edge.
   let slot_x = thick - leg.slot_d
-  sketch slot_plan on xz(3.5) { slots = repeat(polygon([[thick + 1, 0], [thick + 1, leg.slot_h], [slot_x, leg.slot_h], [slot_x, -leg.hook], [slot_x + 1, -leg.hook], [slot_x + 1 + leg.hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs)) }
-  shelf_slots = cut(slot_plan, both: true, depth: width - 5)
+  sketch slot_plan on xz(3.5 mm) { slots = repeat(polygon([[thick + 1 mm, 0], [thick + 1 mm, leg.slot_h], [slot_x, leg.slot_h], [slot_x, -leg.hook], [slot_x + 1 mm, -leg.hook], [slot_x + 1 mm + leg.hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * leg.step], count: rungs)) }
+  shelf_slots = cut(slot_plan, both: true, depth: width - 5 mm)
   // Funnel at each slot's mouth, and the notch that catches the click finger of a tray or drawer.
   sketch funnel_plan on xy(first_rung + leg.slot_h) {
-    mouth = polygon([[slot_x, 12 - width / 2], [slot_x, -width / 2 - 1], [slot_x - 1, -width / 2 - 1]])
-    notch = polygon([[slot_x + 0.5, leg.click_y - 1.55], [slot_x, leg.click_y - 1.55], [slot_x - 1.2, leg.click_y - 0.35], [slot_x - 1.2, leg.click_y + 0.35], [slot_x, leg.click_y + 1.55], [slot_x + 0.5, leg.click_y + 1.55]])
+    mouth = polygon([[slot_x, 12 mm - width / 2], [slot_x, -width / 2 - 1 mm], [slot_x - 1 mm, -width / 2 - 1 mm]])
+    notch = polygon([[slot_x + 0.5 mm, leg.click_y - 1.55 mm], [slot_x, leg.click_y - 1.55 mm], [slot_x - 1.2 mm, leg.click_y - 0.35 mm], [slot_x - 1.2 mm, leg.click_y + 0.35 mm], [slot_x, leg.click_y + 1.55 mm], [slot_x + 0.5 mm, leg.click_y + 1.55 mm]])
     outline = mouth + notch
   }
   funnel = cut(funnel_plan, depth: leg.slot_h)
   funnels = repeat(funnel, count: rungs, by: [0, 0, leg.step])
   // Small flare on each slot ceiling at the mouth.
-  sketch flare_plan on yz(thick + 1) { flares = repeat(polygon([[8 - width / 2, 0], [-width / 2 - 1, 0], [-width / 2 - 1, 0.65]]), at: row(from: [0, first_rung + leg.slot_h], to: [0, first_rung + leg.slot_h + (rungs - 1) * leg.step], count: rungs)) }
-  mouth_flare = cut(flare_plan, depth: leg.slot_d + 0.4)
+  sketch flare_plan on yz(thick + 1 mm) { flares = repeat(polygon([[8 mm - width / 2, 0], [-width / 2 - 1 mm, 0], [-width / 2 - 1 mm, 0.65 mm]]), at: row(from: [0, first_rung + leg.slot_h], to: [0, first_rung + leg.slot_h + (rungs - 1) * leg.step], count: rungs)) }
+  mouth_flare = cut(flare_plan, depth: leg.slot_d + 0.4 mm)
 
   // The end leg's lanes, whose closed front ends stop a drawer.
-  sketch lane_plan on yz(thick) { lanes = repeat(rect(leg.lane_back - leg.stop_y, 2 * leg.lane_half, center: [(leg.lane_back + leg.stop_y) / 2, first_rung + leg.lane_up - leg.step]), at: [[0, 0], [0, 2 * leg.step], [0, 4 * leg.step]]) }
+  sketch lane_plan on yz(thick) { lanes = repeat(rect(leg.lane_back - leg.stop_y, 2 * leg.lane_half * 1 mm, center: [(leg.lane_back + leg.stop_y) / 2, first_rung + leg.lane_up - leg.step]), at: [[0, 0], [0, 2 * leg.step], [0, 4 * leg.step]]) }
   stop_lanes = cut(lane_plan, depth: leg.lane_d)
 
   // The sockets and shelf slots again on the other face.
@@ -62,36 +62,36 @@ part "Middle leg" {
 
   // Three slots down from the top edge, like the end leg's. Each takes two short wedges, one for the dowels on each side, so dowels of different sizes both hold.
   let lock_places = row(from: [-2 * pitch, socket_z], to: [2 * pitch, socket_z], count: 3)
-  sketch lock_plan on yz(thick - leg.lock_skin) { slots = repeat(rect(2 * leg.lock_half, leg.lock_low + 30, center: [0, 15 - leg.lock_low / 2]), at: lock_places) }
+  sketch lock_plan on yz(thick - leg.lock_skin) { slots = repeat(rect(2 * leg.lock_half, leg.lock_low + 30 mm, center: [0, 15 mm - leg.lock_low / 2]), at: lock_places) }
   lock_slots = cut(lock_plan, depth: thick - 2 * leg.lock_skin)
   // why: open below the strip, where it would hang in the air as it prints. To take a wedge out, push it up from here with a flat screwdriver.
-  sketch window_plan on yz(thick + 1) { windows = repeat(rect(2 * leg.lock_half, leg.lock_low + leg.lock_high, center: [0, (leg.lock_high - leg.lock_low) / 2]), at: lock_places) }
-  lock_windows = cut(window_plan, depth: leg.lock_skin + 1.1)
+  sketch window_plan on yz(thick + 1 mm) { windows = repeat(rect(2 * leg.lock_half, leg.lock_low + leg.lock_high, center: [0, (leg.lock_high - leg.lock_low) / 2]), at: lock_places) }
+  lock_windows = cut(window_plan, depth: leg.lock_skin + 1.1 mm)
   far_windows = mirror(lock_windows, across: yz(thick / 2))
   // A ramp beside each slot, so a flat screwdriver can lift the wedges out.
-  sketch pry_plan on yz(thick / 2) { ramps = repeat(polygon([[leg.lock_half - 0.5, 11], [leg.lock_half, 11], [leg.lock_half + 4, 20], [leg.lock_half - 0.5, 20]]), at: lock_places) }
-  pry_ramps = cut(pry_plan, both: true, depth: 9)
+  sketch pry_plan on yz(thick / 2) { ramps = repeat(polygon([[leg.lock_half - 0.5 mm, 11 mm], [leg.lock_half, 11 mm], [leg.lock_half + 4 mm, 20 mm], [leg.lock_half - 0.5 mm, 20 mm]]), at: lock_places) }
+  pry_ramps = cut(pry_plan, both: true, depth: 9 mm)
 
   // Three pockets under the leg take the pegs of a leg riser.
   sketch pocket_plan on body.bottom { pockets = repeat(rect(leg.pocket_w, leg.pocket_l, center: [thick / 2, 0]), at: row(from: [0, -leg.peg_y], to: [0, leg.peg_y], count: 3)) }
   riser_pockets = cut(pocket_plan, depth: leg.pocket_h)
   // A recess in both ends of each pocket, where a peg's springy arm clicks in.
   sketch peg_catch_plan on yz((thick + leg.pocket_w) / 2) {
-    one = polygon([[leg.pocket_l / 2 - 0.5, leg.catch_low], [leg.pocket_l / 2, leg.catch_low], [leg.pocket_l / 2 + leg.catch_d, leg.catch_low + leg.catch_run], [leg.pocket_l / 2 + leg.catch_d, 9.05], [leg.pocket_l / 2 - 0.5, 9.05]])
+    one = polygon([[leg.pocket_l / 2 - 0.5 mm, leg.catch_low], [leg.pocket_l / 2, leg.catch_low], [leg.pocket_l / 2 + leg.catch_d, leg.catch_low + leg.catch_run], [leg.pocket_l / 2 + leg.catch_d, 9.05 mm], [leg.pocket_l / 2 - 0.5 mm, 9.05 mm]])
     catches = repeat(one + mirror(one, across: y), at: row(from: [-leg.peg_y, 0], to: [leg.peg_y, 0], count: 3))
   }
   peg_catches = cut(peg_catch_plan, depth: leg.pocket_w)
   // Shallow seats for two 10 mm stick-on rubber feet.
-  foot_seats = hole(body.bottom, at: [[thick / 2, -75], [thick / 2, 75]], d: 10.4, depth: 1.2)
+  foot_seats = hole(body.bottom, at: [[thick / 2, -leg.foot_y], [thick / 2, leg.foot_y]], d: 10.4 mm, depth: 1.2 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame near_seats = axis(centres, at: sockets.floor)
-  frame lock_1 = place(origin: [thick / 2 - 3.1, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_2 = place(origin: [thick / 2 + 3.1, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_3 = place(origin: [thick / 2 - 3.1, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_4 = place(origin: [thick / 2 + 3.1, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_5 = place(origin: [thick / 2 - 3.1, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_6 = place(origin: [thick / 2 + 3.1, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_1 = place(origin: [thick / 2 - 3.1 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_2 = place(origin: [thick / 2 + 3.1 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_3 = place(origin: [thick / 2 - 3.1 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_4 = place(origin: [thick / 2 + 3.1 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_5 = place(origin: [thick / 2 - 3.1 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_6 = place(origin: [thick / 2 + 3.1 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
   // Lies flat on its outer face, so the sockets print upright.
-  frame print_bed = place(body.left, at: [0, 50])
+  frame print_bed = place(body.left, at: [0, 50 mm])
 }

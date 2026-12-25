@@ -1,26 +1,26 @@
-partdown 2
+partdown 3
 part "Laptop bracket, leg" {
   material "PLA"
   color "#c58b6a"
   made by print(walls: 5, infill: 60)
 
-  param ledge: length = 40 in 20..55 "Ledge"
-  param length: length = 120 in 80..180 "Length, front to back"
+  param ledge: length = 40 mm in 20..55 mm "Ledge"
+  param length: length = 120 mm in 80..180 mm "Length, front to back"
   use leg = part("end_leg.part")
 
   // Slides into a leg's tray slots from the front. X = 0 is the leg's face. The two tabs are two slots apart, and hook behind the ledge in each slot, so the load can't tip them out.
   sketch end_view on xz {
-    body = polygon([[-0.6, -6], [-0.6, 27], [-7.6, 27], [-7.6, 0], [-ledge - 0.6, 0], [-ledge - 0.6, -6]], corner: [1, 2, 3, 5, 2, 2])
-    tabs = repeat(polygon([[-2, 0], [2, 0], [2.7, 0.1 - leg.hook], [leg.slot_d - 0.6, 0.1 - leg.hook], [leg.slot_d - 0.6, leg.slot_h - 0.3], [-2, leg.slot_h - 0.3]]), at: [[0, 0], [0, 2 * leg.step]])
+    body = polygon([[-0.6 mm, -6 mm], [-0.6 mm, 27 mm], [-7.6 mm, 27 mm], [-7.6 mm, 0], [-ledge - 0.6 mm, 0], [-ledge - 0.6 mm, -6 mm]], corner: [1 mm, 2 mm, 3 mm, 5 mm, 2 mm, 2 mm])
+    tabs = repeat(polygon([[-2 mm, 0], [2 mm, 0], [2.7 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, leg.slot_h - 0.3 mm], [-2 mm, leg.slot_h - 0.3 mm]]), at: [[0, 0], [0, 2 * leg.step]])
     outline = body + tabs
   }
   bracket = extrude(end_view, length, both: true)
   // Tapered noses, so the tabs find the slots.
-  sketch nose_plan on xy(30) {
-    nose = polygon([[1, length / 2 + 1], [4.4, length / 2 + 1], [4.4, length / 2 - 4], [3.4, length / 2 - 4], [1, length / 2]])
+  sketch nose_plan on xy(30 mm) {
+    nose = polygon([[1 mm, length / 2 + 1 mm], [4.4 mm, length / 2 + 1 mm], [4.4 mm, length / 2 - 4 mm], [3.4 mm, length / 2 - 4 mm], [1 mm, length / 2]])
     outline = nose + mirror(nose, across: x)
   }
-  noses = cut(nose_plan, depth: 40)
+  noses = cut(nose_plan, depth: 40 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(bracket.end, at: [0, 0])

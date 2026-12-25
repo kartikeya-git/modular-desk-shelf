@@ -7,7 +7,7 @@ There are two separate sets of files, and they need different things.
 Nothing to install. These are text files in the Partdown CAD language, made in the **3D Builds** artifact on claude.ai. Open the design there to view it, change a size, run the strength tests, or download print files (**Build it**, then **Download: Filament print**, as 3MF, STL or STEP).
 
 - The [live design](https://claude.ai/artifact/V7AaEAKfXrHrZLTSQmBT8z) is private to its owner unless they share it.
-- `design/` is a copy of version `1798132617-972f`, saved on 24 December 2026. It doesn't update itself.
+- `design/` is a copy of version `1798144968-f8b3`, saved on 25 December 2026. It doesn't update itself.
 - `main.asm.txt` is the whole design. Each part's adjustable sizes are the `param` lines near the top of its file.
 - To print, you also need a slicer that opens 3MF files, such as Bambu Studio, OrcaSlicer or PrusaSlicer.
 

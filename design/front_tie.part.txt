@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Front rest tie" {
   material "PLA"
   color "#d9a441"
@@ -7,21 +7,21 @@ part "Front rest tie" {
 
   use leg = part("end_leg.part")
   use rest = part("front_rest.part")
-  let zc = leg.height - 8 - (leg.dowel_d + leg.clearance) / 2
-  let r = leg.dowel_d / 2 + 0.4
+  let zc = leg.height - 8 mm - (leg.dowel_d + leg.clearance) / 2
+  let r = leg.dowel_d / 2 + 0.4 mm
   // why: this gap above the dowel keeps the tie from ever resting on the shelf. It only stops the laptop rest sliding away.
-  param float: length = 2.8 in 2..3 "Gap above the dowel"
-  let face = rest.rear + 0.4
+  param float: length = 2.8 mm in 2..3 mm "Gap above the dowel"
+  let face = rest.rear + 0.4 mm
 
   // An open hook over the front dowel, and a strut down to the laptop rest. y = 0 is the dowel, and z = 0 the desk.
   sketch side_view on yz {
-    outer = polygon([[r + 7, leg.height - 0.1], [r + 7, zc - 8], [-r, zc - 8], [-r - 3, zc - 12], [face + 13, 8], [face, 8], [face, 45], [-r - 9, zc - 8], [-r - 9, leg.height - 0.1]], corner: [6, 3, 0, 2, 2, 0, 0, 6, 6])
-    opening = slot(from: [0, zc - 40], to: [0, zc + float], width: 2 * r) & rect(60, 40, center: [0, zc - 9 + 20])
+    outer = polygon([[r + 7 mm, leg.height - 0.1 mm], [r + 7 mm, zc - 8 mm], [-r, zc - 8 mm], [-r - 3 mm, zc - 12 mm], [face + 13 mm, 8 mm], [face, 8 mm], [face, 45 mm], [-r - 9 mm, zc - 8 mm], [-r - 9 mm, leg.height - 0.1 mm]], corner: [6 mm, 3 mm, 0, 2 mm, 2 mm, 0, 0, 6 mm, 6 mm])
+    opening = slot(from: [0, zc - 40 mm], to: [0, zc + float], width: 2 * r) & rect(60 mm, 40 mm, center: [0, zc - 9 mm + 20 mm])
     // The same dovetail as the slot in the laptop rest.
-    tongue = polygon([[face + 3, 17], [rest.rear, 17], [rest.rear - 10, 13], [rest.rear - 10, 35], [rest.rear, 31], [face + 3, 31]])
+    tongue = polygon([[face + 3 mm, 17 mm], [rest.rear, 17 mm], [rest.rear - 10 mm, 13 mm], [rest.rear - 10 mm, 35 mm], [rest.rear, 31 mm], [face + 3 mm, 31 mm]])
     outline = outer - opening + tongue
   }
-  tie = extrude(side_view, 21, both: true)
+  tie = extrude(side_view, 21 mm, both: true)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(tie.start, at: [0, 0])

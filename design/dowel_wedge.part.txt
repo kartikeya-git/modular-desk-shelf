@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Locking wedge" {
   material "PLA"
   color "#d9a441"
@@ -6,30 +6,30 @@ part "Locking wedge" {
   or made by print(process: "SLS"), material "PA12"
 
   use leg = part("end_leg.part")
-  param long: length = 12.2 in 5..20 "Length along the dowels"
+  param long: length = 12.2 mm in 5..20 mm "Length along the dowels"
   // rough: how hard the ridges bite depends on the wood, so try the test piece first.
-  param grow: length = 0 in -0.6..1 "Extra width, for thin dowels"
+  param grow: length = 0 in -0.6..1 mm "Extra width, for thin dowels"
 
   // Heights are from the dowels' centre-line. The flanks touch both dowels just above it.
   // why: 8 degrees a side holds by friction, yet takes up 0.8 mm of dowel or print error in 3 mm of travel.
   let taper = 8 deg
   let half0 = leg.pitch / 2 - leg.dowel_d / 2 / cos(taper) + grow / 2
   // why: between two dowels at the thick or the thin end of the range, the wedge stops 4.3 mm higher or lower. It then still ends below the leg's top, and still presses at full height.
-  let low = -6
-  let high = 8 + (leg.dowel_d + leg.clearance) / 2 - 5.2
+  let low = -6 mm
+  let high = 8 mm + (leg.dowel_d + leg.clearance) / 2 - 5.2 mm
   let w = formula(z, is: half0 + z * tan(taper))
 
   // A plain wedge, with a notch under its top on both sides to lift it out by.
   sketch wedge_plan on yz {
-    half = polygon([[0, low], [w(low) - 1, low], [w(low + 1.5), low + 1.5], [w(high - 5.2), high - 5.2], [w(high - 2.6) - 1.8, high - 2.6], [w(high - 2.6), high - 2.6], [w(high), high], [0, high]])
+    half = polygon([[0, low], [w(low) - 1 mm, low], [w(low + 1.5 mm), low + 1.5 mm], [w(high - 5.2 mm), high - 5.2 mm], [w(high - 2.6 mm) - 1.8 mm, high - 2.6 mm], [w(high - 2.6 mm), high - 2.6 mm], [w(high), high], [0, high]])
     outline = half + mirror(half, across: y)
   }
   wedge = extrude(wedge_plan, long, both: true)
   // Ridges that run the way the wedge is pushed, so it slides in but bites across the dowels.
-  let ridges = floor((long - 0.8) / 1.6)
-  let reach = 1.6 * (ridges - 1) / 2
+  let ridges = floor((long - 0.8 mm) / 1.6 mm)
+  let reach = 1.6 mm * (ridges - 1) / 2
   frame flank = place(origin: [0, w(0), 0], z: [0, sin(taper), cos(taper)], x: [1, 0, 0])
-  sketch groove_plan on flank { grooves = repeat(polygon([[-0.7, 0.1], [0.7, 0.1], [0, -0.6]]), at: row(from: [-reach, 0], to: [reach, 0], count: ridges)) }
+  sketch groove_plan on flank { grooves = repeat(polygon([[-0.7 mm, 0.1 mm], [0.7 mm, 0.1 mm], [0, -0.6 mm]]), at: row(from: [-reach, 0], to: [reach, 0], count: ridges)) }
   grooves = cut(groove_plan)
   far_grooves = mirror(grooves, across: xz)
 

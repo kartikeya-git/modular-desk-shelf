@@ -1,30 +1,30 @@
-partdown 2
+partdown 3
 part "Document holder" {
   material "PLA"
   color "#7d9c86"
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  param wide: length = 130 in 100..160 "Width"
-  param slot: length = 21 in 12..30 "Slot width"
-  param low: length = 55 in 50..80 "Front divider height"
-  param rise: length = 15 in 0..18 "Step from one divider to the next"
+  param wide: length = 130 mm in 100..160 mm "Width"
+  param slot: length = 21 mm in 12..30 mm "Slot width"
+  param low: length = 55 mm in 50..80 mm "Front divider height"
+  param rise: length = 15 mm in 0..18 mm "Step from one divider to the next"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
-  let t = 2.6
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let t = 2.6 mm
   let pitch = slot + t
-  let deep = 5 * pitch + t + 6
-  let front = deep / 2 - 3
-  let base_h = kz + 3.4
+  let deep = 5 * pitch + t + 6 mm
+  let front = deep / 2 - 3 mm
+  let base_h = kz + 3.4 mm
 
   // Base with a groove round it.
-  sketch base_plan on xy { outline = rect(wide, deep, corner: 8) }
+  sketch base_plan on xy { outline = rect(wide, deep, corner: 8 mm) }
   base_block = extrude(base_plan, base_h)
-  soft_rim = fillet(edges(base_block.top, base_block.sides), 1.2)
+  soft_rim = fillet(edges(base_block.top, base_block.sides), 1.2 mm)
   // Six dividers, each taller than the one in front, dipped in the middle so papers are easy to grab.
-  let divider = formula(h, is: round(rect(wide - 8, h - 3, center: [0, (h + 3) / 2]) - rect(60, h, center: [0, 34 + h / 2]), 7))
+  let divider = formula(h, is: round(rect(wide - 8 mm, h - 3 mm, center: [0, (h + 3 mm) / 2]) - rect(60 mm, h, center: [0, 34 mm + h / 2]), 7 mm))
   sketch plan_1 on xz(-front) { outline = divider(low) }
   divider_1 = extrude(plan_1, t)
   sketch plan_2 on xz(-front + pitch) { outline = divider(low + rise) }
@@ -38,12 +38,12 @@ part "Document holder" {
   sketch plan_6 on xz(-front + 5 * pitch) { outline = divider(low + 5 * rise) }
   divider_6 = extrude(plan_6, t)
   // Two keyways, so it can face the front or stand side-on. Use one at a time.
-  sketch keyway_plan on yz(wide / 2 + 1) { keyway = move(polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]), by: [-20, 0]) }
-  keyway = cut(keyway_plan, depth: wide / 2 + 1 + ks)
-  sketch side_keyway_plan on xz(-(deep / 2 + 1 - ks) / 2) { keyway = move(polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]), by: [-35, 0]) }
-  side_keyway = cut(side_keyway_plan, both: true, depth: deep / 2 + 1 + ks)
+  sketch keyway_plan on yz(wide / 2 + 1 mm) { keyway = move(polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]), by: [-20 mm, 0]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 mm + ks)
+  sketch side_keyway_plan on xz(-(deep / 2 + 1 mm - ks) / 2) { keyway = move(polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]), by: [-35 mm, 0]) }
+  side_keyway = cut(side_keyway_plan, both: true, depth: deep / 2 + 1 mm + ks)
 
-  frame base = place(origin: [0, -20, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame side_base = place(origin: [-35, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, -20 mm, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame side_base = place(origin: [-35 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(base_block.bottom, at: [0, 0])
 }

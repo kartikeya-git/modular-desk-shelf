@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Click tester" {
   material "PLA"
   color "#b0b4ba"
@@ -8,40 +8,40 @@ part "Click tester" {
   use drawer = part("drawer.part")
   // A short piece of a drawer's edge: its runner with the click finger that trays also have, and its side wall with the springy tongue. Slide it into the leg fit test piece: it clicks, then the tongue's nub stops it when you pull.
   // X = 0 is the wall's outer face, and Y = 0 the back end.
-  let long = 60
+  let long = 60 mm
   let tab_out = drawer.tab_out - drawer.xi
   let click_out = drawer.click_out - drawer.xi
   // why: the same distances as in the leg, counted from the test piece's back.
-  let click_y = 46 - (leg.width / 2 + leg.click_y)
+  let click_y = 46 mm - (leg.width / 2 + leg.click_y)
   let nub = click_out - tab_out
-  let stop_y = 46 - (leg.width / 2 + leg.stop_y) - 8
+  let stop_y = 46 mm - (leg.width / 2 + leg.stop_y) - 8 mm
   sketch base_plan on xy {
-    runner = polygon([[-14, 0], [tab_out - 2.4, 0], [tab_out, 4], [tab_out, long], [-14, long]])
-    click = polygon([[tab_out - 0.5, click_y - nub - 1], [click_out, click_y - 0.5], [click_out, click_y + 0.5], [tab_out - 0.5, click_y + nub + 1]])
+    runner = polygon([[-14 mm, 0], [tab_out - 2.4 mm, 0], [tab_out, 4 mm], [tab_out, long], [-14 mm, long]])
+    click = polygon([[tab_out - 0.5 mm, click_y - nub - 1 mm], [click_out, click_y - 0.5 mm], [click_out, click_y + 0.5 mm], [tab_out - 0.5 mm, click_y + nub + 1 mm]])
     outline = runner + click
   }
   strip = extrude(base_plan, drawer.base_t)
-  foot = chamfer(edges(strip.bottom, strip.sides), 0.5)
+  foot = chamfer(edges(strip.bottom, strip.sides), 0.5 mm)
   sketch wall_plan on xy { side = rect(drawer.wall, long, center: [-drawer.wall / 2, long / 2]) }
   wall = extrude(wall_plan, drawer.height)
-  sketch floor_plan on xy { floor = rect(14, long, center: [-7, long / 2]) }
+  sketch floor_plan on xy { floor = rect(14 mm, long, center: [-7 mm, long / 2]) }
   floor = extrude(floor_plan, drawer.floor_t)
-  inner_floor = fillet(edges(floor.top, wall.sides, concave), 2)
-  sketch nub_side on xz(-stop_y) { nub = polygon([[-1, drawer.nub_z - drawer.nub_out - 1.1], [drawer.nub_out, drawer.nub_z - 0.1], [drawer.nub_out, drawer.nub_z + 1.2], [-1, drawer.nub_z + 1.2]]) }
-  stop_nub = extrude(nub_side, 12)
-  sketch nub_slope on xy(drawer.nub_z + 2) { slope = polygon([[0.2, stop_y - 12.5], [drawer.nub_out + 1, stop_y - 12.5], [drawer.nub_out + 1, stop_y - 0.5], [drawer.nub_out, stop_y - 1.5]]) }
-  nub_ramp = cut(nub_slope, depth: 12)
-  sketch foot_side on xz { swell = polygon([[0.5 - drawer.wall, drawer.floor_t - 1], [-5.2, drawer.floor_t - 1], [-5.2, 8], [-drawer.tongue_t, 14], [-drawer.tongue_t, drawer.height], [0.5 - drawer.wall, drawer.height]]) }
+  inner_floor = fillet(edges(floor.top, wall.sides, concave), 2 mm)
+  sketch nub_side on xz(-stop_y) { nub = polygon([[-1 mm, drawer.nub_z - drawer.nub_out - 1.1 mm], [drawer.nub_out, drawer.nub_z - 0.1 mm], [drawer.nub_out, drawer.nub_z + 1.2 mm], [-1 mm, drawer.nub_z + 1.2 mm]]) }
+  stop_nub = extrude(nub_side, 12 mm)
+  sketch nub_slope on xy(drawer.nub_z + 2 mm) { slope = polygon([[0.2 mm, stop_y - 12.5 mm], [drawer.nub_out + 1 mm, stop_y - 12.5 mm], [drawer.nub_out + 1 mm, stop_y - 0.5 mm], [drawer.nub_out, stop_y - 1.5 mm]]) }
+  nub_ramp = cut(nub_slope, depth: 12 mm)
+  sketch foot_side on xz { swell = polygon([[0.5 mm - drawer.wall, drawer.floor_t - 1 mm], [-5.2 mm, drawer.floor_t - 1 mm], [-5.2 mm, 8 mm], [-drawer.tongue_t, 14 mm], [-drawer.tongue_t, drawer.height], [0.5 mm - drawer.wall, drawer.height]]) }
   swell = extrude(foot_side, long, down: true)
-  sketch tongue_slit on yz(0.5) { slit = slot(from: [5.3, 6.5], to: [5.3, drawer.height + 3], width: 1.4) + circle(d: 4.4, center: [5.3, 8.1]) }
-  free = cut(tongue_slit, depth: 7)
+  sketch tongue_slit on yz(0.5 mm) { slit = slot(from: [5.3 mm, 6.5 mm], to: [5.3 mm, drawer.height + 3 mm], width: 1.4 mm) + circle(d: 4.4 mm, center: [5.3 mm, 8.1 mm]) }
+  free = cut(tongue_slit, depth: 7 mm)
   // The click finger's slit, as in the drawer.
   sketch finger_plan on xy {
-    slit = slot(from: [tab_out - 3.6, click_y - 22], to: [tab_out - 3.6, click_y + 4.8], width: 1.6)
-    tip = rect(6, 1.6, center: [tab_out - 0.6, click_y + 4.8])
+    slit = slot(from: [tab_out - 3.6 mm, click_y - 22 mm], to: [tab_out - 3.6 mm, click_y + 4.8 mm], width: 1.6 mm)
+    tip = rect(6 mm, 1.6 mm, center: [tab_out - 0.6 mm, click_y + 4.8 mm])
     outline = slit + tip
   }
-  click_finger = cut(finger_plan, both: true, depth: 2 * drawer.base_t + 1)
+  click_finger = cut(finger_plan, both: true, depth: 2 * drawer.base_t + 1 mm)
 
   frame base_point = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

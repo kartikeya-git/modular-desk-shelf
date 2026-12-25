@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Twist key" {
   material "PLA"
   color "#d9a441"
@@ -6,12 +6,12 @@ part "Twist key" {
   or made by print(process: "SLS"), material "PA12"
 
   use leg = part("end_leg.part")
-  param thick: length = 9.4 in 8..9.8 "Thickness"
+  param thick: length = 9.4 mm in 8..9.8 mm "Thickness"
   // rough: how hard it clamps is worked out by hand, not tried yet.
   // Between dowels 0.5 mm thicker than 22 mm print it at -0.25, and between ones 0.5 mm thinner at 0.75.
-  param grip: length = 0.25 in -0.3..0.8 "Squeeze on the dowels"
-  param lip: length = 2.4 in 2..4 "Lip it hooks behind"
-  param head_half: length = 8 in 7..10 "Head half width"
+  param grip: length = 0.25 mm in -0.3..0.8 mm "Squeeze on the dowels"
+  param lip: length = 2.4 mm in 2..4 mm "Lip it hooks behind"
+  param head_half: length = 8 mm in 7..10 mm "Head half width"
 
   // Heights are from the dowels' centre-line, and the key sits midway between two dowels.
   let r = leg.dowel_d / 2
@@ -23,15 +23,15 @@ part "Twist key" {
 
   // One flat outline: a head that slides into the accessory, a stem for the gap, and two springy arms that pass under the dowels.
   sketch key_plan on yz {
-    outer = polygon([[-head_half, head_low + 1.6], [-head_half, head_low], [-s, r + lip], [-s, seat], [-reach - 1.9, seat], [-reach - 3.1, seat + 0.25], [-reach - 6.5, seat - 1.55], [-reach - 6.5, seat - 2.45], [-3, seat - 3.8], [3, seat - 3.8], [reach + 6.5, seat - 2.45], [reach + 6.5, seat - 1.55], [reach + 3.1, seat + 0.25], [reach + 1.9, seat], [s, seat], [s, r + lip], [head_half, head_low], [head_half, head_low + 1.6]])
+    outer = polygon([[-head_half, head_low + 1.6 mm], [-head_half, head_low], [-s, r + lip], [-s, seat], [-reach - 1.9 mm, seat], [-reach - 3.1 mm, seat + 0.25 mm], [-reach - 6.5 mm, seat - 1.55 mm], [-reach - 6.5 mm, seat - 2.45 mm], [-3 mm, seat - 3.8 mm], [3 mm, seat - 3.8 mm], [reach + 6.5 mm, seat - 2.45 mm], [reach + 6.5 mm, seat - 1.55 mm], [reach + 3.1 mm, seat + 0.25 mm], [reach + 1.9 mm, seat], [s, seat], [s, r + lip], [head_half, head_low], [head_half, head_low + 1.6 mm]])
     // why: this gap lets the arms bend from the middle, so they press without cracking.
-    relief = slot(from: [3.3, seat + 0.8], to: [s + 6, seat + 0.8], width: 1.6)
+    relief = slot(from: [3.3 mm, seat + 0.8 mm], to: [s + 6 mm, seat + 0.8 mm], width: 1.6 mm)
     outline = outer - relief - mirror(relief, across: y)
   }
   key = extrude(key_plan, thick, both: true)
   // why: an eight-sided stem can turn in the 11 mm gap; a square one would jam.
   sketch corner_plan on xy(r + lip) {
-    corner = polygon([[s + 1, s - bevel - 1], [s - bevel - 1, s + 1], [s + 1, s + 1]])
+    corner = polygon([[s + 1 mm, s - bevel - 1 mm], [s - bevel - 1 mm, s + 1 mm], [s + 1 mm, s + 1 mm]])
     outline = corner + mirror(corner, across: y) + mirror(corner, across: x) + mirror(mirror(corner, across: x), across: y)
   }
   stem_corners = cut(corner_plan, depth: r + lip - seat)

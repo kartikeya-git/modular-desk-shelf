@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Controller stand" {
   material "PLA"
   color "#4f6f7f"
@@ -6,32 +6,32 @@ part "Controller stand" {
   or made by print(process: "SLS"), material "PA12"
 
   // rough: fits between the grips of most game controllers. Measure yours.
-  param wide: length = 54 in 44..70 "Width, between the grips"
-  param gap: length = 46 in 34..60 "Room for the controller"
-  param raise: length = 76 in 60..100 "Height to the seat"
-  param tilt: angle = 60 in 45..70 "Tilt from level"
+  param wide: length = 54 mm in 44..70 mm "Width, between the grips"
+  param gap: length = 46 mm in 34..60 mm "Room for the controller"
+  param raise: length = 76 mm in 60..100 mm "Height to the seat"
+  param tilt: angle = 60 deg in 45..70 deg "Tilt from level"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
-  let t = 8
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
+  let t = 8 mm
   let u = [cos(tilt), sin(tilt)]
   let n = [-sin(tilt), cos(tilt)]
-  let seat = [10, raise]
+  let seat = [10 mm, raise]
   let edge = [seat[0] + n[0] * (gap + t), seat[1] + n[1] * (gap + t)]
 
   // One bent strip on a post, so the grips hang free at each side. The front is toward -Y.
   sketch side_view on yz {
-    cradle = stroke([[edge[0] + u[0] * 20, edge[1] + u[1] * 20], edge, seat, [seat[0] + u[0] * 52, seat[1] + u[1] * 52]], width: t)
-    post = polygon([[-6, 6], [24, 6], [15, raise + 4], [4, raise + 2]])
-    soft = round(cradle + post, 3.4)
-    foot = polygon([[-53, 0], [53, 0], [53, 5], [26, 12], [-26, 12], [-53, 5]], corner: [1, 1, 2, 6, 6, 2])
+    cradle = stroke([[edge[0] + u[0] * 20 mm, edge[1] + u[1] * 20 mm], edge, seat, [seat[0] + u[0] * 52 mm, seat[1] + u[1] * 52 mm]], width: t)
+    post = polygon([[-6 mm, 6 mm], [24 mm, 6 mm], [15 mm, raise + 4 mm], [4 mm, raise + 2 mm]])
+    soft = round(cradle + post, 3.4 mm)
+    foot = polygon([[-53 mm, 0], [53 mm, 0], [53 mm, 5 mm], [26 mm, 12 mm], [-26 mm, 12 mm], [-53 mm, 5 mm]], corner: [1 mm, 1 mm, 2 mm, 6 mm, 6 mm, 2 mm])
     outline = soft + foot
   }
   stand = extrude(side_view, wide, both: true)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(wide / 2 + 1) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: wide / 2 + 1 + ks)
+  sketch keyway_plan on yz(wide / 2 + 1 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: wide / 2 + 1 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   // why: on its side the layers follow the bends, and nothing hangs in the air.

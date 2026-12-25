@@ -1,31 +1,31 @@
-partdown 2
+partdown 3
 part "Bookend" {
   material "PLA"
   color "#8f6f8f"
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  param height: length = 130 in 100..180 "Height"
-  param wide: length = 46 in 44..80 "Width"
+  param height: length = 130 mm in 100..180 mm "Height"
+  param wide: length = 46 mm in 44..80 mm "Width"
   use key = part("twist_key.part")
-  let ks = key.thick / 2 + 0.25
-  let kh = key.head_half + 0.25
-  let kz = key.lip + key.head_half - key.thick / 2 + 1.9
+  let ks = key.thick / 2 + 0.25 mm
+  let kh = key.head_half + 0.25 mm
+  let kz = key.lip + key.head_half - key.thick / 2 + 1.9 mm
 
   // An open wedge: books lean on its upright side, and the foot runs out behind it.
   sketch side_view on xz {
-    outer = polygon([[-30, 0], [65, 0], [65, 11], [-12, height], [-30, height]], corner: [1, 1, 4, 6, 4])
-    inner = polygon([[-22, 14], [52, 14], [-13, height - 12], [-22, height - 12]], corner: 3)
+    outer = polygon([[-30 mm, 0], [65 mm, 0], [65 mm, 11 mm], [-12 mm, height], [-30 mm, height]], corner: [1 mm, 1 mm, 4 mm, 6 mm, 4 mm])
+    inner = polygon([[-22 mm, 14 mm], [52 mm, 14 mm], [-13 mm, height - 12 mm], [-22 mm, height - 12 mm]], corner: 3 mm)
     outline = outer - inner
   }
   frame_body = extrude(side_view, wide, both: true)
-  soft_edges = chamfer(edges(frame_body.start + frame_body.end, frame_body.sides), 1)
+  soft_edges = chamfer(edges(frame_body.start + frame_body.end, frame_body.sides), 1 mm)
   // Grooves at the legs' spacing.
-  sketch groove_plan on yz(-30) { grooves = repeat(slot(from: [-wide / 2 + 9, 0], to: [wide / 2 - 9, 0], width: 1.6), at: row(from: [0, height - 48], to: [0, height - 48 + 4 * 6.8], count: 5)) }
-  grooves = cut(groove_plan, both: true, depth: 1.6)
+  sketch groove_plan on yz(-30 mm) { grooves = repeat(slot(from: [-wide / 2 + 9 mm, 0], to: [wide / 2 - 9 mm, 0], width: 1.6 mm), at: row(from: [0, height - 48 mm], to: [0, height - 48 mm + 4 * 6.8 mm], count: 5)) }
+  grooves = cut(groove_plan, both: true, depth: 1.6 mm)
   // Keyway for the twist key: open at one side, and closed just past the middle.
-  sketch keyway_plan on yz(66) { keyway = polygon([[-ks - 0.5, -1], [ks + 0.5, -1], [ks + 0.5, 0], [ks, 0.5], [ks, key.lip + 0.25], [kh, key.lip + 0.25 + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 + kh - ks], [-ks, key.lip + 0.25], [-ks, 0.5], [-ks - 0.5, 0]]) }
-  keyway = cut(keyway_plan, depth: 66 + ks)
+  sketch keyway_plan on yz(66 mm) { keyway = polygon([[-ks - 0.5 mm, -1 mm], [ks + 0.5 mm, -1 mm], [ks + 0.5 mm, 0], [ks, 0.5 mm], [ks, key.lip + 0.25 mm], [kh, key.lip + 0.25 mm + kh - ks], [kh, kz], [-kh, kz], [-kh, key.lip + 0.25 mm + kh - ks], [-ks, key.lip + 0.25 mm], [-ks, 0.5 mm], [-ks - 0.5 mm, 0]]) }
+  keyway = cut(keyway_plan, depth: 66 mm + ks)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame print_bed = place(frame_body.bottom, at: [0, 0])
