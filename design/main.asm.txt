@@ -55,12 +55,12 @@ assembly "Modular desk shelf" {
   use duct = part("cable_duct.part")
   use keys = part("twist_key.part", copies: 6)
   use phone = part("phone_holder.part")
-  // Laptop mount: a screw clamp round the front three dowels, a sliding plate, a turning head and the platform.
+  // Laptop mount: a screw clamp round the front four dowels, a sliding plate, a turning head and the platform.
   param laptop_x: length = 140 mm in 138..340 mm "Laptop mount, from the left"
   param laptop_wide: length = 311 mm in 290..370 mm "Laptop width"
   param laptop_deep: length = 220 mm in 200..260 mm "Laptop depth"
   param laptop_thick: length = 16.3 mm in 11..19 mm "Laptop thickness"
-  use laptop_bars = part("laptop_bar.part", copies: 2)
+  use laptop_bars = part("laptop_bar.part", copies: 4)
   use laptop_slide = part("laptop_slide.part")
   use laptop_head = part("laptop_head.part")
   use laptop_platform = part("laptop_platform.part")
@@ -162,10 +162,14 @@ assembly "Modular desk shelf" {
   joint bar_0_place = fixed(at_bar_0, laptop_bars[0].base, same_way: true)
   frame at_bar_1 = place(origin: [laptop_x + screw_x, front_dowel, socket_z], z: [0, 0, 1], x: [1, 0, 0])
   joint bar_1_place = fixed(at_bar_1, laptop_bars[1].base, same_way: true)
+  frame at_bar_2 = place(origin: [laptop_x - screw_x, front_dowel + 2 * end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
+  joint bar_2_place = fixed(at_bar_2, laptop_bars[2].base, same_way: true)
+  frame at_bar_3 = place(origin: [laptop_x + screw_x, front_dowel + 2 * end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
+  joint bar_3_place = fixed(at_bar_3, laptop_bars[3].base, same_way: true)
   // Slacken the four knobs and the plate slides forward, toward you.
   frame at_slide = place(origin: [laptop_x, front_dowel + laptop_slide.behind, dowel_top], z: [0, -1, 0], x: [1, 0, 0])
   joint laptop_forward = prismatic(at_slide, laptop_slide.base_slide, limit: 0..laptop_slide.travel, at: 40 mm, same_way: true)
-  // It turns on the boss. The middle knob sets how stiffly.
+  // It turns on the plate's flat top. The middle knob sets how stiffly.
   joint laptop_turn = revolute(laptop_slide.pivot, laptop_head.base, limit: -45..45 deg, at: 0 deg, same_way: true)
   physics slide_drag = friction(laptop_forward, holds: 25 N)
   physics turn_drag = friction(laptop_turn, holds: 0.8 Nm)
@@ -176,7 +180,7 @@ assembly "Modular desk shelf" {
   // The four slide screws stay in the gaps between dowels, each with a washer under its knob.
   let knob_z = dowel_top + laptop_slide.thick + 1.6 mm
   let near_gap = front_dowel + end_left.pitch / 2
-  let far_gap = front_dowel + 1.5 * end_left.pitch
+  let far_gap = front_dowel + 2.5 * end_left.pitch
   frame at_knob_0 = place(origin: [laptop_x - screw_x, near_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
   joint knob_0_place = fixed(at_knob_0, laptop_knobs[0].base, same_way: true)
   frame at_knob_1 = place(origin: [laptop_x + screw_x, near_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
@@ -209,7 +213,7 @@ assembly "Modular desk shelf" {
   joint clamp_knob_place = fixed(at_clamp_knob, laptop_knobs[5].base, same_way: true)
   // The right-hand speaker on its stand, on the top cover at the far end, clear of the laptop as it turns and leaving the middle for a monitor. Its front is level with the shelf's.
   let speaker_x = x_mid + end_left.thick + short_bay / 2
-  frame at_stand = place(origin: [speaker_x, -102 mm + speaker_stand.deep / 2, height + 0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_stand = place(origin: [speaker_x, -102 mm + speaker_stand.deep / 2, height + 1 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint stand_place = fixed(at_stand, speaker_stand.base, same_way: true)
   joint speaker_place = fixed(speaker_stand.seat, speaker.base, same_way: true)
   // A laptop stored under a section of its own.

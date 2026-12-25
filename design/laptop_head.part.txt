@@ -2,69 +2,76 @@ partdown 3
 part "Laptop mount, turning head" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 4, infill: 32)
+  made by print(walls: 4, infill: 26)
   or made by print(process: "SLS"), material "PA12"
 
-  // A flat turntable with two sloped walls that carry the platform. It turns on the slide plate's drum, above the clamp knobs, and the knob in the middle sets how stiffly.
+  // A flat turntable with two sloped walls that carry the platform. It turns on the slide plate's flat top, above the clamp knobs, and the knob in the middle sets how stiffly.
   // why: the walls stand wide and long, so the platform reaches little beyond them when hands rest on the laptop.
   param tilt: angle = 22 deg in 16..26 deg "Platform slope"
-  param across: length = 150 mm in 142..170 mm "Turntable width"
+  param across: length = 164 mm in 140..170 mm "Turntable width"
   // Height of the platform's underside above the turntable, at the turning point.
-  let lift = 28 mm
+  // why: high enough that the platform, turned and slid back, still clears the front knobs.
+  let lift = 30 mm
   let base_t = 10 mm
-  let wall_x = 62 mm
-  let wall_t = 10 mm
-  let front = 62 mm
+  // why: thick only where the middle knob pulls, on a beam straight across to the walls. The rest is a thin deck with openings.
+  let deck_t = 5.6 mm
+  let beam_wide = 34 mm
+  // why: walls wide apart put them nearly under the hands, so the platform barely bends.
+  let wall_x = 70 mm
+  let wall_t = 9 mm
+  let front = 73 mm
+  // The deck stops a little short of the walls' front ends.
+  let deck_front = 66 mm
   let back = 64 mm
   let k = tan(tilt)
   let top = formula(y, is: base_t + lift + y * k)
   // Screws down into the walls, this far in front of and behind the turning point.
-  // why: well back from the walls' front ends, so hands on the laptop don't pull hard on the front pair. The back pair sits ahead of where the platform's brace crosses the walls.
+  // why: well back from the walls' front ends, so hands on the laptop don't pull hard on the front pair.
   let screw_front = 14 mm
   let screw_back = 32 mm
-  // The platform's X brace: how far its tips reach from the middle, its width, its depth where the arms cross and at the tips.
-  let span_x = 111 mm
-  let span_y = 88 mm
-  let rib_w = 5 mm
-  let rib_h = 11 mm
-  let rib_tip = 1.5 mm
-
-  sketch base_plan on xy { outline = rect(across, front + back + 14 mm, center: [0, (back - front) / 2], corner: 20 mm) }
-  base_plate = extrude(base_plan, base_t)
+  sketch base_plan on xy { outline = rect(across, deck_front + back + 7 mm, center: [0, (back + 7 mm - deck_front) / 2], corner: 4 mm) }
+  base_plate = extrude(base_plan, deck_t)
   rim = chamfer(edges(base_plate.start + base_plate.end, base_plate.sides), 0.8 mm)
-  let side = formula(is: polygon([[-front, base_t - 1 mm], [back, base_t - 1 mm], [back, top(back)], [-front, top(-front)]]))
+  sketch beam_plan on xy { outline = rect(2 * wall_x, beam_wide, center: [0, 0]) }
+  beam = extrude(beam_plan, base_t)
+  // why: sloped shoulders spread the knob's pull into the walls instead of into one sharp corner.
+  let inside = wall_x - wall_t / 2
+  sketch haunch_plan on xz {
+    one = polygon([[inside - 24 mm, base_t - 0.2 mm], [inside + 1 mm, base_t - 0.2 mm], [inside + 1 mm, base_t + 13 mm], [inside, base_t + 13 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  haunches = extrude(haunch_plan, beam_wide / 2, both: true)
+  // why: they leave the deck a little behind its front edge, so no corner sits right on it.
+  let rise = deck_front - 3 mm
+  let side = formula(is: polygon([[-rise, deck_t - 1 mm], [back, deck_t - 1 mm], [back, top(back)], [-front, top(-front)], [-front, deck_t + 4 mm]]))
   sketch right_plan on yz(wall_x - wall_t / 2) { outline = side() }
   right_wall = extrude(right_plan, wall_t)
   sketch left_plan on yz(-wall_x - wall_t / 2) { outline = side() }
   left_wall = extrude(left_plan, wall_t)
-  roots = fillet(edges(right_wall.sides + left_wall.sides, base_plate.end), 2.5 mm)
-  // Notches in the walls let the platform's brace run straight through, with room for their rounded corners.
-  let slope = span_y / span_x
-  let near_y = slope * (wall_x - wall_t / 2) - rib_w / 2 * sqrt(1 + slope * slope) - 1.2 mm
-  let far_y = slope * (wall_x + wall_t / 2) + rib_w / 2 * sqrt(1 + slope * slope) + 1.2 mm
-  let notch = rib_h - (rib_h - rib_tip) * (wall_x - wall_t / 2) / span_x + 1.2 mm
-  let at_y = formula(u, v, is: u * cos(tilt) - v * sin(tilt))
-  let at_z = formula(u, v, is: base_t + lift + u * sin(tilt) + v * cos(tilt))
-  sketch notch_right on yz(wall_x + wall_t / 2 + 1 mm) { gaps = polygon([[at_y(-far_y, 1 mm), at_z(-far_y, 1 mm)], [at_y(-near_y, 1 mm), at_z(-near_y, 1 mm)], [at_y(-near_y, -notch), at_z(-near_y, -notch)], [at_y(-far_y, -notch), at_z(-far_y, -notch)]], corner: [0, 0, 4 mm, 4 mm]) + polygon([[at_y(near_y, 1 mm), at_z(near_y, 1 mm)], [at_y(far_y, 1 mm), at_z(far_y, 1 mm)], [at_y(far_y, -notch), at_z(far_y, -notch)], [at_y(near_y, -notch), at_z(near_y, -notch)]], corner: [0, 0, 4 mm, 4 mm]) }
-  right_notches = cut(notch_right, depth: wall_t + 2 mm)
-  sketch notch_left on yz(-wall_x + wall_t / 2 + 1 mm) { gaps = polygon([[at_y(-far_y, 1 mm), at_z(-far_y, 1 mm)], [at_y(-near_y, 1 mm), at_z(-near_y, 1 mm)], [at_y(-near_y, -notch), at_z(-near_y, -notch)], [at_y(-far_y, -notch), at_z(-far_y, -notch)]], corner: [0, 0, 4 mm, 4 mm]) + polygon([[at_y(near_y, 1 mm), at_z(near_y, 1 mm)], [at_y(far_y, 1 mm), at_z(far_y, 1 mm)], [at_y(far_y, -notch), at_z(far_y, -notch)], [at_y(near_y, -notch), at_z(near_y, -notch)]], corner: [0, 0, 4 mm, 4 mm]) }
-  left_notches = cut(notch_left, depth: wall_t + 2 mm)
+  // why: the platform bends over the walls' front ends, so each is widened there to spread the push of a leaning hand.
+  let pad_end = 36 mm
+  let pad = formula(is: polygon([[-rise, deck_t - 1 mm], [-pad_end, deck_t - 1 mm], [-pad_end, top(-pad_end)], [-front, top(-front)], [-front, deck_t + 4 mm]]))
+  sketch pad_right_plan on yz(wall_x - 4.5 mm) { outline = pad() }
+  right_pad = extrude(pad_right_plan, 16 mm)
+  sketch pad_left_plan on yz(-wall_x - 11.5 mm) { outline = pad() }
+  left_pad = extrude(pad_left_plan, 16 mm)
   // Windows in the walls save plastic.
-  sketch window_plan on yz { outline = polygon([[0, base_t + 6 mm], [36 mm, base_t + 6 mm], [36 mm, top(36 mm) - 12 mm], [0, top(0) - 12 mm]], corner: 3 mm) }
+  // Their tops are peaked so they print with no supports.
+  sketch window_plan on yz { outline = polygon([[-3 mm, base_t + 8 mm], [27 mm, base_t + 8 mm], [27 mm, base_t + 12 mm], [12 mm, base_t + 23 mm], [-3 mm, base_t + 12 mm]], corner: 2 mm) }
   windows = cut(window_plan)
-  sketch slot_plan on xy { openings = repeat(rect(26 mm, 60 mm, center: [0, 0], corner: 9 mm), at: [[-36 mm, 0], [36 mm, 0]]) }
+  sketch slot_plan on xy { openings = rect(116 mm, 28 mm, center: [0, -(beam_wide / 2 + 14 mm)], corner: 10 mm) + rect(116 mm, 30 mm, center: [0, beam_wide / 2 + 15 mm], corner: 10 mm) }
   openings = cut(slot_plan, both: true, depth: 2 * base_t)
-  // why: the bolt through the middle only holds it down and sets the drag; the hub under it takes the side pushes.
-  bore = hole(base_plate.start, at: [0, 0], d: 6.8 mm, counterbore_d: 36.6 mm, counterbore_depth: 3.4 mm)
+  // why: the bolt through the middle holds it down, sets the drag and keeps it centred.
+  bore = hole(base_plate.start, at: [0, 0], d: 6.8 mm)
   // Pilot holes for four 4 x 20 mm countersunk screws, square to the sloped tops.
   frame pilot_fr = place(origin: [wall_x, -screw_front, top(-screw_front)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
   frame pilot_br = place(origin: [wall_x, screw_back, top(screw_back)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
   frame pilot_fl = place(origin: [-wall_x, -screw_front, top(-screw_front)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
   frame pilot_bl = place(origin: [-wall_x, screw_back, top(screw_back)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
-  hole_fr = hole(pilot_fr, at: [0, 0], d: 3.4 mm, depth: 13 mm)
-  hole_br = hole(pilot_br, at: [0, 0], d: 3.4 mm, depth: 13 mm)
-  hole_fl = hole(pilot_fl, at: [0, 0], d: 3.4 mm, depth: 13 mm)
-  hole_bl = hole(pilot_bl, at: [0, 0], d: 3.4 mm, depth: 13 mm)
+  hole_fr = hole(pilot_fr, at: [0, 0], d: 3.4 mm, depth: 16 mm)
+  hole_br = hole(pilot_br, at: [0, 0], d: 3.4 mm, depth: 16 mm)
+  hole_fl = hole(pilot_fl, at: [0, 0], d: 3.4 mm, depth: 16 mm)
+  hole_bl = hole(pilot_bl, at: [0, 0], d: 3.4 mm, depth: 16 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // The middle knob, on a washer.

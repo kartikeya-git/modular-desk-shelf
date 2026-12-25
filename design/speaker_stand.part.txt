@@ -2,15 +2,15 @@ partdown 3
 part "Speaker stand" {
   material "PLA"
   color "#c9a06a"
-  made by print(walls: 2, infill: 5)
+  made by print(walls: 2, infill: 8)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: one solid piece per speaker, as the user wants. It tips the speaker back so the tweeter points at the ears, and soft pads above and strips below keep its hum out of the shelf or desk. Print two.
-  param tilt: angle = 10 deg in 0..15 deg "Tilt back"
-  param wide: length = 150 mm in 144..180 mm "Width"
+  // why: one solid piece per speaker, as the user wants, but open: thin walls with pointed arches that shrink toward the back, and no floor or middle of the deck. It tips the speaker back so the tweeter points at the ears, and soft pads above and strips below keep its hum out of the shelf or desk. Print two, standing as used, with no supports.
+  param tilt: angle = 10 deg in 6..12 deg "Tilt back"
+  param wide: length = 150 mm in 144..170 mm "Width"
   // why: the active MR4's depth. Its front sits level with the stand's front, so the stand top doesn't bounce sound, and the lip catches its back. The passive one, 184 mm, can be printed for with 184.
-  param speaker_deep: length = 197.5 mm in 160..215 mm "Speaker depth"
-  param back_h: length = 16 mm in 12..60 mm "Height at the back"
+  param speaker_deep: length = 197.5 mm in 184..215 mm "Speaker depth"
+  param back_h: length = 16 mm in 14..18 mm "Height at the back"
   let lip_t = 6 mm
   let lip_h = 6 mm
   let deep = speaker_deep + 0.75 mm + lip_t
@@ -19,28 +19,82 @@ part "Speaker stand" {
   // The top slopes down toward the back.
   let top = formula(y, is: back_h + (deep / 2 - y) * k)
   let lip_y = deep / 2 - lip_t
+  let wall = 2.4 mm
+  // Two inner walls run front to back, and the deck is bridged from them to the outer walls.
+  let mid_x = 32 mm
+  let mid_t = 1.6 mm
 
-  sketch side_view on yz { outline = polygon([[f, 0], [-f, 0], [-f, top(-f)], [f, top(f)]], corner: [3 mm, 3 mm, 2 mm, 3 mm]) }
+  sketch side_view on yz { outline = polygon([[f, 0], [-f, 0], [-f, top(-f)], [f, top(f)]]) }
   body = extrude(side_view, wide, both: true)
-  // A low lip behind the speaker.
-  sketch lip_view on yz { outline = polygon([[lip_y, top(lip_y) - 1 mm], [-f, top(-f) - 1 mm], [-f, top(-f) + lip_h], [lip_y, top(lip_y) + lip_h]], corner: [0, 0, 2.5 mm, 2.5 mm]) }
-  lip = extrude(lip_view, wide - 36 mm, both: true)
   // Round corners, seen from above.
   sketch plan on xy { footprint = rect(wide, deep, corner: 16 mm) }
   corners = cut(plan, outside: true)
-  // Two lines all round, like the slots on the shelf's legs.
-  sketch band_plan on xy(6.5 mm) { ring = rect(wide + 4 mm, deep + 4 mm) - rect(wide - 2.4 mm, deep - 2.4 mm, corner: 14.8 mm) }
-  low_line = cut(band_plan, depth: 2 mm)
-  sketch band_plan_2 on xy(12.5 mm) { ring = rect(wide + 4 mm, deep + 4 mm) - rect(wide - 2.4 mm, deep - 2.4 mm, corner: 14.8 mm) }
-  high_line = cut(band_plan_2, depth: 2 mm)
+  hollow = shell(open: body.bottom, wall: wall)
+  // The speaker covers the middle of the deck, so it is left out.
+  sketch middle_plan on xy { gap = rect(2 * mid_x - mid_t, deep - 2 * wall, corner: 8 mm) }
+  middle = cut(middle_plan, depth: 160 mm, both: true)
+  sketch mid_view on yz { outline = polygon([[f + 1 mm, 0], [-f - 1 mm, 0], [-f - 1 mm, top(-f - 1 mm) - 1 mm], [f + 1 mm, top(f + 1 mm) - 1 mm]]) }
+  mid_walls = extrude(mid_view, mid_t, from: mid_x - mid_t / 2)
+  other_mid = mirror(mid_walls, across: yz)
+  // Narrow floors under the inner walls, to carry the soft strips.
+  sketch rail_plan on xy { rails = repeat(rect(12 mm, deep - 2 mm, corner: 3 mm), at: [[-mid_x, 0], [mid_x, 0]]) }
+  rails = extrude(rail_plan, 2.4 mm)
+
+  // why: each arch is a pointed one, so it prints with no support. Their sizes follow the slope, like a viaduct seen in perspective.
+  let arch = formula(y, w, h, is: path([y, 4 mm], line([y + w, 4 mm]), line([y + w, 4 mm + h - 0.89 * w]), arc([y + w / 2, 4 mm + h], radius: 1.05 * w, way: ccw), arc([y, 4 mm + h - 0.89 * w], radius: 1.05 * w, way: ccw)))
+  let h_at = formula(y, is: top(y) - 9.5 mm)
+  let pier = 5 mm
+  let w1 = h_at(f + 31 mm) / 1.25
+  let y1 = f + 16 mm
+  let y2 = y1 + w1 + pier
+  let w2 = h_at(y2 + 12 mm) / 1.25
+  let y3 = y2 + w2 + pier
+  let w3 = h_at(y3 + 10 mm) / 1.25
+  let y4 = y3 + w3 + pier
+  let w4 = h_at(y4 + 9 mm) / 1.25
+  let y5 = y4 + w4 + pier
+  let w5 = h_at(y5 + 7 mm) / 1.25
+  let y6 = y5 + w5 + pier
+  let w6 = h_at(y6 + 6 mm) / 1.25
+  let y7 = y6 + w6 + pier
+  let w7 = h_at(y7 + 5 mm) / 1.25
+  sketch side_arches on yz {
+    a1 = arch(y1, w1, h_at(y1 + w1 / 2))
+    a2 = arch(y2, w2, h_at(y2 + w2 / 2))
+    a3 = arch(y3, w3, h_at(y3 + w3 / 2))
+    a4 = arch(y4, w4, h_at(y4 + w4 / 2))
+    a5 = arch(y5, w5, h_at(y5 + w5 / 2))
+    a6 = arch(y6, w6, h_at(y6 + w6 / 2))
+    a7 = arch(y7, w7, h_at(y7 + w7 / 2))
+  }
+  side_openings = cut(side_arches, depth: 180 mm, both: true)
+
+  // Four tall arches across the front.
+  let front_w = 24 mm
+  let front_h = h_at(f)
+  sketch front_arches on xz(-f - 3 mm) {
+    b1 = arch(-58 mm, front_w, front_h)
+    b2 = arch(-28 mm, front_w, front_h)
+    b3 = arch(4 mm, front_w, front_h)
+    b4 = arch(34 mm, front_w, front_h)
+  }
+  front_openings = cut(front_arches, depth: 8 mm, both: true)
+
+  // A low lip behind the speaker, over the two deck strips only, so nothing has to bridge the open middle.
+  sketch lip_view on yz { outline = polygon([[lip_y, top(lip_y) - 1 mm], [-f, top(-f) - 1 mm], [-f, top(-f) + lip_h], [lip_y, top(lip_y) + lip_h]], corner: [0, 0, 2.5 mm, 2.5 mm]) }
+  lip = extrude(lip_view, 24 mm, from: mid_x + 1 mm)
+  other_lip = mirror(lip, across: yz)
   // Seats for four 20 mm stick-on silicone or sorbothane pads, which the speaker sits on.
-  pad_seats = hole(body.side(edge[2]), at: [[-48 mm, f + 30 mm, top(f + 30 mm)], [48 mm, f + 30 mm, top(f + 30 mm)], [-48 mm, f + 150 mm, top(f + 150 mm)], [48 mm, f + 150 mm, top(f + 150 mm)]], d: 21 mm, depth: 1.2 mm)
-  // Seats for two strips of 2 mm cork or foam. Running front to back, they bridge the dowels however the stand is turned.
-  sketch strip_plan on body.bottom { strips = repeat(rect(22 mm, deep - 36 mm, corner: 4 mm), at: [[-45 mm, 0], [45 mm, 0]]) }
-  strip_seats = cut(strip_plan, depth: 1.2 mm)
+  let pad_x = 52 mm
+  let pad_near = f + 48 mm
+  let pad_far = f + 150 mm
+  pad_seats = hole(body.side(edge[2]), at: [[-pad_x, pad_near, top(pad_near)], [pad_x, pad_near, top(pad_near)], [-pad_x, pad_far, top(pad_far)], [pad_x, pad_far, top(pad_far)]], d: 21 mm, depth: 0.8 mm)
+  // Seats for two strips of 2 mm cork or foam, under the floors. Running front to back, they bridge the dowels however the stand is turned.
+  sketch strip_plan on body.bottom { strips = repeat(rect(10 mm, deep - 30 mm, corner: 3 mm), at: [[-mid_x, 0], [mid_x, 0]]) }
+  strip_seats = cut(strip_plan, depth: 1 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // Where the speaker's bottom back edge sits: its front level with the stand's, on pads that stand 1.8 mm proud.
-  frame seat = place(origin: [0, f + speaker_deep * cos(tilt) + 1.8 mm * sin(tilt), top(f) - speaker_deep * sin(tilt) + 1.8 mm * cos(tilt)], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  // Where the speaker's bottom back edge sits: its front level with the stand's, on pads that stand 2.2 mm proud.
+  frame seat = place(origin: [0, f + speaker_deep * cos(tilt) + 2.2 mm * sin(tilt), top(f) - speaker_deep * sin(tilt) + 2.2 mm * cos(tilt)], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
   frame print_bed = place(body.bottom, at: [0, 0])
 }

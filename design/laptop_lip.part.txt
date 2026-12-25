@@ -14,7 +14,8 @@ part "Laptop mount, front lip" {
   // z = 0 lies on the platform's top, and y = 0 at its front edge.
   sketch face_plan on xz { face = polygon([[-long / 2, 0], [-long / 2 + h, h], [long / 2 - h, h], [long / 2, 0]]) }
   bar = extrude(face_plan, thick, down: true)
-  sketch tongue_plan on xz(-3.5 mm) { tongues = repeat(rect(12 mm, 9.3 mm, center: [0, -4.15 mm]), at: [[-20 mm, 0], [20 mm, 0]]) }
+  // As long as the platform is thick.
+  sketch tongue_plan on xz(-3.5 mm) { tongues = repeat(rect(12 mm, platform.t + 0.3 mm, center: [0, (0.7 mm - platform.t) / 2]), at: [[-20 mm, 0], [20 mm, 0]]) }
   tongues = extrude(tongue_plan, 4.5 mm, down: true)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

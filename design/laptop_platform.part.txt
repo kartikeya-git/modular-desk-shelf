@@ -2,7 +2,7 @@ partdown 3
 part "Laptop stand platform" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 3, infill: 18)
   or made by print(process: "SLS"), material "PA12"
 
   param wide: length = 250 mm in 236..256 mm "Width"
@@ -10,7 +10,8 @@ part "Laptop stand platform" {
   // why: with 3 mm rubber feet, about 6 mm of it catches the laptop. That is lower than a slim laptop's lower half, so the lid and the hands stay clear.
   param lip: length = 8 mm in 6..14 mm "Front lip"
   use head = part("laptop_head.part")
-  let t = 9 mm
+  // why: thick enough to take a hand leaning where the head's walls begin, with little infill inside.
+  let t = 8.5 mm
   // y runs up the slope from the front edge. The turning head sits under the middle.
   let screw_near = deep / 2 - head.screw_front / cos(head.tilt)
   let screw_far = deep / 2 + head.screw_back / cos(head.tilt)
@@ -18,13 +19,15 @@ part "Laptop stand platform" {
   // The front lips are separate, so this prints flat on its top face.
   let lip_long = wide / 2 - 61 mm
   let lip_x = wide / 4 + 15.5 mm
-  // why: the video's platform is stiffened by a big X brace through the whole part. Its ends are head.span_x and span_y from the middle, and it passes through notches in the head's walls.
-  let bx = head.span_x
-  let by = head.span_y
-  sketch brace_plan on xy(0.5 mm) { bars = slot(from: [-bx, deep / 2 - by], to: [bx, deep / 2 + by], width: head.rib_w) + slot(from: [-bx, deep / 2 + by], to: [bx, deep / 2 - by], width: head.rib_w) }
-  brace = extrude(brace_plan, head.rib_h + 0.5 mm, down: true)
-  // Deepest where the arms cross, tapering to the tips.
-  sketch brace_side on xz { taper = polygon([[-bx - 4 mm, 1 mm], [-bx - 4 mm, -head.rib_tip], [-bx, -head.rib_tip], [0, -head.rib_h], [bx, -head.rib_tip], [bx + 4 mm, -head.rib_tip], [bx + 4 mm, 1 mm]]) }
+  // why: the video's platform is stiffened by a big X brace through the whole part. The stiffness comes from ribs like it, so the sheet itself can be thin.
+  // Its arms reach bx and by from the middle, steeply enough to pass in front of and behind the head's walls.
+  let bx = 72 mm
+  let by = 106 mm
+  let rib_w = 6 mm
+  sketch brace_plan on xy(0.5 mm) { bars = slot(from: [-bx, deep / 2 - by], to: [bx, deep / 2 + by], width: rib_w) + slot(from: [-bx, deep / 2 + by], to: [bx, deep / 2 - by], width: rib_w) }
+  brace = extrude(brace_plan, 12.5 mm, down: true)
+  // why: deepest where the arms cross. Shallow past the walls, so it clears the turntable.
+  sketch brace_side on xz { taper = polygon([[-bx - 6 mm, 1 mm], [-bx - 6 mm, -1.5 mm], [-bx, -1.5 mm], [-48 mm, -4.5 mm], [0, -9 mm], [48 mm, -4.5 mm], [bx, -1.5 mm], [bx + 6 mm, -1.5 mm], [bx + 6 mm, 1 mm]]) }
   trim = cut(brace_side, outside: true)
 
   // An X, open between its arms, so air gets to the laptop's vents.
@@ -33,19 +36,22 @@ part "Laptop stand platform" {
     front_bay = polygon([[-46 mm, -20 mm], [46 mm, -20 mm], [46 mm, 18 mm], [24 mm, 60 mm], [-24 mm, 60 mm], [-46 mm, 18 mm]], corner: 9 mm)
     back_bay = polygon([[-52 mm, deep + 20 mm], [52 mm, deep + 20 mm], [52 mm, deep - 32 mm], [28 mm, deep - 66 mm], [-28 mm, deep - 66 mm], [-52 mm, deep - 32 mm]], corner: 9 mm)
     side_bay = polygon([[wide / 2 + 20 mm, 76 mm], [wide / 2 - 8 mm, 76 mm], [wide / 2 - 37 mm, 100 mm], [wide / 2 - 37 mm, deep - 90 mm], [wide / 2 - 8 mm, deep - 66 mm], [wide / 2 + 20 mm, deep - 66 mm]], corner: 9 mm)
-    // Slanted vents that follow each arm of the X.
-    vent = slot(from: [0, -13 mm], to: [0, 13 mm], width: 6 mm)
-    vents = repeat(turn(vent, -45 deg), at: [[wide / 2 - 20 mm, 48 mm]]) + repeat(turn(vent, 45 deg), at: [[wide / 2 - 20 mm, deep - 44 mm]])
     // Slots that take the front lips' tongues.
     keys = repeat(rect(12.3 mm, 4.8 mm), at: [[lip_x - 20 mm, 5.75 mm], [lip_x + 20 mm, 5.75 mm]])
-    outline = plate - front_bay - back_bay - side_bay - mirror(side_bay, across: y) - vents - mirror(vents, across: y) - keys - mirror(keys, across: y)
+    // Openings between the arms of the X.
+    mid_front = polygon([[-26 mm, 66 mm], [26 mm, 66 mm], [0, deep / 2 - 14 mm]], corner: 6 mm)
+    mid_back = polygon([[-26 mm, deep - 66 mm], [0, deep / 2 + 14 mm], [26 mm, deep - 66 mm]], corner: 6 mm)
+    mid_side = polygon([[18 mm, deep / 2], [46 mm, deep / 2 - 30 mm], [46 mm, deep / 2 + 30 mm]], corner: 6 mm)
+    // Long slots outboard, where little is carried.
+    front_slot = polygon([[93 mm, 30 mm], [wide / 2 - 9 mm, 30 mm], [wide / 2 - 9 mm, 66 mm], [93 mm, 66 mm]], corner: 8 mm)
+    back_slot = polygon([[84 mm, deep - 58 mm], [wide / 2 - 9 mm, deep - 58 mm], [wide / 2 - 9 mm, deep - 30 mm], [84 mm, deep - 30 mm]], corner: 8 mm)
+    outline = plate - front_slot - mirror(front_slot, across: y) - back_slot - mirror(back_slot, across: y) - front_bay - back_bay - side_bay - mirror(side_bay, across: y) - keys - mirror(keys, across: y) - mid_front - mid_back - mid_side - mirror(mid_side, across: y)
   }
   platform = extrude(plan, t)
   // Four 4 x 20 mm countersunk screws into the turning head.
   screw_holes = hole(platform.top, at: mirrored([[head.wall_x, screw_near], [head.wall_x, screw_far]], across: y), d: 4.4 mm, countersink_d: 8.8 mm)
   // Seats for four 10 mm stick-on rubber feet, so the laptop doesn't slide.
   foot_seats = hole(platform.top, at: mirrored([[wide / 2 - 14 mm, 20 mm], [wide / 2 - 14 mm, deep - 18 mm]], across: y), d: 10.4 mm, depth: 0.8 mm)
-  soft_rim = chamfer(edges(platform.bottom, platform.sides), 0.5 mm)
 
   frame mount = place(origin: [0, deep / 2, 0], z: [0, 0, 1], x: [1, 0, 0])
   // The laptop lies on the rubber feet, 2.2 mm up.

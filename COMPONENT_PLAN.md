@@ -4,10 +4,10 @@ The design notes: what each part does, the reasons behind it, and the strength r
 
 ## Laptop and speaker parts (25 December 2026)
 
-All estimates; nothing has been printed. The 30 saved strength tests reach the target of 2; the lowest is 2.06.
+All estimates; nothing has been printed. The 30 saved strength tests reach the target of 2; the lowest is 2.06. The desk clamp is not among them, and falls short (below).
 
-- **Laptop mount (54):** modelled on a video of a shelf-mounted laptop stand. Screw clamps round three dowels, a sliding plate, a turntable, a 22 degree head and an open platform stiffened by an X brace. No legs to the desk; a desk clamp at the back holds the shelf down. It reaches less far forward than the one in the video.
-- **Speaker stand (35):** one solid wedge per speaker, tipped back 10 degrees, with soft pads above and strips below. It replaces the two rails.
+- **Laptop mount (54):** modelled on a video of a shelf-mounted laptop stand. Short screw clamps round four dowels, a hollow sliding plate, a turntable, a 22 degree head and an open platform stiffened by an X brace. About 660 g of PLA. No legs to the desk; a desk clamp at the back holds the shelf down. It reaches less far forward than the one in the video.
+- **Speaker stand (35):** one open piece per speaker with arched walls, about 94 g, tipped back 10 degrees, with soft pads above and strips below. It replaces the two rails.
 - **Under-shelf, hanging (55):** one bracket carrying all 2 kg for months 2.06; one twist key holding all of it 5.41.
 - **Under-shelf, leg clamped (55):** hooks into the tray slots, with a screw to hold it on. Factors, with 2 kg on one bracket:
 
@@ -19,6 +19,18 @@ All estimates; nothing has been printed. The 30 saved strength tests reach the t
 | Leg slots, load gathered at the laptop's two feet | 2.04 | **1.71** |
 
   The figures in bold fall short of 2. The narrower laptop needs longer ledges, so the load pulls harder. It weighs about 1.6 kg, not 2, which puts the leg slots at about 2.1. Tighten the screws until snug, not hard. With the whole 2 kg on one point of a 340 mm bracket the slots gave 1.07. The leg slot tests and the 311 mm runs were made on a copy and are not saved in `design/`.
+- **Desk clamp:** with 600 N (about 61 kg) from its screw, as when wound hard, the estimate is a factor of at most 0.9 and over 20 mm of bending. The figure is rough and the test is not saved in `design/`. Do it up only until snug.
+- **Lighter mount and stand,** before and after:
+
+| Part | Weight | Safety factor |
+|---|---|---|
+| Sliding plate, a hand leaning with the mount forward | 320 to 207 g | 1.8 to 2.8 |
+| Head, the same lean | 148 to 128 g | 2.1 to 3.0 |
+| Platform, hands on it and a push on the lips | 223 to 153 g | 2.6 to 3.0 |
+| Clamp bars, knobs done up hard | 56 g (two) to 48 g (four) | 5.1 to 4.3 |
+| Speaker stand, the speaker for 1,000 hours | 152 to 94 g | 24.5 to 4.0 |
+
+  The sliding plate's test now loads a washer-sized area under each knob; the old plate gets 1.8 that way. The head and platform tests were set again to match their new shapes. The head sags 2.45 mm of its 3 mm limit at the tested load.
 - **Three earlier tests** were left out to stay within 30 saved ones: leaning on the end of the cover (2.5), a leg stopping the drawer (4.24) and lifting the shelf by its riser pegs (2.46). Those parts have not changed.
 - **Charger dock (56):** set aside. The square tray was drawn without seeing the charger and doesn't fit it.
 - **Drawer (6):** honeycomb sides, 164 g. Full and closed 3.3, open with 3 kg 3.1, yanked onto one stop 2.5.
