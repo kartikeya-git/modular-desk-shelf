@@ -2,63 +2,45 @@ partdown 3
 part "Laptop mount, slide plate" {
   material "PLA"
   color "#5f7a68"
-  made by print(walls: 5, infill: 10)
+  made by print(walls: 3, infill: 12)
   or made by print(process: "SLS"), material "PA12"
 
-  // Lies on the dowels. Slacken the four knobs and it slides to and fro over its screws, which stay in the gaps between dowels.
+  // Lies on the dowels. Slacken the two knobs and it slides to and fro over its two screws, which stay in one gap between dowels.
   use leg = part("end_leg.part")
-  param travel: length = 60 mm in 20..70 mm "Slides"
-  // why: far enough out that the knobs stand clear of the turntable, where fingers get round them, as on the video's sliding base.
-  param apart: length = 210 mm in 180..230 mm "Between the slots"
-  // why: the knobs clamp the side rails here; the strength comes from the ribs between them, not from a thick slab.
-  param thick: length = 12 mm in 8..14 mm "Rail thickness"
+  param travel: length = 40 mm in 20..60 mm "Slides"
+  // why: far enough out that the knobs stand clear of the turning head.
+  param apart: length = 150 mm in 136..180 mm "Between the slots"
+  // why: the dowels carry the weight, so the plate only has to lie flat on them and hold the middle bolt.
+  param thick: length = 6.4 mm in 5..10 mm "Thickness"
   let p = leg.pitch
   // y = 0 is the turning point. Slid right back, it lies this far behind the front dowel.
   let behind = 52.5 mm
-  let front_screw = p / 2 - behind
-  // why: the back screws are two dowels further back than the front ones. The longer base halves the pull on them when a hand leans on the laptop.
-  let rear_screw = 2.5 * p - behind
-  let wide = apart + 22 mm
-  let ends = rear_screw + travel + 16 mm
-  // The turntable rides this far above the dowels, high enough to pass over the knobs as it turns.
-  let top = 25 mm
-  let ring_r = 64 mm
+  // why: both screws are in the second gap. A hand on the front of the laptop pulls them with well under the force that hand-tight knobs give.
+  let screw_y = 1.5 * p - behind
+  let rail_w = 20 mm
+  let front_end = -52 mm
+  let back_end = screw_y + travel + 13 mm
 
-  // why: a closed box with a little infill inside is far stiffer for its weight than a slab or open ribs. The rails stay low for the knobs.
-  let box_x = apart / 2 - 14 mm
-  sketch box_plan on xy {
-    plate = rect(wide, ends + ring_r, center: [0, (ends - ring_r) / 2], corner: 14 mm)
-    outline = plate & rect(2 * box_x, ends + 2 * ring_r, center: [0, 0])
+  sketch plan on xy {
+    rail = rect(rail_w, back_end - front_end, center: [apart / 2, (back_end + front_end) / 2], corner: 6 mm)
+    cross = rect(apart, 36 mm, center: [0, 0])
+    hub = circle(d: 104 mm)
+    hole_one = polygon([[-30 mm, -22 mm], [-12 mm, -32 mm], [12 mm, -32 mm], [30 mm, -22 mm], [12 mm, -16 mm], [-12 mm, -16 mm]], corner: 4 mm)
+    s = slot(from: [apart / 2, screw_y], to: [apart / 2, screw_y + travel], width: 6.8 mm)
+    outline = rail + mirror(rail, across: y) + cross + hub - hole_one - mirror(hole_one, across: x) - s - mirror(s, across: y)
   }
-  // Its flat top is the turntable: the head turns on it, high enough to pass over the knobs.
-  box = extrude(box_plan, top)
-  // why: no rail in front of the front knobs' travel, where nothing holds or pushes it.
-  sketch rail_plan on xy {
-    plate = rect(wide, ends - front_screw + 12 mm, center: [0, (ends + front_screw - 12 mm) / 2], corner: 8 mm)
-    band = rect(26 mm, 2 * (ends + ring_r), center: [apart / 2 - 2 mm, 0])
-    s = slot(from: [apart / 2, front_screw], to: [apart / 2, rear_screw + travel], width: 6.8 mm)
-    one = (plate & band) - s
-    outline = one + mirror(one, across: y)
-  }
-  rails = extrude(rail_plan, thick)
-  // why: the box's sides slope into the rails, so no sharp corner is left where the screws pull.
-  sketch slope_plan on xz { one = polygon([[box_x - 28 mm, top + 0.1 mm], [box_x, thick], [apart / 2 + 40 mm, thick], [apart / 2 + 40 mm, 60 mm], [box_x - 28 mm, 60 mm]], corner: [0, 24 mm, 0, 0, 0])
-    outline = one + mirror(one, across: y) }
-  slope = cut(slope_plan, both: true, depth: 200 mm)
-  // why: the back slopes down too, so the box doesn't end in a hard corner beside the back knobs, and no plastic sits where nothing loads it.
-  sketch tail_plan on yz { outline = polygon([[ends - 30 mm, top + 0.1 mm], [ends, thick], [ends + 40 mm, thick], [ends + 40 mm, 60 mm], [ends - 30 mm, 60 mm]], corner: [0, 16 mm, 0, 0, 0]) }
-  tail = cut(tail_plan, both: true, depth: 200 mm)
-  sketch bolt_plan on xy { bore = circle(d: 6.6 mm) }
-  bolt_hole = cut(bolt_plan)
-  sketch head_plan on xy(4.5 mm) { head_trap = ngon(6, across: 10.3 mm) }
+  plate = extrude(plan, thick)
+  // Seats the middle bolt's head, its thread up.
+  sketch head_plan on xy(4 mm) { head_trap = ngon(6, across: 10.3 mm) }
   head_pocket = cut(head_plan, depth: 6 mm)
+  bore = hole(plate.top, at: [0, 0], d: 6.6 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Its z points the way it slides: toward the front, and the shelf's underside of it stays on the dowels.
   frame base_slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   // Where the middle bolt's head sits, its thread up.
-  frame pocket = place(origin: [0, 0, 4.5 mm], z: [0, 0, 1], x: [0, 1, 0])
-  // Where the turntable's underside rides.
-  frame pivot = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(box.bottom, at: [0, 0])
+  frame pocket = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Where the turning head's underside rides.
+  frame pivot = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
 }

@@ -53,11 +53,11 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - Wedge splitting in the end cap and the space-saving corner.
 - The cable clip, dowel clamp and desk clamp on 22.5 mm dowels.
 - A shove on a raised end leg, one of the lower strength results.
-- Tipping of a loaded shelf, by an open drawer or the laptop mount. The mount relies on its desk clamp.
+- Tipping of a loaded shelf, by an open drawer or the laptop mount. The mount relies on its desk hook.
 - How well the laptop mount's screw clamp grips the dowels, so it doesn't creep or slip.
 - Strengthen the parts that fail the harsher 10-year load test (listed in `COMPONENT_PLAN.md`).
-- Room behind the desk for the desk clamp: it needs about 35 mm.
-- How much the laptop mount's head sags; it is close to its limit in the estimate.
+- Room behind the desk for the laptop mount's desk hook: measure yours.
+- How much the laptop mount's platform sags and creeps with a laptop left on it.
 - Whether the glued front lips and the knobs are comfortable to use.
 
 ## Still to decide

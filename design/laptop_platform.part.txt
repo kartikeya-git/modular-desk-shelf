@@ -2,62 +2,55 @@ partdown 3
 part "Laptop stand platform" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 3, infill: 18)
+  made by print(walls: 3, infill: 25)
   or made by print(process: "SLS"), material "PA12"
 
-  param wide: length = 250 mm in 236..256 mm "Width"
-  param deep: length = 225 mm in 212..250 mm "Depth"
+  param wide: length = 190 mm in 180..240 mm "Between the pads"
+  param thick: length = 4.8 mm in 3.2..6 mm "Arm thickness"
   // why: with 3 mm rubber feet, about 6 mm of it catches the laptop. That is lower than a slim laptop's lower half, so the lid and the hands stay clear.
   param lip: length = 8 mm in 6..14 mm "Front lip"
   use head = part("laptop_head.part")
-  // why: thick enough to take a hand leaning where the head's walls begin, with little infill inside.
-  let t = 8.5 mm
-  // y runs up the slope from the front edge. The turning head sits under the middle.
-  let screw_near = deep / 2 - head.screw_front / cos(head.tilt)
-  let screw_far = deep / 2 + head.screw_back / cos(head.tilt)
+  let t = thick
+  // y runs up the slope, 0 over the turning point. The laptop's front edge lies here.
+  let front = -104 mm
+  let tip = wide / 2
+  let near = front - 4 mm
+  let far = 90 mm
+  let arm_w = 16 mm
+  let wall_x = head.wall_x
+  let lip_long = 28 mm
+  let screw_near = head.screw_front
+  let screw_far = head.screw_back
 
-  // The front lips are separate, so this prints flat on its top face.
-  let lip_long = wide / 2 - 61 mm
-  let lip_x = wide / 4 + 15.5 mm
-  // why: the video's platform is stiffened by a big X brace through the whole part. The stiffness comes from ribs like it, so the sheet itself can be thin.
-  // Its arms reach bx and by from the middle, steeply enough to pass in front of and behind the head's walls.
-  let bx = 72 mm
-  let by = 106 mm
-  let rib_w = 6 mm
-  sketch brace_plan on xy(0.5 mm) { bars = slot(from: [-bx, deep / 2 - by], to: [bx, deep / 2 + by], width: rib_w) + slot(from: [-bx, deep / 2 + by], to: [bx, deep / 2 - by], width: rib_w) }
-  brace = extrude(brace_plan, 12.5 mm, down: true)
-  // why: deepest where the arms cross. Shallow past the walls, so it clears the turntable.
-  sketch brace_side on xz { taper = polygon([[-bx - 6 mm, 1 mm], [-bx - 6 mm, -1.5 mm], [-bx, -1.5 mm], [-48 mm, -4.5 mm], [0, -9 mm], [48 mm, -4.5 mm], [bx, -1.5 mm], [bx + 6 mm, -1.5 mm], [bx + 6 mm, 1 mm]]) }
-  trim = cut(brace_side, outside: true)
-
-  // An X, open between its arms, so air gets to the laptop's vents.
+  // why: an X of four arms under the laptop's corners, like the video's brace. The laptop itself is stiff, so it needs holding only at its corners, and its vents stay open.
   sketch plan on xy {
-    plate = rect(wide, deep, center: [0, deep / 2], corner: 13 mm)
-    front_bay = polygon([[-46 mm, -20 mm], [46 mm, -20 mm], [46 mm, 18 mm], [24 mm, 60 mm], [-24 mm, 60 mm], [-46 mm, 18 mm]], corner: 9 mm)
-    back_bay = polygon([[-52 mm, deep + 20 mm], [52 mm, deep + 20 mm], [52 mm, deep - 32 mm], [28 mm, deep - 66 mm], [-28 mm, deep - 66 mm], [-52 mm, deep - 32 mm]], corner: 9 mm)
-    side_bay = polygon([[wide / 2 + 20 mm, 76 mm], [wide / 2 - 8 mm, 76 mm], [wide / 2 - 37 mm, 100 mm], [wide / 2 - 37 mm, deep - 90 mm], [wide / 2 - 8 mm, deep - 66 mm], [wide / 2 + 20 mm, deep - 66 mm]], corner: 9 mm)
-    // Slots that take the front lips' tongues.
-    keys = repeat(rect(12.3 mm, 4.8 mm), at: [[lip_x - 20 mm, 5.75 mm], [lip_x + 20 mm, 5.75 mm]])
-    // Openings between the arms of the X.
-    mid_front = polygon([[-26 mm, 66 mm], [26 mm, 66 mm], [0, deep / 2 - 14 mm]], corner: 6 mm)
-    mid_back = polygon([[-26 mm, deep - 66 mm], [0, deep / 2 + 14 mm], [26 mm, deep - 66 mm]], corner: 6 mm)
-    mid_side = polygon([[18 mm, deep / 2], [46 mm, deep / 2 - 30 mm], [46 mm, deep / 2 + 30 mm]], corner: 6 mm)
-    // Long slots outboard, where little is carried.
-    front_slot = polygon([[93 mm, 30 mm], [wide / 2 - 9 mm, 30 mm], [wide / 2 - 9 mm, 66 mm], [93 mm, 66 mm]], corner: 8 mm)
-    back_slot = polygon([[84 mm, deep - 58 mm], [wide / 2 - 9 mm, deep - 58 mm], [wide / 2 - 9 mm, deep - 30 mm], [84 mm, deep - 30 mm]], corner: 8 mm)
-    outline = plate - front_slot - mirror(front_slot, across: y) - back_slot - mirror(back_slot, across: y) - front_bay - back_bay - side_bay - mirror(side_bay, across: y) - keys - mirror(keys, across: y) - mid_front - mid_back - mid_side - mirror(mid_side, across: y)
+    one = slot(from: [-tip, near + 2 mm], to: [tip, far], width: arm_w)
+    two = slot(from: [tip, near + 2 mm], to: [-tip, far], width: arm_w)
+    strip = rect(14 mm, 80 mm, center: [wall_x, 0], corner: 5 mm)
+    pad = rect(32 mm, 14 mm, center: [tip, near + 3 mm], corner: 4 mm)
+    keys = rect(12.3 mm, 4.8 mm, center: [tip, near + 2 mm])
+    outline = one + two + strip + mirror(strip, across: y) + pad + mirror(pad, across: y) - keys - mirror(keys, across: y)
   }
   platform = extrude(plan, t)
-  // Four 4 x 20 mm countersunk screws into the turning head.
-  screw_holes = hole(platform.top, at: mirrored([[head.wall_x, screw_near], [head.wall_x, screw_far]], across: y), d: 4.4 mm, countersink_d: 8.8 mm)
+  // why: a rib under each whole arm carries the hands' push from the tips to the walls, which are notched to let it through.
+  let rib_t = 4.3 mm
+  let rib_d = 13.2 mm
+  sketch rib_plan on xy {
+    a = slot(from: [-tip + 14 mm, near + 22 mm], to: [tip - 1 mm, far - 1 mm], width: rib_t)
+    b = slot(from: [tip - 14 mm, near + 22 mm], to: [-tip + 1 mm, far - 1 mm], width: rib_t)
+    outline = a + b
+  }
+  ribs = extrude(rib_plan, rib_d, down: true)
+  // Countersunk holes for four 3 x 16 mm screws up into the head's walls.
+  screw_holes = hole(platform.top, at: mirrored([[wall_x, -screw_near], [wall_x, screw_far]], across: y), d: 3.4 mm, countersink_d: 6.5 mm)
   // Seats for four 10 mm stick-on rubber feet, so the laptop doesn't slide.
-  foot_seats = hole(platform.top, at: mirrored([[wide / 2 - 14 mm, 20 mm], [wide / 2 - 14 mm, deep - 18 mm]], across: y), d: 10.4 mm, depth: 0.8 mm)
+  foot_seats = hole(platform.top, at: mirrored([[tip - 14 mm, near + 14 mm], [tip - 4 mm, far - 3 mm]], across: y), d: 10.4 mm, depth: 0.8 mm)
 
-  frame mount = place(origin: [0, deep / 2, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // The laptop lies on the rubber feet, 2.2 mm up.
-  frame rest = place(origin: [0, 8.3 mm, t + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame lip_right = place(origin: [lip_x, 0, t], z: [0, 0, 1], x: [1, 0, 0])
-  frame lip_left = place(origin: [-lip_x, 0, t], z: [0, 0, 1], x: [1, 0, 0])
-  // why: top face down, the brace prints upward with no supports.
-  frame print_bed = place(platform.top, at: [0, deep / 2])
+  frame rest = place(origin: [0, front, t + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lip_right = place(origin: [tip, near, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame lip_left = place(origin: [-tip, near, t], z: [0, 0, 1], x: [1, 0, 0])
+  // why: top face down, the ribs print upward with no supports.
+  frame print_bed = place(platform.top, at: [0, 0])
 }

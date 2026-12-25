@@ -55,22 +55,22 @@ assembly "Modular desk shelf" {
   use duct = part("cable_duct.part")
   use keys = part("twist_key.part", copies: 6)
   use phone = part("phone_holder.part")
-  // Laptop mount: a screw clamp round the front four dowels, a sliding plate, a turning head and the platform.
-  param laptop_x: length = 140 mm in 138..340 mm "Laptop mount, from the left"
+  // Laptop mount: two screw clamps round the dowels, a sliding plate, a turning head, the platform and a small desk hook.
+  param laptop_x: length = 145 mm in 138..340 mm "Laptop mount, from the left"
   param laptop_wide: length = 311 mm in 290..370 mm "Laptop width"
   param laptop_deep: length = 220 mm in 200..260 mm "Laptop depth"
   param laptop_thick: length = 16.3 mm in 11..19 mm "Laptop thickness"
-  use laptop_bars = part("laptop_bar.part", copies: 4)
+  use laptop_bars = part("laptop_bar.part", copies: 2)
   use laptop_slide = part("laptop_slide.part")
   use laptop_head = part("laptop_head.part")
   use laptop_platform = part("laptop_platform.part")
   use laptop_lips = part("laptop_lip.part", copies: 2)
-  use laptop_knobs = part("laptop_knob.part", copies: 6)
-  use laptop_screws = part("hex_bolt.part", thread_d: 6 mm, length: 50 mm, head_af: 10 mm, head_h: 4 mm, copies: 4)
-  use laptop_pivot = part("hex_bolt.part", thread_d: 6 mm, length: 45 mm, head_af: 10 mm, head_h: 4 mm)
-  use laptop_clamp = part("desk_clamp.part", front: 6 mm)
-  use laptop_clamp_screw = part("hex_bolt.part", thread_d: 6 mm, length: 45 mm, head_af: 10 mm, head_h: 4 mm)
-  use laptop_pad = part("clamp_pad.part")
+  use laptop_knobs = part("laptop_knob.part", copies: 4)
+  use laptop_screws = part("hex_bolt.part", thread_d: 6 mm, length: 40 mm, head_af: 10 mm, head_h: 4 mm, copies: 2)
+  use laptop_pivot = part("hex_bolt.part", thread_d: 6 mm, length: 20 mm, head_af: 10 mm, head_h: 4 mm)
+  use laptop_clamp = part("laptop_hold.part")
+  use laptop_clamp_screw = part("hex_bolt.part", thread_d: 6 mm, length: 35 mm, head_af: 10 mm, head_h: 4 mm)
+  use laptop_pad = part("clamp_pad.part", across: 18 mm)
   use laptop = part("laptop.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick, open: 125 deg)
   // One speaker on its stand. Print two stands, one for each speaker.
   use speaker_stand = part("speaker_stand.part")
@@ -158,17 +158,13 @@ assembly "Modular desk shelf" {
   let dowel_top = socket_z + end_left.dowel_d / 2
   let front_dowel = -2.5 * end_left.pitch
   let screw_x = laptop_slide.apart / 2
-  frame at_bar_0 = place(origin: [laptop_x - screw_x, front_dowel, socket_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_bar_0 = place(origin: [laptop_x - screw_x, front_dowel + end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
   joint bar_0_place = fixed(at_bar_0, laptop_bars[0].base, same_way: true)
-  frame at_bar_1 = place(origin: [laptop_x + screw_x, front_dowel, socket_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_bar_1 = place(origin: [laptop_x + screw_x, front_dowel + end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
   joint bar_1_place = fixed(at_bar_1, laptop_bars[1].base, same_way: true)
-  frame at_bar_2 = place(origin: [laptop_x - screw_x, front_dowel + 2 * end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
-  joint bar_2_place = fixed(at_bar_2, laptop_bars[2].base, same_way: true)
-  frame at_bar_3 = place(origin: [laptop_x + screw_x, front_dowel + 2 * end_left.pitch, socket_z], z: [0, 0, 1], x: [1, 0, 0])
-  joint bar_3_place = fixed(at_bar_3, laptop_bars[3].base, same_way: true)
-  // Slacken the four knobs and the plate slides forward, toward you.
+  // Slacken the two knobs and the plate slides forward, toward you.
   frame at_slide = place(origin: [laptop_x, front_dowel + laptop_slide.behind, dowel_top], z: [0, -1, 0], x: [1, 0, 0])
-  joint laptop_forward = prismatic(at_slide, laptop_slide.base_slide, limit: 0..laptop_slide.travel, at: 40 mm, same_way: true)
+  joint laptop_forward = prismatic(at_slide, laptop_slide.base_slide, limit: 0..laptop_slide.travel, at: 30 mm, same_way: true)
   // It turns on the plate's flat top. The middle knob sets how stiffly.
   joint laptop_turn = revolute(laptop_slide.pivot, laptop_head.base, limit: -45..45 deg, at: 0 deg, same_way: true)
   physics slide_drag = friction(laptop_forward, holds: 25 N)
@@ -177,40 +173,31 @@ assembly "Modular desk shelf" {
   joint laptop_place = fixed(laptop_platform.rest, laptop.base, same_way: true)
   joint lip_right_place = fixed(laptop_platform.lip_right, laptop_lips[0].base, same_way: true)
   joint lip_left_place = fixed(laptop_platform.lip_left, laptop_lips[1].base, same_way: true)
-  // The four slide screws stay in the gaps between dowels, each with a washer under its knob.
+  // The two slide screws stay in the second gap between dowels, each with a washer under its knob.
   let knob_z = dowel_top + laptop_slide.thick + 1.6 mm
-  let near_gap = front_dowel + end_left.pitch / 2
-  let far_gap = front_dowel + 2.5 * end_left.pitch
-  frame at_knob_0 = place(origin: [laptop_x - screw_x, near_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
+  let gap = front_dowel + 1.5 * end_left.pitch
+  frame at_knob_0 = place(origin: [laptop_x - screw_x, gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
   joint knob_0_place = fixed(at_knob_0, laptop_knobs[0].base, same_way: true)
-  frame at_knob_1 = place(origin: [laptop_x + screw_x, near_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_knob_1 = place(origin: [laptop_x + screw_x, gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
   joint knob_1_place = fixed(at_knob_1, laptop_knobs[1].base, same_way: true)
-  frame at_knob_2 = place(origin: [laptop_x - screw_x, far_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
-  joint knob_2_place = fixed(at_knob_2, laptop_knobs[2].base, same_way: true)
-  frame at_knob_3 = place(origin: [laptop_x + screw_x, far_gap, knob_z], z: [0, 0, 1], x: [1, 0, 0])
-  joint knob_3_place = fixed(at_knob_3, laptop_knobs[3].base, same_way: true)
-  frame at_screw_0 = place(origin: [laptop_x - screw_x, near_gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame at_screw_0 = place(origin: [laptop_x - screw_x, gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
   joint screw_0_place = fixed(at_screw_0, laptop_screws[0].seat, same_way: true)
-  frame at_screw_1 = place(origin: [laptop_x + screw_x, near_gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame at_screw_1 = place(origin: [laptop_x + screw_x, gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
   joint screw_1_place = fixed(at_screw_1, laptop_screws[1].seat, same_way: true)
-  frame at_screw_2 = place(origin: [laptop_x - screw_x, far_gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
-  joint screw_2_place = fixed(at_screw_2, laptop_screws[2].seat, same_way: true)
-  frame at_screw_3 = place(origin: [laptop_x + screw_x, far_gap, knob_z + 4.5 mm], z: [0, 0, -1], x: [0, 1, 0])
-  joint screw_3_place = fixed(at_screw_3, laptop_screws[3].seat, same_way: true)
-  joint pivot_knob_place = fixed(laptop_head.knob_seat, laptop_knobs[4].base, same_way: true)
+  joint pivot_knob_place = fixed(laptop_head.knob_seat, laptop_knobs[2].base, same_way: true)
   joint pivot_bolt_place = fixed(laptop_slide.pocket, laptop_pivot.seat, same_way: true)
-  // why: a hand on a laptop held forward can tip a light shelf, so the back is clamped to the desk's back edge.
+  // why: a hand on a laptop held forward could tip a shelf with little on it, so a small hook holds the back to the desk's edge.
   frame at_clamp = place(origin: [laptop_x, 2.5 * end_left.pitch, 0], z: [0, 0, 1], x: [0, 1, 0])
   joint clamp_place = fixed(at_clamp, laptop_clamp.base, same_way: true)
   // The clamp's screw pushes a pad up under the desk. Drawn done up on the default desk.
   let desk_under = -laptop_clamp.desk
   frame at_laptop_pad = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, desk_under], z: [0, 0, -1], x: [0, 1, 0])
   joint laptop_pad_place = fixed(at_laptop_pad, laptop_pad.base, same_way: true)
-  let head_at = desk_under - 3 mm - 45 mm
+  let head_at = desk_under - 3 mm - 35 mm
   frame at_clamp_screw = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, head_at], z: [0, 0, 1], x: [0, 1, 0])
   joint clamp_screw_place = fixed(at_clamp_screw, laptop_clamp_screw.seat, same_way: true)
   frame at_clamp_knob = place(origin: [laptop_x, 2.5 * end_left.pitch + laptop_clamp.screw_y, head_at + 4.5 mm], z: [0, 0, -1], x: [1, 0, 0])
-  joint clamp_knob_place = fixed(at_clamp_knob, laptop_knobs[5].base, same_way: true)
+  joint clamp_knob_place = fixed(at_clamp_knob, laptop_knobs[3].base, same_way: true)
   // The right-hand speaker on its stand, on the top cover at the far end, clear of the laptop as it turns and leaving the middle for a monitor. Its front is level with the shelf's.
   let speaker_x = x_mid + end_left.thick + short_bay / 2
   frame at_stand = place(origin: [speaker_x, -102 mm + speaker_stand.deep / 2, height + 1 mm], z: [0, 0, 1], x: [1, 0, 0])

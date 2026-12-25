@@ -1,22 +1,22 @@
 {
- "title": "Desk clamp done up",
+ "title": "Desk hook, 200 N",
  "format": "5.159",
  "target": 2,
- "maxDeflection": "2 mm",
+ "maxDeflection": "3 mm",
  "body": "laptop_clamp",
  "inputs": [
   "laptop_clamp.desk"
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1g9uksy2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,1 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,8,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,8,1 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,4,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,1 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,2 zwee5,1,0 zydtg,1,0;ci4er:contact=-16,16,-16,16 -6,56.1,-6,11 -57,115.5,85.3,107.3;ku08j:contact=-16,16,-5.8,5.8 -6,56.1,6.1,16.1 -57,115.5,-57,-28;wlhit:contact=-16,16,-10,10 -6,56.1,1.1,21.1 -57,115.5,-33,-25;z36xo:contact=-16,16,-16,9.9,9.4,16 -6,56.1,-6,-6,20.6,20.6 -57,115.5,2,2,106.3,106.3;ci4er:material=Wood dowel;z36xo:material=PLA;laptop_clamp.desk @ laptop_clamp.desk:mm1:25 @ laptop_clamp.desk=25;ku08j:layout=4410,782,517.5,-121.4,75.4,32,62.1,172.5;#=f73m74",
-  "touches": "0=1;0:ci4er=1;0:z36xo=0.76;1=0;2=1;2:ku08j=1",
+  "loads": "source=d1ieznop2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,1 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,6,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,1 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,1 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,2 zwee5,1,0 zydtg,1,0;ci4er:contact=-7,7,-7,7 -6,46.6,-6,11 -46,114.8,85.3,107.3;ku08j:contact=-7,7,-5.8,5.8 -6,46.6,9.1,19.1 -46,114.8,-46,-28;wlhit:contact=-7,7,-7,7 -6,46.6,5.1,23.1 -46,114.8,-33,-25;z36xo:contact=-7,7,-7,4.9,4.4,7 -6,46.6,-6,-6,20.6,20.6 -46,114.8,2,2,106.3,106.3;ci4er:material=Wood dowel;z36xo:material=PLA;laptop_clamp.desk @ laptop_clamp.desk:mm1:25 @ laptop_clamp.desk=25;ku08j:layout=2530,922.7,688.3,-121.2,64.9,14,52.6,160.8;#=khrofn",
+  "touches": "0=1;0:ci4er=1;0:z36xo=0.75;1=1;1:ku08j=1",
   "strength": "formed=",
-  "answer": "source=d1g9uksy2166136261;axis=z;solid=382983470;strength=3464124645;up=[0,0,1];asked=1501464;seconds=18"
+  "answer": "source=d1ieznop2166136261;axis=z;solid=22565033;strength=3201593759;up=[0,0,1];asked=3902345240;seconds=11"
  },
  "partBox": [
-  [-16,-6,-57],
-  [16,56.14,115.5]
+  [-7,-6,-46],
+  [7,46.64,114.75]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -25,24 +25,17 @@
   {
    "name": "Dowel",
    "faces": [
-    "clamp concave [1,0,0] from [-15.2,-6,96.35] to [15.2,11.4,107.75] 0t7z-bqqz-139-q99w-dh4r-@wjng"
+    "clamp concave [1,0,0] from [-6.2,-6,96.35] to [6.2,11.4,107.75] 0t7z-bqqz-139-5p13-wa0a-@wjng"
    ]
-  },
-  {
-   "name": "Desk edge",
-   "faces": [
-    "clamp flat [0,-1,0] from [-15.2,23.14,-30] to [15.2,23.14,82.35] 0t7z-nayw-100-9blz-5w8m-@wmck"
-   ],
-   "rests": true
   }
  ],
  "forces": [
   {
    "name": "Screw",
    "faces": [
-    "nut_pocket flat [0,0,1] from [-5.95,5.99,-40.6] to [5.95,16.29,-40.6] 0t7z-lpm3-47-@is1z"
+    "nut_pocket flat [0,0,1] from [-5.95,8.99,-40.2] to [5.95,19.29,-40.2] 0t7z-lpm3-47-@is1z"
    ],
-   "force": [0,0,"-600 N"],
+   "force": [0,0,"-200 N"],
    "supports": false
   }
  ]

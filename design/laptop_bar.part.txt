@@ -2,16 +2,16 @@ partdown 3
 part "Laptop mount, lower bar" {
   material "PLA"
   color "#5f7a68"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: the user's video shows a screw clamp round the dowels, with nothing down to the desk. This bar goes under two of them, the slide plate lies on top, and a screw passes through the gap between. Print four.
+  // why: the user's video shows a screw clamp round the dowels, with nothing down to the desk. This bar goes under two of them, the slide plate lies on top, and a screw passes through the gap between. Print two.
   use leg = part("end_leg.part")
   // why: a short span from screw to dowel bends it little, so it can be small.
-  param wide: length = 20 mm in 18..34 mm "Width"
+  param wide: length = 14 mm in 12..30 mm "Width"
   let p = leg.pitch
   let r = leg.dowel_d / 2 + 0.25 mm
-  let under = leg.dowel_d / 2 + 10 mm
+  let under = leg.dowel_d / 2 + 8 mm
 
   // y = 0 is the first dowel's centre-line, and z = 0 the dowels' centres.
   sketch side_view on yz {
@@ -23,7 +23,7 @@ part "Laptop mount, lower bar" {
   sketch screw_plan on xy { screw = circle(d: 6.6 mm, center: [0, p / 2]) }
   screw_hole = cut(screw_plan)
   // An M6 nut drops in from below, so the screw's pull seats it.
-  sketch nut_plan on xy(5.6 mm - under) { nut = move(ngon(6, across: 10.3 mm), by: [0, p / 2]) }
+  sketch nut_plan on xy(5.2 mm - under) { nut = move(ngon(6, across: 10.3 mm), by: [0, p / 2]) }
   nut_pocket = cut(nut_plan, depth: 8 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

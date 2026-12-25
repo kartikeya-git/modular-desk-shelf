@@ -1,91 +1,94 @@
 {
- "title": "Leaning on it",
+ "title": "Laptop resting, years",
  "format": "5.159",
  "target": 2,
  "maxDeflection": "5 mm",
  "body": "laptop_platform",
  "inputs": [
   "laptop_platform.wide",
-  "laptop_platform.deep",
+  "laptop_platform.thick",
   "laptop_head.tilt",
   "laptop.mass"
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=dz88kb12166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bvlgv,2,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,8,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,8,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,4,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,2 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,1 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;pb0ry:contact=-125,125,-110,46,-46,110 0,225,0,0,8,8 -9,8.5,0.2,0.2,8.5,8.5;t5023:contact=-125,125,-82,82 0,225,29.8,188 -9,8.5,-9,8.5;t5023:material=PLA;laptop_platform.wide @ laptop_platform.wide:mm1:250 @ laptop_platform.wide=250;laptop_platform.deep @ laptop_platform.deep:mm1:225 @ laptop_platform.deep=225;laptop_head.tilt @ laptop_head.tilt:deg1:22 @ laptop_head.tilt=22;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;t5023:layout=23600,0,0,108.9,-6.2,250,225,17.5;pb0ry:layout=2090,78,0,4,8.3,250,225,17.5;rol4g:layout=106000,0,0,179.5,104.4,250,225,17.5;making=iyvxux;weighed=k3fr8x,qhhciq;#=1mov0cp",
-  "touches": "0=1;0:t5023=1;1=0.95;1:t5023=0.95;2=0.96;2:t5023=0.96;3=1;3:pb0ry=1;4=1;4:pb0ry=1;5=1;5:pb0ry=1",
+  "loads": "source=d1rtm01v2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,6,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,0 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 pb0ry,2,2 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,1 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;pb0ry:contact=-111,111,-109,81,-81,109 -114,98,-108,-108,-103.6,-103.6 -13.2,4.8,0.2,0.2,4.8,4.8;t5023:contact=-111,111,-52,52 -114,98,-67.6,51.8 -13.2,4.8,-13.2,4.8;t5023:material=PLA;laptop_platform.wide @ laptop_platform.wide:mm1:190 @ laptop_platform.wide=190;laptop_platform.thick @ laptop_platform.thick:mm1:4.8 @ laptop_platform.thick=4.8;laptop_head.tilt @ laptop_head.tilt:deg1:22 @ laptop_head.tilt=22;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;t5023:layout=10800,0,0,-7.9,-19.6,222,212,18;rol4g:layout=106000,0,0,67.2,100.7,222,212,18;making=iyvxux;weighed=k3fr8x,qhhciq;#=wzgdho",
+  "touches": "0=1;0:t5023=1;1=1;1:t5023=1;2=1;2:t5023=1;3=0;4=0;5=0;6=0",
   "strength": "formed=",
-  "answer": "source=dz88kb12166136261;axis=z;solid=2772653278;strength=3297418235;up=[0,0.375,0.927];asked=3211332199;seconds=18",
-  "edges": "sihrat=x 65.5~84.5 -125~125 near max0:74.48 min1:88,y 34~181 0~225 near max0:112.5 max2:107.16|brace flat [0.83,0.56,0] from [3.63,8.19,-8.66] to [74.48,112.5,0] 0t7z-s0yb-9-1rb2-@cate|platform flat [1,0,0] from [88,104.23,0] to [88,130.77,8.5] 0t7z-6aux-100-f8ae-gm5w-@d8vj|brace flat [-0.83,-0.56,0] from [0,4.81,-9] to [69.52,107.16,0] 0t7z-s0yb-10-44d1-@n21d;14hua69=x -84.5~-65.5 -125~125 near min0:-74.48 min1:-88,y 34~181 0~225 near max0:112.5 max2:107.16|brace flat [-0.83,0.56,0] from [-74.48,8.19,-8.66] to [-3.63,112.5,0] 0t7z-m3x4-9-qo85-@b0nj|platform flat [-1,0,0] from [-88,104.23,0] to [-88,130.77,8.5] 0t7z-p6o4-100-s5sh-rre1-@zcgy|brace flat [0.83,-0.56,0] from [-69.52,4.81,-9] to [0,107.16,0] 0t7z-m3x4-10-kxae-@h1ls;194jmqk=x 78~78 -125~125 middle min0:64.15 min1:91.85,y 3~3 0~225 near min:0 min2:3.35,z 8.5~8.5 8.5~8.5 near min:8.5 min:8.5|platform flat [-1,0,0] from [64.15,3.35,0] to [64.15,8.15,8.5] 0t7z-u2h4-100-wdnz-4v7o-@0cmk|platform flat [1,0,0] from [91.85,3.35,0] to [91.85,8.15,8.5] 0t7z-u2h4-100-42l4-gm5w-@njge|platform flat [0,1,0] from [51.85,3.35,0] to [64.15,3.35,8.5] 0t7z-a3od-100-4s0z-bkph-@6pxd;1qfd1b9=x -78~-78 -125~125 middle min0:-91.85 min1:-64.15,y 3~3 0~225 near min:0 min2:3.35,z 8.5~8.5 8.5~8.5 near min:8.5 min:8.5|platform flat [-1,0,0] from [-91.85,3.35,0] to [-91.85,8.15,8.5] 0t7z-1g0m-100-xvpx-rre1-@m4y7|platform flat [1,0,0] from [-64.15,3.35,0] to [-64.15,8.15,8.5] 0t7z-1g0m-100-ulgo-vadd-@o9bx|platform flat [0,1,0] from [-104.15,3.35,0] to [-91.85,3.35,8.5] 0t7z-093j-100-pyxg-i1mo-@kw3x"
+  "answer": "source=d1rtm01v2166136261;axis=z;solid=3732952678;strength=626968817;up=[0,0.375,0.927];asked=1695401578;seconds=17",
+  "edges": "1l5jhzc=none;irzfe=none"
  },
  "partBox": [
-  [-125,0,-9],
-  [125,225,8.5]
+  [-111,-114,-13.2],
+  [111,98,4.8]
  ],
  "partUp": [0,0.375,0.927],
  "down": [0,-0.3746,-0.9272],
- "loadDuration": "3600 s",
+ "loadDuration": "315576000 s",
  "clamps": [
   {
    "name": "Screws",
    "faces": [
-    "screw_holes concave [0,0,1] from [65.6,93,6.3] to [74.4,101.8,8.5] 0t7z-em1k-83-05t6-hpom-@lp3u",
-    "screw_holes concave [0,0,1] from [65.6,142.61,6.3] to [74.4,151.41,8.5] 0t7z-seke-83-n8rf-muej-@ng8j",
-    "screw_holes concave [0,0,1] from [-74.4,93,6.3] to [-65.6,101.8,8.5] 0t7z-lbb2-83-muej-n8rf-@2w38",
-    "screw_holes concave [0,0,1] from [-74.4,142.61,6.3] to [-65.6,151.41,8.5] 0t7z-bkrc-83-hpom-05t6-@hpkt"
+    "screw_holes hole [0,0,1] from [38.3,-21.7,0] to [41.7,-18.3,3.25] 0t7z-em1k-300-x2hy-q0f7-@n9sv",
+    "screw_holes hole [0,0,1] from [38.3,16.3,0] to [41.7,19.7,3.25] 0t7z-seke-300-rlne-qk65-@p148",
+    "screw_holes hole [0,0,1] from [-41.7,-21.7,0] to [-38.3,-18.3,3.25] 0t7z-lbb2-300-qk65-rlne-@g325",
+    "screw_holes hole [0,0,1] from [-41.7,16.3,0] to [-38.3,19.7,3.25] 0t7z-bkrc-300-q0f7-x2hy-@uvt2"
    ]
   },
   {
-   "name": "Wall right",
+   "name": "Right wall",
    "faces": [
-    "platform flat [0,0,-1] from [-125,0,0] to [125,225,0] 0t7z-m3x4-55-17lx-@0qyg"
+    "platform flat [0,0,-1] from [-111,-114,0] to [111,98,0] 0t7z-lpm3-18-@0qyg"
    ],
    "rests": true,
    "between": {
-    "x": ["65.5 mm","84.5 mm"],
-    "y": ["34 mm","181 mm"]
+    "x": ["36 mm","44 mm"],
+    "y": ["-33 mm","24 mm"]
    }
   },
   {
-   "name": "Wall left",
+   "name": "Left wall",
    "faces": [
-    "platform flat [0,0,-1] from [-125,0,0] to [125,225,0] 0t7z-m3x4-55-17lx-@0qyg"
+    "platform flat [0,0,-1] from [-111,-114,0] to [111,98,0] 0t7z-lpm3-18-@0qyg"
    ],
    "rests": true,
    "between": {
-    "x": ["-84.5 mm","-65.5 mm"],
-    "y": ["34 mm","181 mm"]
+    "x": ["-44 mm","-36 mm"],
+    "y": ["-33 mm","24 mm"]
    }
   }
  ],
  "forces": [
   {
-   "name": "Hands, down",
+   "name": "Front right foot",
    "faces": [
-    "platform flat [0,0,1] from [-125,0,8.5] to [125,225,8.5] 0t7z-lpm3-60-@336x"
+    "foot_seats flat [0,0,1] from [75.8,-99.2,4] to [86.2,-88.8,4] 0t7z-em1k-78-2pnn-mpem-@8gum"
    ],
-   "spot": ["78 mm","3 mm","8.5 mm"],
-   "force": [0,0,"-87.29 N"],
+   "force": [0,"-1.65 N","-4.08 N"],
    "supports": false
   },
   {
-   "name": "Hands, down left",
+   "name": "Front left foot",
    "faces": [
-    "platform flat [0,0,1] from [-125,0,8.5] to [125,225,8.5] 0t7z-lpm3-60-@336x"
+    "foot_seats flat [0,0,1] from [-86.2,-99.2,4] to [-75.8,-88.8,4] 0t7z-r8c9-78-ffpq-3hgt-@3kik"
    ],
-   "spot": ["-78 mm","3 mm","8.5 mm"],
-   "force": [0,0,"-87.29 N"],
+   "force": [0,"-1.65 N","-4.08 N"],
    "supports": false
   },
   {
-   "name": "Lip push",
+   "name": "Rear right foot",
    "faces": [
-    "platform flat [0,1,0] from [51.85,3.35,0] to [64.15,3.35,8.5] 0t7z-a3od-100-4s0z-bkph-@6pxd",
-    "platform flat [0,1,0] from [91.85,3.35,0] to [104.15,3.35,8.5] 0t7z-h6jw-100-bkph-m4t7-@6jmk",
-    "platform flat [0,1,0] from [-64.15,3.35,0] to [-51.85,3.35,8.5] 0t7z-qtox-100-6r9k-pyxg-@zpcs",
-    "platform flat [0,1,0] from [-104.15,3.35,0] to [-91.85,3.35,8.5] 0t7z-093j-100-pyxg-i1mo-@kw3x"
+    "foot_seats flat [0,0,1] from [85.8,81.8,4] to [96.2,92.2,4] 0t7z-htq9-78-ffpq-3hgt-@tkrv"
    ],
-   "force": [0,"-70.53 N",0],
+   "force": [0,"-2.02 N","-4.99 N"],
+   "supports": false
+  },
+  {
+   "name": "Rear left foot",
+   "faces": [
+    "foot_seats flat [0,0,1] from [-96.2,81.8,4] to [-85.8,92.2,4] 0t7z-bkrc-78-2pnn-mpem-@ojsp"
+   ],
+   "force": [0,"-2.02 N","-4.99 N"],
    "supports": false
   }
  ]

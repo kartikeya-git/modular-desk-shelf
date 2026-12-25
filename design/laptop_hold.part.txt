@@ -1,0 +1,44 @@
+partdown 3
+part "Laptop mount, desk hook" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  use leg = part("end_leg.part")
+  // rough: a common desk. Measure yours.
+  param desk: length = 25 mm in 12..45 mm "Desk thickness"
+  param wide: length = 14 mm in 12..30 mm "Width"
+  let zd = leg.height - 8 mm - (leg.dowel_d + leg.clearance) / 2
+  let jaw = desk + 10 mm
+  let jaw_t = 11 mm
+  let r = leg.dowel_d / 2 + 0.4 mm
+  // The dowel is 21.6 in from the back of the legs, which stand at the desk's edge.
+  let edge = leg.width / 2 - 2.5 * leg.pitch + 1.5 mm
+  // why: it only stops the back of the shelf lifting when someone leans on the laptop, which takes about 50 N. So it is a thin strap, not a heavy clamp. Turn the screw until the pad touches the desk, then a quarter turn more. Wound hard and left for months, the plastic would slowly give.
+  let screw_y = edge - 9 mm
+  let strap = 22 mm
+  let outer = edge + 1.5 mm + strap
+
+  // Hooks over the rear dowel, drops behind the desk's edge and reaches back under it. z = 0 is the desk top, and y = 0 the dowel.
+  sketch side_view on yz {
+    body = polygon([[-6 mm, zd - 3 mm], [edge + 1.5 mm, zd - 3 mm], [edge + 1.5 mm, -jaw], [screw_y - 9 mm, -jaw], [screw_y - 9 mm, -jaw - jaw_t], [outer, -jaw - jaw_t], [outer, zd + r + 7 mm], [-6 mm, zd + r + 7 mm]], corner: [2 mm, 6 mm, 4 mm, 2 mm, 4 mm, 7 mm, 7 mm, 4 mm])
+    outline = body - circle(r: r, center: [0, zd]) - rect(2 * r, 20 mm, center: [0, zd - 10 mm])
+  }
+  clamp = extrude(side_view, wide, both: true)
+  soft_edges = chamfer(edges(clamp.start + clamp.end, clamp.sides), 0.8 mm)
+  // why: a deep I, stiff against the screw's push for little plastic.
+  sketch pocket_plan on yz { hollow = polygon([[edge + 5 mm, -jaw + 8 mm], [edge + 5 mm, zd - 8 mm], [outer - 3.5 mm, zd - 8 mm], [outer - 3.5 mm, -jaw + 8 mm]], corner: 3 mm) }
+  left_side = cut(pocket_plan, from: 1.5 mm, depth: wide)
+  right_side = mirror(left_side, across: yz)
+  // An M6 nut drops in from above, so the screw's push seats it.
+  sketch nut_plan on xy(-jaw) { nut = ngon(6, across: 10.3 mm, center: [0, screw_y]) }
+  nut_pocket = cut(nut_plan, depth: 5.2 mm)
+  sketch screw_plan on xy(-jaw + 1 mm) { screw = circle(d: 6.6 mm, center: [0, screw_y]) }
+  screw_hole = cut(screw_plan, depth: jaw_t + 6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame screw_axis = place(origin: [0, screw_y, -jaw - jaw_t], z: [0, 0, -1])
+  // why: on its side, the layers run round the hook and the jaw, and it needs no supports.
+  frame print_bed = place(clamp.start, at: [0, 0])
+}
