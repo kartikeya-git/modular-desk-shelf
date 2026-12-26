@@ -56,7 +56,7 @@ assembly "Modular desk shelf" {
   use keys = part("twist_key.part", copies: 6)
   use phone = part("phone_holder.part")
   // Laptop mount: two screw clamps round the dowels, a sliding plate with a sloped turning ring, the platform and a small desk hook.
-  param laptop_x: length = 156 mm in 138..340 mm "Laptop mount, from the left"
+  param laptop_x: length = 150 mm in 138..340 mm "Laptop mount, from the left"
   param laptop_wide: length = 311 mm in 290..370 mm "Laptop width"
   param laptop_deep: length = 220 mm in 200..260 mm "Laptop depth"
   param laptop_thick: length = 16.3 mm in 11..19 mm "Laptop thickness"

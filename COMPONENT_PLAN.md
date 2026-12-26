@@ -6,7 +6,7 @@ The design notes: what each part does, the reasons behind it, and the strength r
 
 All estimates; nothing has been printed.
 
-**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. The figures in this section were worked out with it. 29 of the 30 saved strength tests pass their targets; the full drawer meets its numbers only as a rough estimate. The tool was updated again while they ran, and they have not been rerun on the newer one. Factors elsewhere in this file are from before the first update.
+**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. The figures in this section were worked out with it. 29 of the 30 saved strength tests pass their targets; the full drawer meets its numbers only as a rough estimate. The tool was updated again after that; all of them were rerun on 26 December with the same results. Factors elsewhere in this file are from before the first update.
 
 Parts strengthened after the update (target 2):
 
@@ -35,7 +35,7 @@ The joiner wedges and middle-leg wedges changed shape too. Estimates for the leg
 | Leg slots, tabs bearing along their length | 7.1 | 6.4 |
 | Leg slots, tabs bearing at two spots only | **1.57** | **1.32** |
 
-  The figures in bold fall short of 2, and an even harsher single-spot case gave 0.63 (before a bevel was added to the slot). Much more plastic only reached about 1.45. These bracket runs were made on a copy and are not saved in `design/`. Tighten the screws until snug, not hard.
+  The figures in bold fall short of 2, and an even harsher single-spot case gives 0.83 at 340 mm. Much more plastic only reached about 1.45. These bracket runs were made on a copy and are not saved in `design/`. Tighten the screws until snug, not hard.
 - **Left out of the 30 saved tests, run on a copy:** a monitor on the cover 5.32, leaning on the end of the cover 2.22, a leg stopping the drawer 4.14, lifting the shelf by its riser pegs 2.17.
 - **No test:** the middle riser, tray post, wall bar, wedges, speaker base, Gridfinity top, the small holders and cable clips. Their loads are light, or they are mainly squeezed or lie flat.
 - **Charger dock (56):** set aside. The square tray was drawn without seeing the charger and doesn't fit it.
