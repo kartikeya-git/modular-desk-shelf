@@ -1,0 +1,157 @@
+{
+ "title": "5 kg, hands on front",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "5 mm",
+ "body": "laptop_platform",
+ "inputs": [
+  "laptop_platform.wide",
+  "laptop_platform.thick",
+  "laptop.mass"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dbwh0jm2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,1 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,1 ky4gm,5,0 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;elg8i:contact=-104,104,-85,85 -104.9,98.9,-56,56 0,12,0,0;ku08j:contact=-104,104,-4.6,4.6 -104.9,98.9,-4,4 0,12,0,10.3;elg8i:material=PLA;ku08j:material=304 stainless;laptop_platform.wide @ laptop_platform.wide:mm1:190 @ laptop_platform.wide=190;laptop_platform.thick @ laptop_platform.thick:mm1:12 @ laptop_platform.thick=12;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;rol4g:layout=106000,0,0,67.2,107.9,208,203.8,12;making=iyvxux;weighed=k3fr8x,qhhciq;#=17s05zf",
+  "touches": "0=1;0:elg8i=1;1=1;1:elg8i=1;2=1;2:elg8i=1;3=1;3:elg8i=1;4=1;4:elg8i=1;5=1;5:elg8i=1;6=1;6:elg8i=1;7=1;7:elg8i=1;8=1;8:ku08j=1;9=0;10=0;11=0;12=0",
+  "strength": "formed=",
+  "answer": "source=dbwh0jm2166136261;axis=z;solid=1635463507;strength=797801544;up=[0,0,1];asked=2562123305;seconds=27",
+  "edges": "3rogct=x 27~40 -104~104 near min0:34.46 max1:20.92,y 23~37 -105~99 near max0:20.92 min1:34.46|platform concave [0,0,1] from [34.46,15.93,0] to [43,20.92,12] 0t7z-t812-138-i8cv-8r5c-@l3v9|platform concave [0,0,1] from [15.93,34.46,0] to [20.92,43,12] 0t7z-tegm-138-inyp-r9r4-@zavh;1w6lryv=x -40~-27 -104~104 near max0:-34.46 min1:-20.92,y 23~37 -105~99 near max0:20.92 min1:34.46|platform concave [0,0,1] from [-43,15.93,0] to [-34.46,20.92,12] 0t7z-l0oz-138-9suq-1kw3-@y4sf|platform concave [0,0,1] from [-20.92,34.46,0] to [-15.93,43,12] 0t7z-2k2s-138-55f4-r9r4-@2ld8;1vkqpww=x 27~40 -104~104 near max0:20.92 min1:34.46,y -43~-29 -105~99 near max0:-34.46 min0:-43|platform concave [0,0,1] from [15.93,-43,0] to [20.92,-34.46,12] 0t7z-6jur-138-n800-x5pv-@eah7|platform concave [0,0,1] from [34.46,-20.92,0] to [43,-15.93,12] 0t7z-2000-138-0958-8r5c-@zez8;zv81qa=x -40~-27 -104~104 near min0:-20.92 max1:-34.46,y -43~-29 -105~99 near max0:-34.46 min0:-43|platform concave [0,0,1] from [-20.92,-43,0] to [-15.93,-34.46,12] 0t7z-nt7h-138-lq1v-x5pv-@i1sm|platform concave [0,0,1] from [-43,-20.92,0] to [-34.46,-15.93,12] 0t7z-c259-138-io4v-1kw3-@8lwq;wthhly=x -14~14 -104~104 middle max0:-3.54 min1:3.54,y 43~54 -105~99 near min2:51.89 min3:43|platform flat [0.71,0.71,0] from [-19.46,18.54,0] to [-3.54,34.46,12] 0t7z-dbnw-107-pq24-x3jc-@4ud8|platform flat [-0.71,0.71,0] from [3.54,18.54,0] to [19.46,34.46,12] 0t7z-afs0-107-5lln-sr79-@vn8e|platform convex [0,0,1] from [-21.06,51.89,0] to [21.06,56,12] 0t7z-tync-102-51vy-2f2p-@cist|platform flat [0,-1,0] from [-15.93,43,0] to [15.93,43,12] 0t7z-lpm3-100-@ponx;190s81w=x -14~14 -104~104 middle min0:-12.92 max0:12.92,y -54~-43 -105~99 middle min1:-43 max0:-54.49|platform convex [0,0,1] from [-12.92,-56,0] to [12.92,-54.49,12] 0t7z-g8i5-101-51vy-2f2p-@cist|platform flat [0,1,0] from [-15.93,-43,0] to [15.93,-43,12] 0t7z-lpm3-100-@qeiz;ovvoi0=x 43~54 -104~104 middle min0:53.15 min1:43,y -14~14 -105~99 middle max2:-3.54 min3:3.54|platform convex [0,0,1] from [53.15,-17.63,0] to [55.97,14.01,12] 0t7z-zrsw-101-ctly-0yc7-@cist|platform flat [-1,0,0] from [43,-15.93,0] to [43,15.93,12] 0t7z-lpm3-100-@zlr9|platform flat [0.71,0.71,0] from [18.54,-19.46,0] to [34.46,-3.54,12] 0t7z-vv9g-107-ggcs-m3iw-@0o2s|platform flat [0.71,-0.71,0] from [18.54,3.54,0] to [34.46,19.46,12] 0t7z-fr3s-107-y77b-haua-@xobq;1ykrhvm=x -54~-43 -104~104 middle max0:-53.15 min1:-43,y -14~14 -105~99 middle min2:3.54 max3:-3.54|platform convex [0,0,1] from [-55.97,-17.63,0] to [-53.15,14.01,12] 0t7z-stul-101-ctly-0yc7-@cist|platform flat [1,0,0] from [-43,-15.93,0] to [-43,15.93,12] 0t7z-lpm3-100-@lmrb|platform flat [-0.71,-0.71,0] from [-34.46,3.54,0] to [-18.54,19.46,12] 0t7z-asbu-107-9ux4-1wlx-@1xjk|platform flat [-0.71,0.71,0] from [-34.46,-19.46,0] to [-18.54,-3.54,12] 0t7z-hfdq-107-ozw1-zzkf-@oiwy"
+ },
+ "partBox": [
+  [-104,-105,0],
+  [104,99,12]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "3600 s",
+ "clamps": [
+  {
+   "name": "Ring back right",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["27 mm","40 mm"],
+    "y": ["23 mm","37 mm"]
+   }
+  },
+  {
+   "name": "Ring back left",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-40 mm","-27 mm"],
+    "y": ["23 mm","37 mm"]
+   }
+  },
+  {
+   "name": "Ring front right",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["27 mm","40 mm"],
+    "y": ["-43 mm","-29 mm"]
+   }
+  },
+  {
+   "name": "Ring front left",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-40 mm","-27 mm"],
+    "y": ["-43 mm","-29 mm"]
+   }
+  },
+  {
+   "name": "Ring back",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-14 mm","14 mm"],
+    "y": ["43 mm","54 mm"]
+   }
+  },
+  {
+   "name": "Ring front",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-14 mm","14 mm"],
+    "y": ["-54 mm","-43 mm"]
+   }
+  },
+  {
+   "name": "Ring right",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["43 mm","54 mm"],
+    "y": ["-14 mm","14 mm"]
+   }
+  },
+  {
+   "name": "Ring left",
+   "faces": [
+    "platform flat [0,0,-1] from [-104,-105,0] to [104,99,0] 0t7z-lpm3-38-@0qyg"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-54 mm","-43 mm"],
+    "y": ["-14 mm","14 mm"]
+   }
+  },
+  {
+   "name": "Turning screw",
+   "faces": [
+    "pivot_hole hole [0,0,-1] from [-3.3,-3.3,0] to [3.3,3.3,7] 0t7z-lpm3-314-@tlf2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Front right",
+   "faces": [
+    "foot_seats flat [0,0,1] from [89.8,-101.2,11.2] to [100.2,-90.8,11.2] 0t7z-em1k-78-cu6g-8dy3-@8gum"
+   ],
+   "force": [0,0,"-16.4 N"],
+   "supports": false
+  },
+  {
+   "name": "Front left",
+   "faces": [
+    "foot_seats flat [0,0,1] from [-100.2,-101.2,11.2] to [-89.8,-90.8,11.2] 0t7z-lbb2-78-ov5p-wco8-@tkrv"
+   ],
+   "force": [0,0,"-16.4 N"],
+   "supports": false
+  },
+  {
+   "name": "Back right",
+   "faces": [
+    "foot_seats flat [0,0,1] from [89.8,84.8,11.2] to [100.2,95.2,11.2] 0t7z-seke-78-wco8-ov5p-@3kik"
+   ],
+   "force": [0,0,"-8.1 N"],
+   "supports": false
+  },
+  {
+   "name": "Back left",
+   "faces": [
+    "foot_seats flat [0,0,1] from [-100.2,84.8,11.2] to [-89.8,95.2,11.2] 0t7z-bkrc-78-8dy3-cu6g-@ojsp"
+   ],
+   "force": [0,0,"-8.1 N"],
+   "supports": false
+  }
+ ]
+}

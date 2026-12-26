@@ -6,7 +6,7 @@ The design notes: what each part does, the reasons behind it, and the strength r
 
 All estimates; nothing has been printed.
 
-**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. Of the 30 saved strength tests, 21 pass the target of 2, the speaker stand is a rough estimate at 2.09, and 8 fail. None of the failing parts was changed. Factors elsewhere in this file were worked out before the update unless said otherwise.
+**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. Of the 30 saved strength tests, 22 pass the target of 2 and 8 fail. None of the failing parts was changed. Factors elsewhere in this file were worked out before the update unless said otherwise.
 
 | Failing test | Before | Now |
 |---|---|---|
@@ -19,12 +19,11 @@ All estimates; nothing has been printed.
 | Lean on the cover over a low dowel | 2.21 | 1.99 |
 | 5 kg on a tray: it sags 2.42 mm of 2 mm allowed | 1.19 mm | 2.42 mm |
 
-- **Laptop mount (54):** modelled on a video of a shelf-mounted laptop stand. Screw clamps round the dowels, a sliding plate, a turntable, a 22 degree head and an open X platform, with a thin desk hook at the back. About 200 g of PLA. No legs to the desk.
-  - **Load it is made for:** a 2 kg laptop plus typing and resting hands, 5 kg for an hour (slide plate 2.44, head 2.57 rough, platform 2.18). Leaning is not allowed for.
-  - **Laptop left resting for 10 years:** platform 2.00, slide plate 2.23, head 5.37 (rough), with the weight centred over the pivot on all four arms. With the same weight on the two front feet the platform is about 0.95 and the slide plate 1.13, so a laptop sitting far forward on it is not covered.
-  - **Desk hook:** 2.23 at 200 N for an hour. Left at 80 N for 10 years it fails (0.96), so it is done up lightly.
-  - **Tipping, by hand:** a bare shelf of about 1.7 kg holds itself down with about 1.7 Nm about its front feet. A push on a far front corner with the platform turned reaches about 5 Nm, so the hook stays; it needs about 40 N.
-- **Speaker stand (35):** one piece per speaker with a honeycomb core and a closed deck, about 181 g, tipped back 10 degrees. Rough estimate 2.09 with the speaker on it for 10 years, moving 0.75 of 1 mm.
+- **Laptop mount (54):** a flat open X platform that turns on a sliding plate, screw clamps round the dowels and a thin desk hook at the back. About 190 g of PLA. No head, no tilt, no legs to the desk.
+  - **Platform:** 2.6 (rough) with a 2 kg laptop resting 10 years 40 mm back of centre; 5.9 with 5 kg for an hour, mostly on the front.
+  - **Slide plate:** 3.14, slid fully out with the laptop 40 mm forward for 10 years.
+  - **Slide knob at 300 N:** 2.31. **Desk hook at 200 N:** 2.23.
+- **Speaker stand (35):** a thick frame with pillars under the pads and two diagonals, about 208 g, tipped back 10 degrees. 25.7 with the speaker on it for 10 years.
 - **Under-shelf, hanging (55):** one bracket carrying all 2 kg for months 2.06; one twist key holding all of it 5.41.
 - **Under-shelf, leg clamped (55):** hooks into the tray slots, with a screw to hold it on. Factors, with 2 kg on one bracket:
 

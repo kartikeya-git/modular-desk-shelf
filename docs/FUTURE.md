@@ -57,7 +57,7 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - How well the laptop mount's screw clamp grips the dowels, so it doesn't creep or slip.
 - Strengthen the parts that fail the harsher 10-year load test (listed in `COMPONENT_PLAN.md`).
 - Room behind the desk for the laptop mount's desk hook: measure yours.
-- How much the laptop mount's platform sags and creeps with a laptop left on it.
+- How much the laptop mount's platform and desk hook sag and creep with a laptop left on it.
 - Whether the glued front lips and the knobs are comfortable to use.
 
 ## Still to decide

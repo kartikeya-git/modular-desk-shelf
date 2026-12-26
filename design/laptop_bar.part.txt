@@ -23,9 +23,6 @@ part "Laptop mount, lower bar" {
   sketch screw_plan on xy { screw = circle(d: 6.6 mm, center: [0, p / 2]) }
   screw_hole = cut(screw_plan)
   // An M6 nut drops in from below, so the screw's pull seats it.
-  sketch nut_plan on xy(5.2 mm - under) { nut = move(ngon(6, across: 10.3 mm), by: [0, p / 2]) }
-  nut_pocket = cut(nut_plan, depth: 8 mm)
-
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // why: on its side, the layers run along the bar, the way the screw bends it.
   frame print_bed = place(bar.start, at: [0, 0])

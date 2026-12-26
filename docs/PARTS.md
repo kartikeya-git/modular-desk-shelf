@@ -58,7 +58,7 @@ Use a middle leg to join dowels wherever one can stand. The joiner is only for p
 | 25 | Watch stand | `watch_stand` | 3 | 10% |
 | 26 | Gridfinity top, and four clips | `grid_top`, `grid_clip` | 3, 4 | 15%, 100% |
 | 27 | Phone and tablet holder | `phone_holder` | 3 | 10% |
-| 35 | Speaker stand, one per speaker | `speaker_stand` | 2 | 10% |
+| 35 | Speaker stand, one per speaker | `speaker_stand` | 3 | 12% |
 | 39 | Dowel clamp, two halves | `dowel_clamp` | 6 | 60% |
 | 40 | Desk clamp, and its pad | `desk_clamp`, `clamp_pad` | 6, 5 | 50%, 100% |
 | 42 | Cable clip | `cable_clip` | 5 | 100% |
@@ -73,21 +73,20 @@ Weights are PLA per piece, plus any supports.
 
 | Part | File | Walls | Infill | About |
 |---|---|---|---|---|
-| Platform, an open X (prints top face down) | `laptop_platform` | 3 | 25% | 63 g |
-| Front lips (two), glued into the platform's slots | `laptop_lip` | 3 | 25% | 1 g each |
-| Head under the platform, sets the 22 degree slope | `laptop_head` | 2 | 10% | 34 g |
-| Sliding plate with a turntable top | `laptop_slide` | 3 | 12% | 42 g |
+| Platform, a flat open X that is also the turning part | `laptop_platform` | 3 | 12% | 80 g |
+| Sliding plate with a raised turntable ring | `laptop_slide` | 3 | 12% | 54 g |
 | Short clamp bars under the dowels (two) | `laptop_bar` | 3 | 20% | 6 g each |
-| Knobs (four) | `laptop_knob` | 3 | 25% | 2 g each |
-| Desk hook at the back, and its pad | `laptop_hold`, `clamp_pad` (18 mm across) | 5 | 40%, 100% | 36 g, 3 g |
+| Knobs (three) | `laptop_knob` | 3 | 25% | 2 g each |
+| Desk hook at the back, and its pad | `laptop_hold`, `clamp_pad` (18 mm across) | 5 | 40%, 100% | 38 g with pad |
 
 ![Laptop mount from four sides](../pictures/laptop_stand.png)
 
-- **Weight:** about 200 g of PLA for the whole mount, down from 705 g.
-- **Made for:** a 2 kg laptop resting on it, plus typing and resting hands, about 5 kg in all for an hour. **Don't lean on it.** The platform is only just at the safety target with the laptop resting for years, and only when the laptop sits centred on all four arms.
+- **Weight:** about 190 g of PLA for the whole mount.
+- **Flat:** the laptop sits level on four pads, with no tilt and no front lip.
+- **Made for:** a 2 kg laptop resting on it for years, up to 40 mm off centre forward or back, plus 5 kg for an hour. Don't lean on it.
 - **How it holds:** the sliding plate lies on top of four dowels, and two short bars clamp up under them. Nothing reaches down to the desk at the front.
-- **Desk hook:** it stops the back of the shelf lifting when someone leans on the laptop. Turn its knob until the pad touches the desk, then a quarter turn more. Wound hard and left for months, the plastic would slowly give. It is drawn for a 25 mm desk: set `desk` in `laptop_hold` to yours.
-- **Moves:** it slides 40 mm and turns on a turntable. Loosen the two slide knobs to slide it, and the middle knob to turn it. Snug the slide knobs now and then. The slope is fixed at 22 degrees.
+- **Desk hook:** it stops the back of the shelf lifting. Turn its knob until the pad touches the desk, then a quarter turn more. Wound hard and left for months, the plastic would slowly give. It is drawn for a 25 mm desk: set `desk` in `laptop_hold` to yours.
+- **Moves:** it slides 40 mm, with the two knobs under the shelf, and turns on the ring. Set how stiffly it turns with an Allen key on the middle screw.
 - **Sizes:** one mount suits a 311 x 220 mm and a 340 x 238 mm laptop.
 
 **Speaker stand (35)**
@@ -95,8 +94,8 @@ Weights are PLA per piece, plus any supports.
 ![Speaker stand](../pictures/speaker_stand.png)
 ![Speaker stand without the speaker](../pictures/speaker_stand_bare.png)
 
-- One piece per speaker, about 181 g: a honeycomb inside, a closed sloped deck under the whole speaker, and hexagon windows in the walls. It prints standing as used.
-- It tips the speaker back 10 degrees so the tweeter points at your ears. The tilt and the pads are what help the sound; don't expect the honeycomb to change it.
+- One piece per speaker, about 208 g: a thick frame with a 14 mm rim under the speaker's edges, a solid pillar under each pad and two diagonals running down to the shelf, with diamond windows in the walls. It prints with no supports.
+- It tips the speaker back 10 degrees so the tweeter points at your ears, with a lip at the back. The tilt and the pads are what help the sound.
 - The speaker's front sits level with the stand's front, so the stand's top doesn't bounce sound. Leave about 10 cm behind a rear bass port.
 - `speaker_deep` is 197.5 mm, for the active Edifier MR4. Print the passive one's stand with 184 mm. `back_h` raises the speaker.
 
@@ -123,10 +122,9 @@ Weights are PLA per piece, plus any supports.
 | 22 mm wooden dowel, 12 in (305 mm) | 6 | The short section, cut to 176.9 mm |
 | PLA filament | about 0.9 kg for the legs, wedges and end covers; more for covers, trays and drawers | |
 | 10 mm stick-on rubber feet | 2 per leg, 4 per laptop mount, 2 per laptop bracket | Stops sliding |
-| M6 hex bolts | two 40 mm, one 35 mm, one 20 mm | Laptop mount and its desk hook |
-| M6 nuts and washers | 4 nuts, 3 washers | Laptop mount |
-| 3 x 16 mm countersunk screws | 4 | Laptop platform to its head |
-| Glue | a few drops | Laptop front lips |
+| M6 hex bolts | two 45 mm, one 35 mm | Laptop mount and its desk hook |
+| M6 x 16 button-head screw and M6 lock nut | 1 each | Laptop mount turntable |
+| M6 nuts | 3 | Laptop mount and its desk hook |
 | M6 x 30 hex bolts and nuts | 2 each | Leg-clamped brackets only |
 | 20 mm soft pads, and 2 mm cork or foam strips 10 mm wide | 4 pads and 2 strips per speaker stand | Speaker stand |
 | M6 x 40 thumb screw and M6 nut | 1 each | Desk clamp only |

@@ -2,10 +2,10 @@ partdown 3
 part "Speaker stand" {
   material "PLA"
   color "#c9a06a"
-  made by print(walls: 2, infill: 10)
+  made by print(walls: 3, infill: 12)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: one piece per speaker. A closed deck on a honeycomb core carries the speaker over its whole base, and hexagon windows show the core. It tips the speaker back so the tweeter points at the ears; soft pads above and strips below keep its hum out of the shelf or desk.
+  // why: one piece per speaker. A chunky frame stands straight under the speaker's edges, with a solid pillar under each pad and two thick diagonals tying the corners, all the way down to the shelf. Deep diamond windows show the thickness. It tips the speaker back so the tweeter points at the ears; pads above and strips below keep its hum out of the shelf or desk.
   param tilt: angle = 10 deg in 6..12 deg "Tilt back"
   param wide: length = 150 mm in 144..170 mm "Width"
   // why: the active MR4's depth. Its front sits level with the stand's front, so the stand top doesn't bounce sound, and the lip catches its back. The passive one, 184 mm, can be printed for with 184.
@@ -19,48 +19,56 @@ part "Speaker stand" {
   // The top slopes down toward the back.
   let top = formula(y, is: back_h + (deep / 2 - y) * k)
   let lip_y = deep / 2 - lip_t
-  let mid_x = 32 mm
+  let rim = 14 mm
+  let brace = 10 mm
+  let px = 57 mm
+  let near = f + 23 mm
+  let far = deep / 2 - 29 mm
 
-  // why: a honeycomb of upright cells fills the whole stand, so the deck under the speaker is carried everywhere, not just at its edges. It prints standing with no supports.
-  let cell = 30 mm
-  let rib = 1.2 mm
-  let wall = 1.6 mm
   sketch plan on xy { footprint = rect(wide, deep, corner: 16 mm) }
   body = extrude(plan, 100 mm)
-  sketch core_plan on xy { cells = repeat(ngon(6, across: cell), at: spread(rect(wide + 40 mm, deep + 40 mm), step: cell + rib, stagger: true)) }
-  core = cut(core_plan, depth: 210 mm, both: true)
-  sketch ring_plan on xy { outline = rect(wide, deep, corner: 16 mm) - rect(wide - 2 * wall, deep - 2 * wall, corner: 16 mm - wall) }
-  ring = extrude(ring_plan, 100 mm)
+  // The openings between the frame, the diagonals and the pillars, straight through from top to bottom, so it prints with no supports.
+  let ix = wide / 2 - rim
+  let iy = deep / 2 - rim
+  let slant = brace * 0.8
+  sketch gap_plan on xy {
+    front = polygon([[-ix + 2 * slant + 8 mm, -iy], [ix - 2 * slant - 8 mm, -iy], [0, -slant - 4 mm]], corner: 4 mm)
+    back = polygon([[-ix + 2 * slant + 8 mm, iy], [ix - 2 * slant - 8 mm, iy], [0, slant + 4 mm]], corner: 4 mm)
+    right = polygon([[ix, -iy + 3 * slant], [ix, iy - 3 * slant], [slant + 2 mm, 0]], corner: 4 mm)
+    left = polygon([[-ix, -iy + 3 * slant], [-ix, iy - 3 * slant], [-slant - 2 mm, 0]], corner: 4 mm)
+    pillars = repeat(circle(d: 32 mm), at: [[-px, near], [px, near], [-px, far], [px, far]])
+    outline = (front + back + right + left) - pillars
+  }
+  gaps = cut(gap_plan, depth: 210 mm, both: true)
   sketch above_view on yz { outline = polygon([[f - 5 mm, top(f - 5 mm)], [-f + 5 mm, top(-f + 5 mm)], [-f + 5 mm, 130 mm], [f - 5 mm, 130 mm]]) }
   trim = cut(above_view, depth: 200 mm, both: true)
-  // A closed, sloped deck over the cells.
-  let deck_t = 2 mm
-  sketch deck_view on yz { outline = polygon([[f, top(f) - deck_t], [-f, top(-f) - deck_t], [-f, top(-f)], [f, top(f)]]) }
-  deck = extrude(deck_view, wide, both: true)
-  corners = cut(plan, outside: true)
-  // Floors under the soft strips.
-  sketch rail_plan on xy { rails = repeat(rect(12 mm, deep - 2 mm, corner: 3 mm), at: [[-mid_x, 0], [mid_x, 0]]) }
-  rails = extrude(rail_plan, 2 mm)
 
-  // why: hexagon windows graded to the slope show the honeycomb behind them; their points are up and down so they print unaided.
-  let win = 11 mm
-  sketch side_cells on yz(wide / 2 - 2 mm) { windows = repeat(turn(ngon(6, across: win), 90 deg), at: spread(polygon([[f + 12 mm, 4 mm], [-f - 12 mm, 4 mm], [-f - 12 mm, top(-f - 12 mm) - 5 mm], [f + 12 mm, top(f + 12 mm) - 5 mm]]), step: win + 3 mm, margin: win / 2 + 1 mm, stagger: true)) }
-  side_openings = cut(side_cells, depth: 5 mm, both: true)
+  // why: diamonds with steep sides print unaided. They grow with the height of the side.
+  sketch side_view on yz(wide / 2 - rim / 2) {
+    d1 = polygon([[-50 mm, 5 mm], [-39 mm, 19 mm], [-50 mm, 33 mm], [-61 mm, 19 mm]], corner: 2 mm)
+    d2 = polygon([[-21 mm, 5 mm], [-12 mm, 16.5 mm], [-21 mm, 28 mm], [-30 mm, 16.5 mm]], corner: 2 mm)
+    d3 = polygon([[5 mm, 5 mm], [12 mm, 14 mm], [5 mm, 23 mm], [-2 mm, 14 mm]], corner: 1.5 mm)
+    d4 = polygon([[28 mm, 5 mm], [33 mm, 11.5 mm], [28 mm, 18 mm], [23 mm, 11.5 mm]], corner: 1 mm)
+    outline = d1 + d2 + d3 + d4
+  }
+  side_openings = cut(side_view, depth: rim + 2 mm, both: true)
   other_openings = mirror(side_openings, across: yz)
-  sketch front_cells on xz(-f - 3 mm) { windows = repeat(turn(ngon(6, across: win), 90 deg), at: spread(rect(wide - 36 mm, top(f) - 8 mm, center: [0, (top(f) - 4 mm) / 2]), step: win + 3 mm, margin: win / 2 + 1 mm, stagger: true)) }
-  front_openings = cut(front_cells, depth: 8 mm, both: true)
+  sketch front_view on xz(-f - rim / 2) {
+    middle = polygon([[0, 6 mm], [13 mm, 23 mm], [0, 40 mm], [-13 mm, 23 mm]], corner: 2 mm)
+    right = polygon([[27 mm, 6 mm], [38 mm, 21 mm], [27 mm, 36 mm], [16 mm, 21 mm]], corner: 2 mm)
+    left = polygon([[-27 mm, 6 mm], [-16 mm, 21 mm], [-27 mm, 36 mm], [-38 mm, 21 mm]], corner: 2 mm)
+    outline = middle + right + left
+  }
+  front_openings = cut(front_view, depth: rim + 2 mm, both: true)
 
-  // A low lip behind the speaker, over the two deck strips only, so nothing has to bridge the open middle.
+  // A low lip behind the speaker.
   sketch lip_view on yz { outline = polygon([[lip_y, top(lip_y) - 1 mm], [-f, top(-f) - 1 mm], [-f, top(-f) + lip_h], [lip_y, top(lip_y) + lip_h]], corner: [0, 0, 2.5 mm, 2.5 mm]) }
-  lip = extrude(lip_view, 24 mm, from: mid_x + 1 mm)
+  lip = extrude(lip_view, 24 mm, from: 28 mm)
   other_lip = mirror(lip, across: yz)
-  // Seats for four 20 mm stick-on silicone or sorbothane pads, which the speaker sits on.
-  let pad_x = 52 mm
-  let pad_near = f + 48 mm
-  let pad_far = f + 150 mm
-  pad_seats = hole(deck.side(edge[2]), at: [[-pad_x, pad_near, top(pad_near)], [pad_x, pad_near, top(pad_near)], [-pad_x, pad_far, top(pad_far)], [pad_x, pad_far, top(pad_far)]], d: 21 mm, depth: 0.8 mm)
-  // Seats for two strips of 2 mm cork or foam, under the floors. Running front to back, they bridge the dowels however the stand is turned.
-  sketch strip_plan on body.bottom { strips = repeat(rect(10 mm, deep - 30 mm, corner: 3 mm), at: [[-mid_x, 0], [mid_x, 0]]) }
+  // Seats for four 20 mm stick-on silicone or sorbothane pads, on the pillars.
+  pad_seats = hole(trim.wall(outline.edge[0]), at: [[-px, near, top(near)], [px, near, top(near)], [-px, far, top(far)], [px, far, top(far)]], d: 21 mm, depth: 0.8 mm)
+  // Seats for two strips of 2 mm cork or foam under the side members. Running front to back, they bridge the dowels.
+  sketch strip_plan on body.bottom { strips = repeat(rect(9 mm, deep - 46 mm, corner: 3 mm), at: [[-ix - 7 mm, 0], [ix + 7 mm, 0]]) }
   strip_seats = cut(strip_plan, depth: 1 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

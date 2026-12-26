@@ -1,56 +1,46 @@
 partdown 3
-part "Laptop stand platform" {
+part "Laptop mount, turning platform" {
   material "PLA"
   color "#7d9c86"
-  made by print(walls: 3, infill: 25)
+  made by print(walls: 3, infill: 12)
   or made by print(process: "SLS"), material "PA12"
 
+  // An open X that lies flat on the slide plate and turns on one screw in its middle. No head under it, so the laptop sits low and flat and the arms overhang the plate only a little.
   param wide: length = 190 mm in 180..240 mm "Between the pads"
-  param thick: length = 4.8 mm in 3.2..6 mm "Arm thickness"
-  // why: with 3 mm rubber feet, about 6 mm of it catches the laptop. That is lower than a slim laptop's lower half, so the lid and the hands stay clear.
-  param lip: length = 8 mm in 6..14 mm "Front lip"
-  use head = part("laptop_head.part")
+  param thick: length = 12 mm in 8..14 mm "Arm thickness"
   let t = thick
-  // y runs up the slope, 0 over the turning point. The laptop's front edge lies here.
-  let front = -104 mm
+  // why: each arm is wide where it leaves the middle, where it is bent hardest, and narrow at the pad.
+  let root = 20 mm
+  let tip_w = 9 mm
   let tip = wide / 2
-  let near = front - 4 mm
+  let near = -96 mm
   let far = 90 mm
-  let arm_w = 16 mm
-  let wall_x = head.wall_x
-  let lip_long = 28 mm
-  let screw_near = head.screw_front
-  let screw_far = head.screw_back
+  let turntable = 112 mm
 
-  // why: an X of four arms under the laptop's corners, like the video's brace. The laptop itself is stiff, so it needs holding only at its corners, and its vents stay open.
+  // why: the middle is wide, so it rests on the plate well out toward the laptop's feet. The windows save plastic and let air under the laptop.
   sketch plan on xy {
-    one = slot(from: [-tip, near + 2 mm], to: [tip, far], width: arm_w)
-    two = slot(from: [tip, near + 2 mm], to: [-tip, far], width: arm_w)
-    strip = rect(14 mm, 80 mm, center: [wall_x, 0], corner: 5 mm)
-    pad = rect(32 mm, 14 mm, center: [tip, near + 3 mm], corner: 4 mm)
-    keys = rect(12.3 mm, 4.8 mm, center: [tip, near + 2 mm])
-    outline = one + two + strip + mirror(strip, across: y) + pad + mirror(pad, across: y) - keys - mirror(keys, across: y)
+    back = polygon([[-root * 0.7, -3 mm + root * 0.72], [tip - tip_w * 0.7, far + tip_w * 0.72], [tip + tip_w * 0.7, far - tip_w * 0.72], [root * 0.7, -3 mm - root * 0.72]])
+    fore = polygon([[root * 0.7, -3 mm + root * 0.72], [tip + tip_w * 0.7, near + tip_w * 0.72], [tip - tip_w * 0.7, near - tip_w * 0.72], [-root * 0.7, -3 mm - root * 0.72]])
+    // why: gussets ease each arm into the middle, where a sharp corner would crack.
+    g1 = polygon([[12.7 mm, 48.4 mm], [49.4 mm, 63.7 mm], [68 mm, 44.7 mm], [51.7 mm, 8.4 mm]])
+    g2 = polygon([[12.7 mm, -54.4 mm], [49.4 mm, -69.7 mm], [68 mm, -50.7 mm], [51.7 mm, -14.4 mm]])
+    ends = repeat(circle(r: tip_w), at: [[tip, near], [tip, far]])
+    hub = circle(d: turntable)
+    north = polygon([[0, 15 mm], [28 mm, 43 mm], [-28 mm, 43 mm]], corner: 5 mm)
+    south = polygon([[0, -15 mm], [28 mm, -43 mm], [-28 mm, -43 mm]], corner: 5 mm)
+    east = polygon([[15 mm, 0], [43 mm, 28 mm], [43 mm, -28 mm]], corner: 5 mm)
+    west = polygon([[-15 mm, 0], [-43 mm, 28 mm], [-43 mm, -28 mm]], corner: 5 mm)
+    outline = (back + mirror(back, across: y) + fore + mirror(fore, across: y) + ends + mirror(ends, across: y) + g1 + mirror(g1, across: y) + g2 + mirror(g2, across: y) + hub) - north - south - east - west
   }
   platform = extrude(plan, t)
-  // why: a rib under each whole arm carries the hands' push from the tips to the walls, which are notched to let it through.
-  let rib_t = 4.3 mm
-  let rib_d = 13.2 mm
-  sketch rib_plan on xy {
-    a = slot(from: [-tip + 14 mm, near + 22 mm], to: [tip - 1 mm, far - 1 mm], width: rib_t)
-    b = slot(from: [tip - 14 mm, near + 22 mm], to: [-tip + 1 mm, far - 1 mm], width: rib_t)
-    outline = a + b
-  }
-  ribs = extrude(rib_plan, rib_d, down: true)
-  // Countersunk holes for four 3 x 16 mm screws up into the head's walls.
-  screw_holes = hole(platform.top, at: mirrored([[wall_x, -screw_near], [wall_x, screw_far]], across: y), d: 3.4 mm, countersink_d: 6.5 mm)
-  // Seats for four 10 mm stick-on rubber feet, so the laptop doesn't slide.
-  foot_seats = hole(platform.top, at: mirrored([[tip - 14 mm, near + 14 mm], [tip - 4 mm, far - 3 mm]], across: y), d: 10.4 mm, depth: 0.8 mm)
+  // A screw head sits sunk below the top and sets how stiffly it turns.
+  pivot_hole = hole(platform.top, at: [0, 0], d: 6.6 mm)
+  pivot_recess = hole(platform.top, at: [0, 0], d: 11.5 mm, depth: 5 mm)
+  foot_seats = hole(platform.top, at: [[tip, near], [-tip, near], [tip, far], [-tip, far]], d: 10.4 mm, depth: 0.8 mm)
 
   frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // The laptop lies on the rubber feet, 2.2 mm up.
-  frame rest = place(origin: [0, front, t + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame lip_right = place(origin: [tip, near, t], z: [0, 0, 1], x: [1, 0, 0])
-  frame lip_left = place(origin: [-tip, near, t], z: [0, 0, 1], x: [1, 0, 0])
-  // why: top face down, the ribs print upward with no supports.
-  frame print_bed = place(platform.top, at: [0, 0])
+  // Where the laptop's front edge rests, on pads.
+  frame rest = place(origin: [0, -104 mm, t + 2.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_seat = place(origin: [0, 0, t - 5 mm], z: [0, 0, -1], x: [0, 1, 0])
+  frame print_bed = place(platform.bottom, at: [0, 0])
 }

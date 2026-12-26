@@ -1,7 +1,7 @@
 {
  "title": "Speaker, for months",
  "format": "5.159",
- "target": 2,
+ "target": 4,
  "maxDeflection": "1 mm",
  "body": "speaker_stand",
  "inputs": [
@@ -11,9 +11,9 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1ln7e4g2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,1 425dx,1,0 547oh,4,0 5u6no,21,1 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,6,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,0 ky4gm,5,1 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,1 oo4rb,1,0 pb0ry,2,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t5023,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;3iv3f:contact=-75,75,-75,75 -102.1,102.1,-102.1,102.1 0,52,0,0;5u6no:contact=-75,75,75,75 -102.1,102.1,-102.1,102.1 0,52,0,0;ky4gm:contact=-75,75,-75,-75 -102.1,102.1,-102.1,102.1 0,52,0,0;ojlhd:contact=-75,75,-70,70 -102.1,102.1,-101.7,102.1 0,52,19.9,52;speaker.mass @ speaker.mass:g1:2500 @ speaker.mass=2500;speaker_stand.tilt @ speaker_stand.tilt:deg1:10 @ speaker_stand.tilt=10;speaker_stand.speaker_deep @ speaker_stand.speaker_deep:mm1:197.5 @ speaker_stand.speaker_deep=197.5;ojlhd:layout=45000,0,0,15.3,149.3,150,204.3,52;making=iyvxux;weighed=1is0y0c,qhhciq;#=otzfw8",
+  "loads": "source=dbwh0jm2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,1 425dx,1,0 547oh,4,0 5u6no,21,1 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,0 ky4gm,5,1 l3guv,1,0 l9e6n,4,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,1 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;3iv3f:contact=-75,75,-75,75 -102.1,102.1,-102.1,102.1 0,52,0,0;5u6no:contact=-75,75,75,75 -102.1,102.1,-102.1,102.1 0,52,0,0;ky4gm:contact=-75,75,-75,-75 -102.1,102.1,-102.1,102.1 0,52,0,0;ojlhd:contact=-75,75,-70,70 -102.1,102.1,-101.7,102.1 0,52,19.9,52;speaker.mass @ speaker.mass:g1:2500 @ speaker.mass=2500;speaker_stand.tilt @ speaker_stand.tilt:deg1:10 @ speaker_stand.tilt=10;speaker_stand.speaker_deep @ speaker_stand.speaker_deep:mm1:197.5 @ speaker_stand.speaker_deep=197.5;ojlhd:layout=45000,0,0,15.3,149.3,150,204.3,52;making=iyvxux;weighed=1is0y0c,qhhciq;#=c1t2ol",
   "strength": "formed=",
-  "answer": "source=d1ln7e4g2166136261;axis=z;solid=1985517175;strength=1535214227;up=[0,0,1];asked=1684115166;seconds=53"
+  "answer": "source=dbwh0jm2166136261;axis=z;solid=1280998884;strength=1390191224;up=[0,0,1];asked=942336116;seconds=61"
  },
  "partBox": [
   [-75,-102.13,0],
@@ -26,14 +26,14 @@
   {
    "name": "Left strip",
    "faces": [
-    "strip_seats flat [0,0,-1] from [-37,-87.13,1] to [-27,87.13,1] 0t7z-m3x4-100-excd-@41a8"
+    "strip_seats flat [0,0,-1] from [-72.5,-79.13,1] to [-63.5,79.13,1] 0t7z-m3x4-99-0b6z-@41a8"
    ],
    "rests": true
   },
   {
    "name": "Right strip",
    "faces": [
-    "strip_seats flat [0,0,-1] from [27,-87.13,1] to [37,87.13,1] 0t7z-s0yb-100-aa8k-@41a8"
+    "strip_seats flat [0,0,-1] from [63.5,-79.13,1] to [72.5,79.13,1] 0t7z-s0yb-99-p8yc-@41a8"
    ],
    "rests": true
   }
@@ -42,10 +42,10 @@
   {
    "name": "Speaker",
    "faces": [
-    "pad_seats flat [0,0.17,0.98] from [-62.5,-64.6,40.94] to [-41.5,-43.92,44.59] 0t7z-c520-80-b87k-yq4r-@44s3",
-    "pad_seats flat [0,0.17,0.98] from [41.5,-64.6,40.94] to [62.5,-43.92,44.59] 0t7z-nsam-80-ml5v-4g8o-@hpna",
-    "pad_seats flat [0,0.17,0.98] from [-62.5,37.4,22.95] to [-41.5,58.08,26.6] 0t7z-bkrc-80-4g8o-ml5v-@gj7l",
-    "pad_seats flat [0,0.17,0.98] from [41.5,37.4,22.95] to [62.5,58.08,26.6] 0t7z-seke-80-yq4r-b87k-@jhac"
+    "pad_seats flat [0,0.17,0.98] from [-67.5,-89.6,45.35] to [-46.5,-68.92,48.99] 0t7z-c520-80-zddd-942d-@44s3",
+    "pad_seats flat [0,0.17,0.98] from [46.5,-89.6,45.35] to [67.5,-68.92,48.99] 0t7z-nsam-80-6wgu-l574-@hpna",
+    "pad_seats flat [0,0.17,0.98] from [-67.5,62.65,18.5] to [-46.5,83.33,22.15] 0t7z-bkrc-80-l574-6wgu-@gj7l",
+    "pad_seats flat [0,0.17,0.98] from [46.5,62.65,18.5] to [67.5,83.33,22.15] 0t7z-seke-80-942d-zddd-@jhac"
    ],
    "force": [0,0,"-24.52 N"],
    "supports": false
