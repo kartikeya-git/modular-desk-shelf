@@ -5,19 +5,21 @@ part "Laptop bracket, leg clamp" {
   made by print(walls: 4, infill: 30)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: the second way the user asked for, alongside the hanging brackets: it grips a leg instead of the dowels. Two hooked tabs ride in the leg's tray slots and carry the weight, and a screw clamps a jaw round the leg's front edge. Make one for each leg, the second mirrored.
+  // why: the second way the user asked for, alongside the hanging brackets: it grips a leg instead of the dowels. Two posts stand on the desk right under the laptop and carry its weight. Two hooked tabs ride in the leg's tray slots to locate it, and a screw clamps a jaw round the leg's front edge. Make one for each leg, the second mirrored.
   use leg = part("end_leg.part")
   param laptop_wide: length = 340.4 mm in 290..370 mm "Laptop width"
   param bay: length = 425.2 mm in 250..440 mm "Between the legs"
   param long: length = 180 mm in 120..200 mm "Length, front to back"
+  // The lower tray slot the tabs take. It sets how long the posts are.
+  param rung: count = 4 in 2..4 "Lower tray slot"
   // From the leg's face to the laptop's side.
   let gap = (bay - laptop_wide) / 2 - 1.5 mm
   let t = 7 mm
-  let floor_t = 6.8 mm
+  let floor_t = 4.4 mm
   let under = 12 mm
   let tall = 2 * leg.step + 6.6 mm
   let front = -leg.width / 2 - 0.4 mm
-  let jaw = 17 mm
+  let jaw = 19 mm
   // Outer face of the jaw, clear of an end cover.
   let out_in = leg.thick + 4.5 mm
   let out_far = out_in + 13 mm
@@ -26,15 +28,30 @@ part "Laptop bracket, leg clamp" {
   let screw_y = front + 8 mm
   let screw_z = 12 mm
 
+  // Height of that slot's floor above the desk, and the posts' depth below the ledge.
+  let up = leg.first_rung + rung * leg.step
+  let drop = up - floor_t
+  // why: the posts reach just past the legs' feet, so they take the weight before the slots do.
+  let press = 0.3 mm
+  let sole_z = -up - press
   // x = 0 is the leg's inner face, y = 0 the middle of the leg, and z = 0 the floor of the lower tray slot it uses.
-  sketch end_view on xz(-(front + long)) { outline = polygon([[-0.6 mm, -floor_t], [-0.6 mm, tall], [-t - 0.6 mm, tall], [-t - 0.6 mm, 0], [-gap - under, 0], [-gap - under, -floor_t]], corner: [1 mm, 2 mm, 3 mm, 4 mm, 2 mm, 2 mm]) }
-  bracket = extrude(end_view, long + 0.4 mm)
-  // why: two heels below the floor press on the leg's face lower down, so the hooks pull far less on the thin ledges in the leg's slots. Each starts on a slope, so it prints without support.
-  let heel = 18 mm
-  let heel_long = 24 mm
-  let back_heel = front + long - 46 mm
-  sketch heel_side on yz(-t - 0.6 mm) { outline = polygon([[front + 6 mm, -floor_t + 0.5 mm], [front + 6.5 mm + heel, -floor_t - heel], [front + 6 mm + heel + heel_long, -floor_t - heel], [front + 6 mm + heel + heel_long, -floor_t + 0.5 mm]]) + polygon([[back_heel - heel - 0.5 mm, -floor_t + 0.5 mm], [back_heel, -floor_t - heel], [back_heel + heel_long, -floor_t - heel], [back_heel + heel_long, -floor_t + 0.5 mm]]) }
-  heels = extrude(heel_side, t)
+  sketch end_view on xz(-(front + long)) { outline = polygon([[-0.6 mm, -floor_t], [-0.6 mm, tall], [-t - 0.6 mm, tall], [-t - 0.6 mm, 0], [-gap - under, 0], [-gap - under, -floor_t]], corner: [1 mm, 2 mm, 3 mm, 1.5 mm, 1.5 mm, 1.5 mm]) }
+  // why: the ledge starts as far forward as the jaw, which is on the printer's bed, so nothing hangs in the air as it prints.
+  bracket = extrude(end_view, long + jaw)
+  // why: the weight goes straight down into the desk, so it doesn't matter how the tabs happen to touch the leg's slots. Each post slopes out of the ledge at 45 degrees, so it prints without support.
+  let post_x = -gap - 6 mm
+  let web = 6 mm
+  let bed = front - jaw
+  let rear_at = front + long - 30 mm
+  // why: a rib joins the posts, so the thin ledge can't split between them.
+  let rib = 17 mm
+  sketch post_side on yz(post_x - web / 2) { outline = polygon([[bed, -floor_t + 0.5 mm], [bed + drop, sole_z], [front + 43 mm, sole_z], [front + 43 mm, -floor_t + 0.5 mm]]) + polygon([[rear_at - 7 mm - drop, -floor_t + 0.5 mm], [rear_at - 7 mm, sole_z], [rear_at + 7 mm, sole_z], [rear_at + 7 mm, -floor_t + 0.5 mm]]) + rect(rear_at - front - 36 mm, rib - 0.5 mm, center: [(rear_at + front + 36 mm) / 2, -floor_t - rib / 2 + 0.25 mm]) + rect(rear_at - front - 36 mm, 1 mm, center: [(rear_at + front + 36 mm) / 2, -floor_t]) }
+  posts = extrude(post_side, web)
+  // Wider soles, with a seat each for the same 10 mm rubber foot as the legs, so both stand level.
+  sketch sole_plan on xy(sole_z) { outline = repeat(rect(13 mm, 14 mm, center: [post_x, 0], corner: 2 mm), at: [[0, front + 36 mm], [0, rear_at]]) }
+  soles = extrude(sole_plan, 3.5 mm)
+  sketch desk_plan on xy(sole_z + 1.2 mm) { seats = repeat(circle(d: 10.4 mm), at: [[post_x, front + 36 mm], [post_x, rear_at]]) }
+  desk_seats = cut(desk_plan, depth: 1.2 mm)
   // why: the tabs start short of the front. Joined to the C, their tips would be where it cracks.
   sketch tab_view on xz(-(front + long)) { outline = repeat(polygon([[-2 mm, 0], [2.3 mm, 0], [3 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, 0.1 mm - leg.hook], [leg.slot_d - 0.6 mm, leg.slot_h - 0.3 mm], [-2 mm, leg.slot_h - 0.3 mm]]), at: [[0, 0], [0, 2 * leg.step]]) }
   tabs = extrude(tab_view, long - 10 mm)
@@ -46,7 +63,7 @@ part "Laptop bracket, leg clamp" {
   screw_hole = cut(screw_plan, depth: out_far - out_in + 2 mm)
   sketch nut_plan on yz(out_in + 5.4 mm) { nut = ngon(6, across: 10.3 mm, center: [screw_y, screw_z]) }
   nut_trap = cut(nut_plan, depth: 6 mm)
-  // A low fence keeps the laptop from drifting sideways, and two rubber feet keep it from sliding out.
+  // A low fence keeps the laptop from drifting sideways, and two rubber feet keep it from sliding out. The feet sit right over the posts.
   sketch fence_plan on xz(-(front + long - 12 mm)) { fence = polygon([[-gap, -1 mm], [-gap, 4 mm], [-gap + 1 mm, 5 mm], [-gap + 3 mm, 5 mm], [-gap + 3 mm, -1 mm]]) }
   fence = extrude(fence_plan, long - 26 mm)
   sketch seat_plan on xy { seats = repeat(circle(d: 10.4 mm), at: [[-gap - 6 mm, front + 36 mm], [-gap - 6 mm, front + long - 30 mm]]) }

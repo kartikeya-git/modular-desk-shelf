@@ -55,7 +55,7 @@ A first version of each is already in [`design/`](../design), hidden from the 3D
 - A shove on a raised end leg, one of the lower strength results.
 - Tipping of a loaded shelf, by an open drawer or the laptop mount. The mount relies on its desk hook.
 - How well the laptop mount's screw clamp grips the dowels, so it doesn't creep or slip.
-- The leg slots, when the leg-clamped bracket's tabs touch at only two spots (1.32 to 1.57).
+- The leg-clamped bracket's posts on a desk that isn't flat, and slot heights 2 and 3.
 - Room behind the desk for the laptop mount's desk hook: measure yours.
 - How much the laptop mount's platform and desk hook sag and creep with a laptop left on it.
 - Whether the knobs are comfortable to use, and whether the speaker clips hold.

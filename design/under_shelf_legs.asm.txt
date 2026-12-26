@@ -4,14 +4,14 @@ assembly "Laptop under the shelf, leg clamps" {
   param laptop_wide: length = 340.4 mm in 290..370 mm "Laptop width"
   param laptop_deep: length = 237.6 mm in 200..260 mm "Laptop depth"
   param laptop_thick: length = 11.5 mm in 11..19 mm "Laptop thickness"
-  // why: its tabs take this slot and the one two above, so the highest choice is 4. Below 2, the brackets' heels would meet the desk.
+  // why: its tabs take this slot and the one two above, so the highest choice is 4. The brackets' posts are cut to suit: print them for the slot you choose.
   param rung: count = 4 in 2..4 "Lower tray slot the brackets use"
   use left = part("end_leg.part")
   use right = part("end_leg.part", mirror: yz)
   use dowels = part("dowel.part", copies: 6)
   use wedges = part("dowel_wedge.part", copies: 6)
-  use near_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide, mirror: yz)
-  use far_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide)
+  use near_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide, rung: rung, mirror: yz)
+  use far_bracket = part("laptop_leg_clamp.part", laptop_wide: laptop_wide, rung: rung)
   use knobs = part("laptop_knob.part", copies: 2)
   use bolts = part("hex_bolt.part", thread_d: 6 mm, length: 30 mm, head_af: 10 mm, head_h: 4 mm, copies: 2)
   use laptop = part("laptop_closed.part", wide: laptop_wide, deep: laptop_deep, thick: laptop_thick)

@@ -26,16 +26,14 @@ The joiner wedges and middle-leg wedges changed shape too. Estimates for the leg
 - **Laptop mount (54):** an open X platform turning on a sliding plate with a 10 degree wedge ring, screw clamps round the dowels and a thin desk hook. About 230 g of PLA, 100 mm of travel.
   - **Factors:** platform 2.68 resting, 6.31 with hands on it; slide plate 2.18 slid out; desk hook 2.23; knobs 2.31.
 - **Speaker stand (35):** a thick frame (227 g) turning on a clipped-in base (46 g), tipped back 10 degrees. Factor 5.9, against its target of 4. About 7 N at the top, front to back, tips it (rough hand calculation).
-- **Under-shelf, leg clamped (55):** hooks into the tray slots, with a screw to hold it on. With 2 kg on one bracket:
+- **Under-shelf, leg clamped (55):** clamped to the legs with a screw, and standing on the desk on two posts under the laptop's feet, so the leg slots only locate it. Estimates, with 2 kg on one bracket:
 
 | Case | 340 mm laptop | 311 mm laptop |
 |---|---|---|
-| Bracket, for months | 3.36 | 2.16 |
-| Screw done up hard | 2.07 | 2.04 |
-| Leg slots, tabs bearing along their length | 7.1 | 6.4 |
-| Leg slots, tabs bearing at two spots only | **1.57** | **1.32** |
+| All 2 kg on one spot mid-ledge, 10 years | 2.21 | 2.2 |
+| Screw done up hard | 2.01 | 2.09 |
 
-  The figures in bold fall short of 2, and an even harsher single-spot case gives 0.83 at 340 mm. Much more plastic only reached about 1.45. These bracket runs were made on a copy and are not saved in `design/`. Tighten the screws until snug, not hard.
+  With the laptop on both its feet, the 311 mm bracket gives 3.98. The posts have to touch the desk: if one misses, the slots take the weight again, and without the old heels that is weaker than the earlier 1.32 to 1.57. The mid-ledge case is saved in `design/`; only slot height 4 was tested.
 - **Left out of the 30 saved tests, run on a copy:** a monitor on the cover 5.32, leaning on the end of the cover 2.22, a leg stopping the drawer 4.14, lifting the shelf by its riser pegs 2.17.
 - **No test:** the middle riser, tray post, wall bar, wedges, speaker base, Gridfinity top, the small holders and cable clips. Their loads are light, or they are mainly squeezed or lie flat.
 - **Charger dock (56):** set aside. The square tray was drawn without seeing the charger and doesn't fit it.

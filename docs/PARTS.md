@@ -107,12 +107,12 @@ Weights are PLA per piece, plus any supports.
 | Part | File | Walls | Infill | About |
 |---|---|---|---|---|
 | Hanging bracket (two, with four twist keys; prints standing on one end) | `laptop_hanger` | 3 | 20% | 31 g each |
-| Leg-clamped bracket (two, one mirrored, with two knobs) | `laptop_leg_clamp` | 4 | 30% | about 123 g each |
+| Leg-clamped bracket (two, one mirrored, with two knobs) | `laptop_leg_clamp` | 4 | 30% | 129 g each (134 g for 311 mm) |
 
 ![Leg-clamped brackets](../pictures/laptop_leg_brackets.png)
 
 - **Hanging brackets** slide along the dowels to fit either laptop.
-- **Leg brackets** hook into the legs' tray slots, which carry the weight, and a screw holds each one on. They are drawn for a 340 mm laptop: set `laptop_wide` to 311 mm before printing for the smaller one, and read the strength note in [`COMPONENT_PLAN.md`](../COMPONENT_PLAN.md). They use tray slots 2 to 4.
+- **Leg brackets** clamp to the legs and each stand on the desk on two posts, which carry the laptop's weight. The posts stand about 47 mm (340 mm laptop) or 62 mm (311 mm laptop) in from the leg. **Both posts of each bracket must touch the desk:** put a thin pad under one that doesn't, or the leg slots take the weight and may not hold. Set `laptop_wide` and `rung`, the slot height (4 as drawn), before printing. Only height 4 was checked.
 - Both need an 18 in section with no drawer, tray, hanging wall or back plate in it.
 
 - `laptop`, `laptop_closed` and `speaker` are stand-ins for the picture. Don't print them.

@@ -11,14 +11,14 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=dt8ios02166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,1 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,1,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,1 ky4gm,5,0 l3guv,1,0 l9e6n,8,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mipft,1,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,1 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;5u6no:contact=-52.9,36.5,0,19.1 -121.5,75.5,-104.1,75.5 -24.8,32,-24.8,32;ku08j:contact=-52.9,36.5,19.1,36.5 -121.5,75.5,-102.3,-90.8 -24.8,32,7,17;xecpt:contact=-52.9,36.5,-52.9,-42.4 -121.5,75.5,-118.8,75.5 -24.8,32,2.2,13.7;5u6no:material=PLA;under_shelf_legs.laptop_wide @ under_shelf_legs.laptop_wide:mm1:340.4 @ under_shelf_legs.laptop_wide=340.4;end_left.thick @ end_left.thick:mm1:19.05 @ end_left.thick=19.05;end_left.width @ end_left.width:mm1:208.28 @ end_left.width=208.28;5u6no:layout=505000,705.8,-1627.4,577.3,19.6,89.5,197,56.8;ci4er:layout=454000,666.2,-1638.3,595.7,44.5,89.5,197,56.8;huemh:layout=1920,993.3,-1448.6,-16.3,-5.8,89.5,197,56.8;ku08j:layout=2740,920.3,-1585.9,-17.6,17.5,89.5,197,56.8;lsa4e:layout=25800,594.7,-1690.9,494.8,54.5,89.5,197,56.8;xecpt:layout=162000,280.2,-492.6,0,17.2,89.5,197,56.8;bledh:layout=0,0,-425.2,0,0,89.5,197,56.8;#=1kbzmwk",
+  "loads": "source=dee0j0s2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,1 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,1,0 bqgc8,1,0 bvlgv,1,0 ci4er,86,0 cxreo,1,0 dxft2,1,0 egt3i,1,0 elg8i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,1 ky4gm,5,0 l3guv,1,0 l9e6n,8,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mipft,1,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,0 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,1 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,1 xk8k9,1,0 z36xo,4,0 zwee5,1,0 zydtg,1,0;5u6no:contact=-53.4,36.5,0,19.1 -123.5,75.5,-104.1,75.5 -45.1,32,-44.8,32;ku08j:contact=-53.4,36.5,19.1,36.5 -123.5,75.5,-102.3,-90.8 -45.1,32,7,17;s63ow:contact=-53.4,36.5,-53.4,36.5 -123.5,75.5,-123.5,75.5 -45.1,32,-45.1,-44.9;xecpt:contact=-53.4,36.5,-53.4,-42.4 -123.5,75.5,-118.8,75.5 -45.1,32,2.2,13.7;5u6no:material=PLA;under_shelf_legs.laptop_wide @ under_shelf_legs.laptop_wide:mm1:340.4 @ under_shelf_legs.laptop_wide=340.4;end_left.thick @ end_left.thick:mm1:19.05 @ end_left.thick=19.05;end_left.width @ end_left.width:mm1:208.28 @ end_left.width=208.28;5u6no:layout=505000,705.8,-1627.4,577.3,19.6,90,199,77.1;ci4er:layout=454000,666.2,-1638.3,595.7,44.5,90,199,77.1;huemh:layout=1920,993.3,-1448.6,-16.3,-5.8,90,199,77.1;ku08j:layout=2740,920.3,-1585.9,-17.6,17.5,90,199,77.1;lsa4e:layout=25800,594.7,-1690.9,494.8,54.5,90,199,77.1;xecpt:layout=162000,280.2,-492.6,0,17.2,90,199,77.1;bledh:layout=0,0,-425.2,0,0,90,199,77.1;#=uukj63",
   "touches": "0=1;0:5u6no=1;1=1;1:ku08j=1",
   "strength": "formed=",
-  "answer": "source=dt8ios02166136261;axis=z;solid=3396458347;strength=1269812650;up=[0,0,1];asked=1205909888;seconds=26",
-  "edges": "rni7tt=y -101.54~-70 -104.54~75.46 middle min0:-94.54 min1:-75.54,z -6~32 -24~32 near min2:20.4 min3:3.3|tabs flat [0,-1,0] from [-0.6,-94.54,19.7] to [3.4,-94.54,23.7] 0t7z-bt4j-86-0fm7-@pyxq|clamp convex [0,0,1] from [-1.6,-75.54,25] to [-0.6,-74.54,32] 0t7z-o1o7-135-78p2-c8ig-@6s2p|tabs flat [0,0,-1] from [-0.6,-94.54,20.4] to [2.3,75.46,20.4] 0t7z-w3rv-100-fkj7-jrpz-@jjvn|tabs flat [0,0,1] from [-0.6,-94.54,3.3] to [3.4,75.46,3.3] 0t7z-m3x4-100-t4jq-@ft28"
+  "answer": "source=dee0j0s2166136261;axis=z;solid=4145901065;strength=1269812650;up=[0,0,1];asked=3189722849;seconds=12",
+  "edges": "1dekgvd=y -101.54~-70 -101.54~75.46 middle min0:-94.54 min1:-75.54|tabs flat [0,-1,0] from [-0.6,-94.54,-0.7] to [3.4,-94.54,3.3] 0t7z-m3x4-86-93bg-@pyxq|clamp convex [0,0,1] from [-1.6,-75.54,25] to [-0.6,-74.54,32] 0t7z-ci6a-135-78p2-ccmy-@6s2p"
  },
  "partBox": [
-  [-52.9,-121.54,-24.8],
+  [-53.4,-123.54,-45.1],
   [36.55,75.46,32]
  ],
  "partUp": [0,0,1],
@@ -28,11 +28,10 @@
   {
    "name": "Leg face",
    "faces": [
-    "heels flat [1,0,0] from [-0.6,-101.54,-24.8] to [-0.6,75.46,32] 0t7z-bt4j-51-9dyf-@qsp0"
+    "clamp flat [1,0,0] from [-0.6,-101.54,-4.4] to [-0.6,75.46,32] 0t7z-o4ff-64-3q5b-@qsp0"
    ],
    "between": {
-    "y": ["-101.54 mm","-70 mm"],
-    "z": ["-6 mm","32 mm"]
+    "y": ["-101.54 mm","-70 mm"]
    }
   }
  ],
