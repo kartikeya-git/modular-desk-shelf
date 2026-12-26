@@ -6,38 +6,40 @@ The design notes: what each part does, the reasons behind it, and the strength r
 
 All estimates; nothing has been printed.
 
-**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. Of the 30 saved strength tests, 22 pass the target of 2 and 8 fail. None of the failing parts was changed. Factors elsewhere in this file were worked out before the update unless said otherwise.
+**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. The figures in this section were worked out with it. 29 of the 30 saved strength tests pass their targets; the full drawer meets its numbers only as a rough estimate. The tool was updated again while they ran, and they have not been rerun on the newer one. Factors elsewhere in this file are from before the first update.
 
-| Failing test | Before | Now |
-|---|---|---|
-| Hanging under-shelf bracket, 2 kg | 2.06 | 1.07 |
-| Dowel joiner, 20 kg shelf | 2.06 | 1.07 |
-| Wedges in an end leg | 2.31 | 1.19 |
-| Hanging wall, one side (rough) | 2.93 | 1.5 |
-| Wedges in the middle leg | 2.29 | 1.58 |
-| Full drawer, closed (rough) | 3.33 | 1.7 |
-| Lean on the cover over a low dowel | 2.21 | 1.99 |
-| 5 kg on a tray: it sags 2.42 mm of 2 mm allowed | 1.19 mm | 2.42 mm |
+Parts strengthened after the update (target 2):
 
-- **Laptop mount (54):** a flat open X platform that turns on a sliding plate, screw clamps round the dowels and a thin desk hook at the back. About 190 g of PLA. No head, no tilt, no legs to the desk.
-  - **Platform:** 2.6 (rough) with a 2 kg laptop resting 10 years 40 mm back of centre; 5.9 with 5 kg for an hour, mostly on the front.
-  - **Slide plate:** 3.14, slid fully out with the laptop 40 mm forward for 10 years.
-  - **Slide knob at 300 N:** 2.31. **Desk hook at 200 N:** 2.23.
-- **Speaker stand (35):** a thick frame with pillars under the pads and two diagonals, about 208 g, tipped back 10 degrees. 25.7 with the speaker on it for 10 years.
-- **Under-shelf, hanging (55):** one bracket carrying all 2 kg for months 2.06; one twist key holding all of it 5.41.
-- **Under-shelf, leg clamped (55):** hooks into the tray slots, with a screw to hold it on. Factors, with 2 kg on one bracket:
+| Part | Factor | Weight | Change |
+|---|---|---|---|
+| Hanging under-shelf bracket | 1.07 to 2.24 | 29 to 31 g | prints standing on one end, 20% infill |
+| Dowel joiner | 1.07 to 2.09 | 112 to 153 g | taller, deeper, wider |
+| End leg | 1.19 to 2.03 | 181 to 211 g | 5 walls, 22% infill, small hidden holes |
+| Middle leg | 1.58 to 2.01 | 262 to 297 g | 17 walls, 36% infill |
+| Hanging wall | 1.5 to 2.1 | 92 to 97 g | 3 walls, 5% infill |
+| Full drawer (rough) | 1.7 to 2.06 | 164 g | wider webs between the holes |
+| Top cover | 1.99 to 2.37 | 124 g | 2.1 mm skin |
+| Tray | 2.14 to 2.52, sag 2.42 to 1.93 mm | 94 to 97 g | 7.6 mm thick, 20% infill |
+
+The joiner wedges and middle-leg wedges changed shape too. Estimates for the legs and joiner swung by about 0.2 between similar settings, so margins near 2.0 are thin.
+
+- **Laptop mount (54):** an open X platform turning on a sliding plate with a 10 degree wedge ring, screw clamps round the dowels and a thin desk hook. About 230 g of PLA, 100 mm of travel.
+  - **Factors:** platform 2.68 resting, 6.31 with hands on it; slide plate 2.18 slid out; desk hook 2.23; knobs 2.31.
+- **Speaker stand (35):** a thick frame (227 g) turning on a clipped-in base (46 g), tipped back 10 degrees. Factor 5.9, against its target of 4. About 7 N at the top, front to back, tips it (rough hand calculation).
+- **Under-shelf, leg clamped (55):** hooks into the tray slots, with a screw to hold it on. With 2 kg on one bracket:
 
 | Case | 340 mm laptop | 311 mm laptop |
 |---|---|---|
-| Bracket, for months | 5.42 | 3.49 |
-| Screw done up hard | 2.09 | **1.96** |
-| Leg slots, load spread along the hooks | 8.5 | 8.1 |
-| Leg slots, load gathered at the laptop's two feet | 2.04 | **1.71** |
+| Bracket, for months | 3.36 | 2.16 |
+| Screw done up hard | 2.07 | 2.04 |
+| Leg slots, tabs bearing along their length | 7.1 | 6.4 |
+| Leg slots, tabs bearing at two spots only | **1.57** | **1.32** |
 
-  The figures in bold fall short of 2. The narrower laptop needs longer ledges, so the load pulls harder. It weighs about 1.6 kg, not 2, which puts the leg slots at about 2.1. Tighten the screws until snug, not hard. With the whole 2 kg on one point of a 340 mm bracket the slots gave 1.07. The leg slot tests and the 311 mm runs were made on a copy and are not saved in `design/`.
-- **Four earlier tests** were left out to stay within 30 saved ones: a monitor on the cover (9.93), leaning on the end of the cover (2.5), a leg stopping the drawer (4.24) and lifting the shelf by its riser pegs (2.46). Those parts have not changed.
+  The figures in bold fall short of 2, and an even harsher single-spot case gave 0.63 (before a bevel was added to the slot). Much more plastic only reached about 1.45. These bracket runs were made on a copy and are not saved in `design/`. Tighten the screws until snug, not hard.
+- **Left out of the 30 saved tests, run on a copy:** a monitor on the cover 5.32, leaning on the end of the cover 2.22, a leg stopping the drawer 4.14, lifting the shelf by its riser pegs 2.17.
+- **No test:** the middle riser, tray post, wall bar, wedges, speaker base, Gridfinity top, the small holders and cable clips. Their loads are light, or they are mainly squeezed or lie flat.
 - **Charger dock (56):** set aside. The square tray was drawn without seeing the charger and doesn't fit it.
-- **Drawer (6):** honeycomb sides, 164 g. Full and closed 3.3, open with 3 kg 3.1, yanked onto one stop 2.5.
+- **Drawer (6):** honeycomb sides, 164 g.
 
 ## Lightened parts (25 December 2026)
 

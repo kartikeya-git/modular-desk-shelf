@@ -5,7 +5,7 @@ part "Laptop mount, turning platform" {
   made by print(walls: 3, infill: 12)
   or made by print(process: "SLS"), material "PA12"
 
-  // An open X that lies flat on the slide plate and turns on one screw in its middle. No head under it, so the laptop sits low and flat and the arms overhang the plate only a little.
+  // An open X that lies on the slide plate's sloped ring and turns on one screw in its middle. No head under it, so the laptop sits low. Two lips at the front stop it sliding off.
   param wide: length = 190 mm in 180..240 mm "Between the pads"
   param thick: length = 12 mm in 8..14 mm "Arm thickness"
   let t = thick
@@ -26,13 +26,20 @@ part "Laptop mount, turning platform" {
     g2 = polygon([[12.7 mm, -54.4 mm], [49.4 mm, -69.7 mm], [68 mm, -50.7 mm], [51.7 mm, -14.4 mm]])
     ends = repeat(circle(r: tip_w), at: [[tip, near], [tip, far]])
     hub = circle(d: turntable)
+    stop_base = rect(18 mm, 16 mm, center: [tip, near - 8 mm])
     north = polygon([[0, 15 mm], [28 mm, 43 mm], [-28 mm, 43 mm]], corner: 5 mm)
     south = polygon([[0, -15 mm], [28 mm, -43 mm], [-28 mm, -43 mm]], corner: 5 mm)
     east = polygon([[15 mm, 0], [43 mm, 28 mm], [43 mm, -28 mm]], corner: 5 mm)
     west = polygon([[-15 mm, 0], [-43 mm, 28 mm], [-43 mm, -28 mm]], corner: 5 mm)
-    outline = (back + mirror(back, across: y) + fore + mirror(fore, across: y) + ends + mirror(ends, across: y) + g1 + mirror(g1, across: y) + g2 + mirror(g2, across: y) + hub) - north - south - east - west
+    outline = (back + mirror(back, across: y) + fore + mirror(fore, across: y) + ends + mirror(ends, across: y) + g1 + mirror(g1, across: y) + g2 + mirror(g2, across: y) + hub + stop_base + mirror(stop_base, across: y)) - north - south - east - west
   }
   platform = extrude(plan, t)
+  // why: the laptop slopes toward you now, so its front edge rests against these. Its front edge is 104 mm ahead of the turning point.
+  sketch lip_plan on platform.top {
+    lip = rect(18 mm, 7.5 mm, center: [tip, near - 12.25 mm], corner: 2 mm)
+    outline = lip + mirror(lip, across: y)
+  }
+  lips = extrude(lip_plan, 9 mm)
   // A screw head sits sunk below the top and sets how stiffly it turns.
   pivot_hole = hole(platform.top, at: [0, 0], d: 6.6 mm)
   pivot_recess = hole(platform.top, at: [0, 0], d: 11.5 mm, depth: 5 mm)

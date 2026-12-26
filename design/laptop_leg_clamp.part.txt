@@ -13,7 +13,7 @@ part "Laptop bracket, leg clamp" {
   // From the leg's face to the laptop's side.
   let gap = (bay - laptop_wide) / 2 - 1.5 mm
   let t = 7 mm
-  let floor_t = 6 mm
+  let floor_t = 6.8 mm
   let under = 12 mm
   let tall = 2 * leg.step + 6.6 mm
   let front = -leg.width / 2 - 0.4 mm

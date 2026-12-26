@@ -2,7 +2,7 @@ partdown 3
 part "End leg" {
   material "PLA"
   color "#c9a06a"
-  made by print(walls: 4, infill: 20)
+  made by print(walls: 5, infill: 22)
 
   param height: length = 115.5 mm in 100..150 mm "Leg height"
   param dowel_d: length = 22 mm in 20..25 mm "Dowel diameter"
@@ -22,7 +22,7 @@ part "End leg" {
   let step = 10.2 mm
   let slot_h = 3.6 mm
   let slot_d = 4 mm
-  // why: shallow slots alone would let a loaded bracket tip out, so each has a small ledge inside its floor for hooked tabs.
+  // why: shallow slots alone would let a loaded bracket tip out, so each has a small ledge inside its floor for hooked tabs. The dip's inner corner is bevelled, so it cracks there less easily.
   let hook = 0.8 mm
   // why: the user wants a drawer to glide just above the desk, so the lowest slot holds it 4 mm up. A loaded drawer droops over 1 mm when it is pulled out.
   let first_rung = 4 mm
@@ -54,6 +54,10 @@ part "End leg" {
   // why: a slope round the floor keeps the leg from cracking there. The spare 1 mm of depth keeps the dowels clear of it.
   socket_floors = chamfer(edges(sockets.floor, sockets.walls), 0.9 mm)
 
+  // why: the wedges try to shear off the wall round each socket. These narrow holes, hidden just under the inner face, make the slicer lay solid rings there, for far less plastic than more infill everywhere.
+  sketch web_plan on yz(thick - 0.8 mm) { webs = repeat(circle(d: 1.2 mm), at: [[-2.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [-2.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [-2.5 * pitch - 7.9 mm, socket_z + 11.8 mm], [-2.5 * pitch - 11.8 mm, socket_z + 7.9 mm], [-2.5 * pitch - 13.9 mm, socket_z + 2.8 mm], [-2.5 * pitch - 13.9 mm, socket_z - 2.8 mm], [-2.5 * pitch - 11.8 mm, socket_z - 7.9 mm], [-2.5 * pitch - 7.9 mm, socket_z - 11.8 mm], [-2.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [-2.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [-1.5 * pitch + 13.9 mm, socket_z + 2.8 mm], [-1.5 * pitch + 11.8 mm, socket_z + 7.9 mm], [-1.5 * pitch + 7.9 mm, socket_z + 11.8 mm], [-1.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [-1.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [-1.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [-1.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [-1.5 * pitch + 7.9 mm, socket_z - 11.8 mm], [-1.5 * pitch + 11.8 mm, socket_z - 7.9 mm], [-1.5 * pitch + 13.9 mm, socket_z - 2.8 mm], [-0.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [-0.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [-0.5 * pitch - 7.9 mm, socket_z + 11.8 mm], [-0.5 * pitch - 11.8 mm, socket_z + 7.9 mm], [-0.5 * pitch - 13.9 mm, socket_z + 2.8 mm], [-0.5 * pitch - 13.9 mm, socket_z - 2.8 mm], [-0.5 * pitch - 11.8 mm, socket_z - 7.9 mm], [-0.5 * pitch - 7.9 mm, socket_z - 11.8 mm], [-0.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [-0.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [0.5 * pitch + 13.9 mm, socket_z + 2.8 mm], [0.5 * pitch + 11.8 mm, socket_z + 7.9 mm], [0.5 * pitch + 7.9 mm, socket_z + 11.8 mm], [0.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [0.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [0.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [0.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [0.5 * pitch + 7.9 mm, socket_z - 11.8 mm], [0.5 * pitch + 11.8 mm, socket_z - 7.9 mm], [0.5 * pitch + 13.9 mm, socket_z - 2.8 mm], [1.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [1.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [1.5 * pitch - 7.9 mm, socket_z + 11.8 mm], [1.5 * pitch - 11.8 mm, socket_z + 7.9 mm], [1.5 * pitch - 13.9 mm, socket_z + 2.8 mm], [1.5 * pitch - 13.9 mm, socket_z - 2.8 mm], [1.5 * pitch - 11.8 mm, socket_z - 7.9 mm], [1.5 * pitch - 7.9 mm, socket_z - 11.8 mm], [1.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [1.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [2.5 * pitch + 13.9 mm, socket_z + 2.8 mm], [2.5 * pitch + 11.8 mm, socket_z + 7.9 mm], [2.5 * pitch + 7.9 mm, socket_z + 11.8 mm], [2.5 * pitch + 2.8 mm, socket_z + 13.9 mm], [2.5 * pitch - 2.8 mm, socket_z + 13.9 mm], [2.5 * pitch - 2.8 mm, socket_z - 13.9 mm], [2.5 * pitch + 2.8 mm, socket_z - 13.9 mm], [2.5 * pitch + 7.9 mm, socket_z - 11.8 mm], [2.5 * pitch + 11.8 mm, socket_z - 7.9 mm], [2.5 * pitch + 13.9 mm, socket_z - 2.8 mm]]) }
+  web_holes = cut(web_plan, depth: thick - 1.8 mm)
+
   // Outer face: two long grooves that open at the back, and a short one that opens at the bottom, near the front. An end cover slides into the long ones. To chain two shelves, join keys fill all three in both legs.
   // why: keys that cross at a right angle leave the joint no way to slide apart. They stay below the sockets, clear of the riser pockets and rubber feet, and their sloped sides print face down with no support.
   let neck = 4 mm
@@ -82,7 +86,7 @@ part "End leg" {
 
   // Tray slots: open at the front (-Y), stop 6 mm short of the back edge.
   let slot_x = thick - slot_d
-  sketch slot_plan on xz(3.5 mm) { slots = repeat(polygon([[thick + 1 mm, 0], [thick + 1 mm, slot_h], [slot_x, slot_h], [slot_x, -hook], [slot_x + 1 mm, -hook], [slot_x + 1 mm + hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * step], count: rungs)) }
+  sketch slot_plan on xz(3.5 mm) { slots = repeat(polygon([[thick + 1 mm, 0], [thick + 1 mm, slot_h], [slot_x, slot_h], [slot_x, -hook + 0.6 mm], [slot_x + 0.6 mm, -hook], [slot_x + 1 mm, -hook], [slot_x + 1 mm + hook, 0]]), at: row(from: [0, first_rung], to: [0, first_rung + (rungs - 1) * step], count: rungs)) }
   shelf_slots = cut(slot_plan, both: true, depth: width - 5 mm)
   // Funnel: each slot is 1 mm deeper at its mouth, over the last 12 mm. Behind it, a small notch catches the click finger of a tray or drawer.
   sketch funnel_plan on xy(first_rung + slot_h) {
@@ -121,7 +125,7 @@ part "End leg" {
   lock_windows = cut(window_plan, depth: lock_skin + 1.1 mm)
   // A ramp beside each slot, so a flat screwdriver can lift the wedge out.
   sketch pry_plan on yz(thick / 2) { ramps = repeat(polygon([[lock_half - 0.5 mm, 11 mm], [lock_half, 11 mm], [lock_half + 4 mm, 20 mm], [lock_half - 0.5 mm, 20 mm]]), at: lock_places) }
-  pry_ramps = cut(pry_plan, both: true, depth: 9 mm)
+  pry_ramps = cut(pry_plan, both: true, depth: 5.5 mm)
 
   // Three pockets under the leg take the pegs of a leg riser.
   // why: 7.5 mm wide, which leaves 1.8 mm of wall beside the lowest tray slot.

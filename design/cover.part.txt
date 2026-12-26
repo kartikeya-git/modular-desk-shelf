@@ -8,7 +8,7 @@ part "Top cover" {
   use leg = part("end_leg.part")
   param bay: length = 152.4 mm in 80..300 mm "Gap between the legs"
   param height: length = 115.5 mm in 100..150 mm "Leg height"
-  param skin: length = 2.0 mm in 1.6..4 mm "Skin thickness"
+  param skin: length = 2.1 mm in 1.6..4 mm "Skin thickness"
   // rough: how hard the fingers press is worked out, not tried yet.
   param grip: length = 0.35 mm in 0..0.6 mm "Squeeze on the dowels"
 

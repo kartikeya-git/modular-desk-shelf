@@ -1,0 +1,43 @@
+partdown 3
+part "Speaker turntable base" {
+  material "PLA"
+  color "#b98f5a"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: it clicks into the top cover's four end notches with the same clips as the Gridfinity top, so it holds to the shelf with no screws and lifts off again. The stand turns on it. Print one for each speaker, with four clips.
+  use cover = part("cover.part")
+  use grid = part("grid_top.part")
+  let t = grid.tall
+  let half = cover.length / 2
+  // Where the pin sits, under the weight of the speaker.
+  let pivot_y = 15 mm
+  param ring_d: length = 140 mm in 130..146 mm "Ring"
+  let ears = cover.clip_y
+
+  sketch plan on xy {
+    disc = circle(d: ring_d, center: [0, pivot_y])
+    ear = rect(half - 56 mm, cover.notch_w + 14 mm, center: [(half + 56 mm) / 2, ears], corner: 2 mm) + rect(half - 56 mm, cover.notch_w + 14 mm, center: [(half + 56 mm) / 2, -ears], corner: 2 mm)
+    w1 = polygon([[0, pivot_y + 30 mm], [36 mm, pivot_y + 48 mm], [-36 mm, pivot_y + 48 mm]], corner: 5 mm)
+    w2 = polygon([[0, pivot_y - 30 mm], [36 mm, pivot_y - 48 mm], [-36 mm, pivot_y - 48 mm]], corner: 5 mm)
+    w3 = polygon([[30 mm, pivot_y], [48 mm, pivot_y + 36 mm], [48 mm, pivot_y - 36 mm]], corner: 5 mm)
+    w4 = polygon([[-30 mm, pivot_y], [-48 mm, pivot_y + 36 mm], [-48 mm, pivot_y - 36 mm]], corner: 5 mm)
+    outline = disc + ear + mirror(ear, across: y) - w1 - w2 - w3 - w4
+  }
+  plate = extrude(plan, t)
+  // A slot at each clip, with a step for its head, as on the Gridfinity top.
+  sketch slot_plan on xy { slots = repeat(rect(2 * cover.notch_x, cover.notch_w), at: [[-half, -ears], [-half, ears], [half, -ears], [half, ears]]) }
+  slots = cut(slot_plan)
+  sketch step_plan on xy(t) { steps = repeat(rect(2 * cover.notch_x, cover.notch_w + 4.6 mm), at: [[-half, -ears], [-half, ears], [half, -ears], [half, ears]]) }
+  steps = cut(step_plan, depth: grid.head_h)
+  // why: the stand rides on a narrow ring, so it turns smoothly and stays steady far out from the pin.
+  sketch ring_plan on plate.top { ring = circle(d: ring_d, center: [0, pivot_y]) - circle(d: ring_d - 14 mm, center: [0, pivot_y]) }
+  ring = extrude(ring_plan, 1.5 mm)
+  // The pin the stand turns on, with a lug that stops it 45 degrees each way.
+  sketch pin_plan on plate.top { pin = circle(d: 30 mm, center: [0, pivot_y]) + rect(8 mm, 6 mm, center: [17 mm, pivot_y]) }
+  pin = extrude(pin_plan, 5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, pivot_y, t + 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, pivot_y])
+}

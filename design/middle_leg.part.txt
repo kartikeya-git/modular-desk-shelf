@@ -2,7 +2,7 @@ partdown 3
 part "Middle leg" {
   material "PLA"
   color "#b98f5a"
-  made by print(walls: 9, infill: 34)
+  made by print(walls: 17, infill: 36)
 
   param height: length = 115.5 mm in 100..150 mm "Leg height"
   // why: sockets on both faces share the thickness, so these stay shallower than the end leg's.
@@ -14,6 +14,8 @@ part "Middle leg" {
   let pitch = leg.pitch
   let width = leg.width
   let thick = leg.thick
+  // why: thicker than the end legs' strips, since both wedges in a slot spread these.
+  let lock_skin = 3.6 mm
 
   let bore = dowel_d + clearance
   let socket_z = height - 8 mm - bore / 2
@@ -62,15 +64,15 @@ part "Middle leg" {
 
   // Three slots down from the top edge, like the end leg's. Each takes two short wedges, one for the dowels on each side, so dowels of different sizes both hold.
   let lock_places = row(from: [-2 * pitch, socket_z], to: [2 * pitch, socket_z], count: 3)
-  sketch lock_plan on yz(thick - leg.lock_skin) { slots = repeat(rect(2 * leg.lock_half, leg.lock_low + 30 mm, center: [0, 15 mm - leg.lock_low / 2]), at: lock_places) }
-  lock_slots = cut(lock_plan, depth: thick - 2 * leg.lock_skin)
+  sketch lock_plan on yz(thick - lock_skin) { slots = repeat(rect(2 * leg.lock_half, leg.lock_low + 30 mm, center: [0, 15 mm - leg.lock_low / 2]), at: lock_places) }
+  lock_slots = cut(lock_plan, depth: thick - 2 * lock_skin)
   // why: open below the strip, where it would hang in the air as it prints. To take a wedge out, push it up from here with a flat screwdriver.
   sketch window_plan on yz(thick + 1 mm) { windows = repeat(rect(2 * leg.lock_half, leg.lock_low + leg.lock_high, center: [0, (leg.lock_high - leg.lock_low) / 2]), at: lock_places) }
-  lock_windows = cut(window_plan, depth: leg.lock_skin + 1.1 mm)
+  lock_windows = cut(window_plan, depth: lock_skin + 1.1 mm)
   far_windows = mirror(lock_windows, across: yz(thick / 2))
   // A ramp beside each slot, so a flat screwdriver can lift the wedges out.
   sketch pry_plan on yz(thick / 2) { ramps = repeat(polygon([[leg.lock_half - 0.5 mm, 11 mm], [leg.lock_half, 11 mm], [leg.lock_half + 4 mm, 20 mm], [leg.lock_half - 0.5 mm, 20 mm]]), at: lock_places) }
-  pry_ramps = cut(pry_plan, both: true, depth: 9 mm)
+  pry_ramps = cut(pry_plan, both: true, depth: 5.5 mm)
 
   // Three pockets under the leg take the pegs of a leg riser.
   sketch pocket_plan on body.bottom { pockets = repeat(rect(leg.pocket_w, leg.pocket_l, center: [thick / 2, 0]), at: row(from: [0, -leg.peg_y], to: [0, leg.peg_y], count: 3)) }
@@ -86,12 +88,12 @@ part "Middle leg" {
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame near_seats = axis(centres, at: sockets.floor)
-  frame lock_1 = place(origin: [thick / 2 - 3.1 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_2 = place(origin: [thick / 2 + 3.1 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_3 = place(origin: [thick / 2 - 3.1 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_4 = place(origin: [thick / 2 + 3.1 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_5 = place(origin: [thick / 2 - 3.1 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
-  frame lock_6 = place(origin: [thick / 2 + 3.1 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_1 = place(origin: [thick / 2 - 3 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_2 = place(origin: [thick / 2 + 3 mm, -2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_3 = place(origin: [thick / 2 - 3 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_4 = place(origin: [thick / 2 + 3 mm, 0, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_5 = place(origin: [thick / 2 - 3 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame lock_6 = place(origin: [thick / 2 + 3 mm, 2 * pitch, socket_z], z: [0, 0, 1], x: [0, 1, 0])
   // Lies flat on its outer face, so the sockets print upright.
   frame print_bed = place(body.left, at: [0, 50 mm])
 }

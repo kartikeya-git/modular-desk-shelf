@@ -7,46 +7,61 @@ part "Laptop mount, slide plate" {
 
   // Lies on the dowels. Slacken the two knobs and it slides to and fro over its two screws, which stay in one gap between dowels.
   use leg = part("end_leg.part")
-  param travel: length = 40 mm in 20..60 mm "Slides"
-  // why: far enough out that the knobs stand clear of the turning head.
+  param travel: length = 100 mm in 40..120 mm "Slides"
+  // why: far enough out that the knobs stand clear of the turning ring.
   param apart: length = 150 mm in 136..180 mm "Between the slots"
-  // why: the dowels carry the weight, so the plate only has to lie flat on them and hold the middle bolt.
+  // why: the dowels carry the weight, so the plate only has to lie flat on them and hold the middle screw.
   param thick: length = 8 mm in 7..11 mm "Thickness"
+  // Slope of the turning ring, low side toward you.
+  param tilt: angle = 10 deg in 0..15 deg "Slope"
   let p = leg.pitch
   // y = 0 is the turning point. Slid right back, it lies this far behind the front dowel.
-  let behind = 52.5 mm
-  // why: both screws are in the second gap. A hand on the front of the laptop pulls them with well under the force that hand-tight knobs give.
-  let screw_y = 1.5 * p - behind
+  let behind = 97.5 mm
+  // why: both screws are in the middle gap, so the rails stop short of the ring's low front edge.
+  let screw_y = 2.5 * p - behind
   let rail_w = 20 mm
-  let front_end = -52 mm
-  let back_end = screw_y + travel + 13 mm
+  let front_end = screw_y - 22 mm
+  let back_end = screw_y + travel + 20 mm
+  // Height of the turning face above the plate, at its middle.
+  let rise = 11.5 mm
 
   sketch plan on xy {
     rail = rect(rail_w, back_end - front_end, center: [apart / 2, (back_end + front_end) / 2], corner: 6 mm)
     cross = rect(apart, 36 mm, center: [0, 0])
     hub = circle(d: 112 mm)
-    hole_one = polygon([[-30 mm, -22 mm], [-12 mm, -32 mm], [12 mm, -32 mm], [30 mm, -22 mm], [12 mm, -16 mm], [-12 mm, -16 mm]], corner: 4 mm)
+    hole_one = polygon([[-30 mm, -22 mm], [-12 mm, -32 mm], [12 mm, -32 mm], [30 mm, -22 mm], [12 mm, -17 mm], [-12 mm, -17 mm]], corner: 4 mm)
     s = slot(from: [apart / 2, screw_y], to: [apart / 2, screw_y + travel], width: 6.8 mm)
-    outline = rail + mirror(rail, across: y) + cross + hub - hole_one - mirror(hole_one, across: x) - s - mirror(s, across: y)
+    // why: eases the rails into the middle, where they are bent hardest.
+    gusset = polygon([[apart / 2 - rail_w / 2 - 22 mm, 17 mm], [apart / 2 - rail_w / 2 + 1 mm, 17 mm], [apart / 2 - rail_w / 2 + 1 mm, 46 mm]])
+    outline = rail + mirror(rail, across: y) + gusset + mirror(gusset, across: y) + cross + hub - hole_one - mirror(hole_one, across: x) - s - mirror(s, across: y)
   }
   plate = extrude(plan, thick)
-  // Seats the middle bolt's head, its thread up.
-  // why: the bolt heads drop into slots they cannot turn in, so nothing stands above the plate and the knobs are tightened from under the shelf.
-  // why: the platform turns on a raised ring and hub, so its arms swing clear above the end leg and cover beside the mount.
-  sketch ring_plan on plate.top { bearing = circle(d: 112 mm) - circle(d: 84 mm) + circle(d: 26 mm) }
-  ring = extrude(ring_plan, 2.5 mm)
-  sketch trough_plan on plate.top { troughs = slot(from: [apart / 2, screw_y - 3 mm], to: [apart / 2, screw_y + travel + 3 mm], width: 10.3 mm) + slot(from: [-apart / 2, screw_y - 3 mm], to: [-apart / 2, screw_y + travel + 3 mm], width: 10.3 mm) }
-  troughs = cut(trough_plan, depth: 4.2 mm)
-  // The turning screw's lock nut, from below.
-  sketch nut_plan on plate.bottom { nut = ngon(6, across: 10.3 mm) }
-  nut_pocket = cut(nut_plan, depth: 6 mm)
-  bore = hole(ring.end, at: [0, 0], d: 6.6 mm)
+  // why: a rib each side of the screws' slot holds the bolt heads so they cannot turn, and makes the rails several times stiffer. The knobs are tightened from under the shelf.
+  sketch rib_plan on plate.top {
+    rib = rect(4.4 mm, back_end - front_end - 6 mm, center: [apart / 2 + 7.4 mm, (back_end + front_end) / 2], corner: 2 mm) + rect(4.4 mm, back_end - front_end - 6 mm, center: [apart / 2 - 7.4 mm, (back_end + front_end) / 2], corner: 2 mm)
+    outline = rib + mirror(rib, across: y)
+  }
+  ribs = extrude(rib_plan, 4 mm)
+  // why: braces carry the rails' bending on into the tall ring.
+  sketch brace_plan on plate.top {
+    brace = polygon([[apart / 2 - 9 mm, 58 mm], [apart / 2 - 4.6 mm, 54 mm], [43 mm, 17 mm], [34 mm, 30 mm]])
+    outline = brace + mirror(brace, across: y)
+  }
+  braces = extrude(brace_plan, 7 mm)
+  // why: the platform turns on a sloped ring and hub, so it turns about an axis leaning back and the laptop slopes toward you.
+  sketch ring_plan on plate.top { bearing = circle(d: 112 mm) - circle(d: 94 mm) + circle(d: 30 mm) }
+  ring = extrude(ring_plan, rise + 56 mm * tan(tilt) + 2 mm)
+  sketch slope_plan on yz { above = polygon([[-70 mm, thick + rise - 70 mm * tan(tilt)], [70 mm, thick + rise + 70 mm * tan(tilt)], [70 mm, 80 mm], [-70 mm, 80 mm]]) }
+  slope = cut(slope_plan)
+  // The turning screw's lock nut slides up from below, along the leaning axis.
+  frame nut_seat = place(origin: [0, 12 mm * sin(tilt), thick + rise - 12 mm * cos(tilt)], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch nut_plan on nut_seat { nut = ngon(6, across: 10.3 mm) }
+  nut_pocket = cut(nut_plan, depth: 14 mm)
+  frame pivot = place(origin: [0, 0, thick + rise], z: [0, -sin(tilt), cos(tilt)], x: [1, 0, 0])
+  bore = hole(pivot, at: [0, 0], d: 6.6 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Its z points the way it slides: toward the front, and the shelf's underside of it stays on the dowels.
   frame base_slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
-  // Where the middle bolt's head sits, its thread up.
-  // Where the turning head's underside rides.
-  frame pivot = place(origin: [0, 0, thick + 2.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [0, 0])
 }

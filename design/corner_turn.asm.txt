@@ -15,8 +15,8 @@ assembly "Corner, turned" {
   let dowel_length = bay + outer_a.dowel_in + inner_a.socket_depth
   use dowels_a = part("dowel.part", length: dowel_length, copies: 6)
   use dowels_b = part("dowel.part", length: dowel_length, spare: 0, copies: 6)
-  use wedges_a = part("dowel_wedge.part", long: 6 mm, copies: 6)
-  use wedges_b = part("dowel_wedge.part", long: 6 mm, copies: 6)
+  use wedges_a = part("dowel_wedge.part", long: 5.8 mm, copies: 6)
+  use wedges_b = part("dowel_wedge.part", long: 5.8 mm, copies: 6)
   use end_wedges_a = part("dowel_wedge.part", copies: 3)
   use end_wedges_b = part("dowel_wedge.part", copies: 3)
 

@@ -2,12 +2,12 @@ partdown 3
 part "Sliding tray" {
   material "PLA"
   color "#8fae8b"
-  made by print(walls: 3, infill: 30)
+  made by print(walls: 3, infill: 20)
   or made by cnc_router, material "Plywood" (density: 0.0006 g/mm3)
 
   param bay: length = 152.4 mm in 80..250 mm "Gap between the legs"
   param depth: length = 202 mm in 195..202 mm "Depth"
-  param height: length = 7 mm in 6..12 mm "Thickness"
+  param height: length = 7.6 mm in 6..12 mm "Thickness"
   param engage: length = 3.4 mm in 2..3.6 mm "Tab reach into the slot"
   param tab_gap: length = 1.5 mm in 0.5..2.5 mm "Gap to each leg"
 

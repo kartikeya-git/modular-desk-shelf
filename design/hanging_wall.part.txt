@@ -2,7 +2,7 @@ partdown 3
 part "Hanging wall" {
   material "PLA"
   color "#c58b6a"
-  made by print(walls: 2, infill: 8)
+  made by print(walls: 3, infill: 5)
 
   use leg = part("end_leg.part")
   param drop: length = 73.66 mm in 60..80 mm "Height below the dowels"

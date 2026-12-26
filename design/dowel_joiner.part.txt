@@ -9,13 +9,13 @@ part "Dowel joiner" {
   use leg = part("end_leg.part")
   param long: length = 160 mm in 100..160 mm "Length"
   // why: a little less than the dowels' spacing, so joiners fit side by side, even on two thick dowels that stand 0.7 mm closer.
-  let wide = leg.pitch - 1 mm
+  let wide = leg.pitch - 0.75 mm
   // why: roomy enough for the thickest dowel, like the legs' sockets.
   let bore = 2 * leg.room_r
-  // why: 4 mm above the highest tray.
-  let low = -18.5 mm
-  // why: just below the legs' tops.
-  let high = 16 mm
+  // why: about 2 mm above the highest tray.
+  let low = -20 mm
+  // why: tall walls take the wedges' spread. It stands about 1.4 mm above the legs' tops.
+  let high = 20.5 mm
   // The wedges' channel below each dowel. Its floor rises toward the middle, where a sagging shelf presses it hardest.
   // why: 6 in 100 holds by friction, and 8 mm of travel each way takes up dowels 0.5 mm thicker or thinner.
   let slope = 0.06
@@ -34,7 +34,9 @@ part "Dowel joiner" {
   bore_right = cut(bore_plan, depth: long / 2 - 1 mm)
   sketch channel_side on xz { channel = polygon([[1 mm, 0], [long / 2 + 1 mm, 0], [long / 2 + 1 mm, -floor - slope * 1 mm], [1 mm, slope * (long / 2 - 1 mm) - floor]]) }
   channel_right = cut(channel_side, both: true, depth: channel_w)
-  left_half = mirror(bore_right + channel_right, across: yz)
+  // why: a round in the corners of the wedge channel, where the walls would split from its floor.
+  corner_right = fillet(edges(channel_right.start + channel_right.floor, channel_right.wall(channel.edge[2])), 2.5 mm)
+  left_half = mirror(bore_right + channel_right + corner_right, across: yz)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Where the wedges sit with dowels of exactly 22 mm. Thinner ones let them in further, thicker ones less far.

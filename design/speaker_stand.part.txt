@@ -5,7 +5,7 @@ part "Speaker stand" {
   made by print(walls: 3, infill: 12)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: one piece per speaker. A chunky frame stands straight under the speaker's edges, with a solid pillar under each pad and two thick diagonals tying the corners, all the way down to the shelf. Deep diamond windows show the thickness. It tips the speaker back so the tweeter points at the ears; pads above and strips below keep its hum out of the shelf or desk.
+  // why: one piece per speaker. A chunky frame stands straight under the speaker's edges, with a solid pillar under each pad and two thick diagonals tying the corners, all the way down to the shelf. Deep diamond windows show the thickness. It tips the speaker back so the tweeter points at the ears; pads above keep its hum out of the shelf. It turns on its own base, 45 degrees each way.
   param tilt: angle = 10 deg in 6..12 deg "Tilt back"
   param wide: length = 150 mm in 144..170 mm "Width"
   // why: the active MR4's depth. Its front sits level with the stand's front, so the stand top doesn't bounce sound, and the lip catches its back. The passive one, 184 mm, can be printed for with 184.
@@ -22,6 +22,8 @@ part "Speaker stand" {
   let rim = 14 mm
   let brace = 10 mm
   let px = 57 mm
+  // Under the speaker's middle of weight.
+  let pivot_y = 15 mm
   let near = f + 23 mm
   let far = deep / 2 - 29 mm
 
@@ -67,12 +69,21 @@ part "Speaker stand" {
   other_lip = mirror(lip, across: yz)
   // Seats for four 20 mm stick-on silicone or sorbothane pads, on the pillars.
   pad_seats = hole(trim.wall(outline.edge[0]), at: [[-px, near, top(near)], [px, near, top(near)], [-px, far, top(far)], [px, far, top(far)]], d: 21 mm, depth: 0.8 mm)
-  // Seats for two strips of 2 mm cork or foam under the side members. Running front to back, they bridge the dowels.
-  sketch strip_plan on body.bottom { strips = repeat(rect(9 mm, deep - 46 mm, corner: 3 mm), at: [[-ix - 7 mm, 0], [ix + 7 mm, 0]]) }
-  strip_seats = cut(strip_plan, depth: 1 mm)
+  // why: a round foot rides on the base's ring, and its middle takes the pin. It sits under the speaker's weight, so turning it never leaves it unsteady.
+  sketch foot_plan on xy {
+    foot = circle(d: 140 mm, center: [0, pivot_y]) - circle(d: 112 mm, center: [0, pivot_y])
+    spokes = rect(136 mm, 14 mm, center: [0, pivot_y]) + rect(14 mm, 136 mm, center: [0, pivot_y])
+    hub = circle(d: 58 mm, center: [0, pivot_y])
+    outline = foot + spokes + hub
+  }
+  foot = extrude(foot_plan, 8 mm)
+  // The pin's socket, with room for its lug to swing 45 degrees each way.
+  sketch socket_plan on xy { socket = circle(d: 30.6 mm, center: [0, pivot_y]) + polygon([[0, pivot_y], [11.5 mm, pivot_y - 18.7 mm], [21 mm, pivot_y - 11 mm], [22.5 mm, pivot_y], [21 mm, pivot_y + 11 mm], [11.5 mm, pivot_y + 18.7 mm]]) }
+  socket = cut(socket_plan, both: true, depth: 11.6 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Where the speaker's bottom back edge sits: its front level with the stand's, on pads that stand 2.2 mm proud.
   frame seat = place(origin: [0, f + speaker_deep * cos(tilt) + 2.2 mm * sin(tilt), top(f) - speaker_deep * sin(tilt) + 2.2 mm * cos(tilt)], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
-  frame print_bed = place(body.bottom, at: [0, 0])
+  frame turn = place(origin: [0, pivot_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.start, at: [0, pivot_y])
 }

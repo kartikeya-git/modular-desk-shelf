@@ -72,7 +72,7 @@ part "Drawer" {
   // Honeycomb in the sides saves filament. It stays clear of the floor, the rim and the stop's springy tongues.
   // why: the front and back stay whole, since they carry the load across to the runners. Each cell stands on a point, so it prints without support.
   param cell: length = 12 mm in 6..16 mm "Honeycomb holes"
-  let web = 3 mm
+  let web = 4.5 mm
   let cell_step = cell + web
   let cell_low = floor_t + 9 mm
   let cell_high = height - 5 mm

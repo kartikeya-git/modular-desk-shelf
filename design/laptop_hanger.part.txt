@@ -2,7 +2,7 @@ partdown 3
 part "Laptop bracket, hanging" {
   material "PLA"
   color "#c58b6a"
-  made by print(walls: 3, infill: 15)
+  made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
   // why: takes laptops of 11 to 18.5 mm, and leaves air above and below them.
@@ -38,6 +38,6 @@ part "Laptop bracket, hanging" {
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame shelf_point = place(origin: [12 mm, 0, -room], z: [0, 0, 1], x: [0, 1, 0])
-  // why: standing on this side, the keyways print upright and nothing needs support.
-  frame print_bed = place(bracket.left, at: [0, 0])
+  // why: standing on one end, the layers run round the corner under the laptop, so it can't peel them apart. The keyways bridge without support.
+  frame print_bed = place(bracket.end, at: [0, 0])
 }

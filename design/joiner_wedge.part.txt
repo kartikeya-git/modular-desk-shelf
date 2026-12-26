@@ -19,6 +19,9 @@ part "Joiner wedge" {
   sketch dowel_plan on yz(long) { dowel = circle(d: leg.dowel_d, center: [0, dowel_up]) + rect(wide + 2 mm, 9 mm, center: [0, -4 mm]) }
   hollow = cut(dowel_plan)
 
+  // Rounded to sit in the rounded corners of the joiner's channel.
+  soft = fillet(edges(body.start + body.end, body.side(outline.edge[4]) + body.side(outline.edge[2])), 2.6 mm)
+
   frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(body.start, at: [0, 0])
 }
