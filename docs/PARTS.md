@@ -39,13 +39,22 @@ Numbers match the labels in the 3D design. Files are in [`design/`](../design), 
 
 | # | Part | File | Walls | Infill |
 |---|---|---|---|---|
-| 13 | Corner top, 30 to 90 degrees | `corner_top` | 4 | 22% |
+| 13 | Corner top, 30 to 90 degrees | `corner_top` | 4 | 32% |
 | 13 | Corner post | `corner_post` | 4 | 20% |
 | 14 | Space-saving corner (mirror it for a right end) | `tight_corner` | 3 | 18% |
 | 52 | Dowel joiner | `dowel_joiner` | 5 | 100% |
 | 53 | Joiner wedge, two per joiner | `joiner_wedge` | 5 | 100% |
 
 Use a middle leg to join dowels wherever one can stand. The joiner is only for places that must stay open, with no more than 10 kg spread over 762 mm. It is about 153 g and stands 1.4 mm above the legs' tops.
+
+## How much to put on it
+
+Estimates from the strength tests, for loads left for years. None has been tried on a print.
+
+- **Legs:** up to 30 kg on each, 28 kg on a raised end leg.
+- **Space-saving corner:** up to 7.5 kg.
+- **Drawers:** about 2.5 kg of contents. Don't lean on an open one.
+- **Tipping:** a single bay with nothing on top can tip with about 2 kg pressing on an open drawer. Use the desk clamp if drawers hold heavy things.
 
 ## Add-ons
 
@@ -74,18 +83,18 @@ Weights are PLA per piece, plus any supports.
 | Part | File | Walls | Infill | About |
 |---|---|---|---|---|
 | Platform, an open X that is also the turning part | `laptop_platform` | 3 | 12% | 86 g |
-| Sliding plate with a wedge-shaped turntable ring | `laptop_slide` | 3 | 12% | 87 g |
+| Sliding plate with a wedge-shaped turntable ring | `laptop_slide` | 3 | 25% | 111 g |
 | Short clamp bars under the dowels (two) | `laptop_bar` | 3 | 20% | 6 g each |
 | Knobs (three) | `laptop_knob` | 3 | 25% | 2 g each |
 | Desk hook at the back, and its pad | `laptop_hold`, `clamp_pad` (18 mm across) | 5 | 40%, 100% | 38 g with pad |
 
 ![Laptop mount from four sides](../pictures/laptop_stand.png)
 
-- **Weight:** about 230 g of PLA for the whole mount.
+- **Weight:** about 255 g of PLA for the whole mount.
 - **Slope:** the turning ring is a wedge, so the laptop sits 10 degrees up at the back, held by two 9 mm front lips. Turned, it also leans sideways (about 7 degrees at 45), and only the rubber pads stop it drifting that way.
 - **Made for:** a 2 kg laptop resting on it for years, plus 5 kg for an hour. Don't lean on it.
 - **How it holds:** the sliding plate lies on top of four dowels, and two short bars clamp up under them. Nothing reaches down to the desk at the front.
-- **Desk hook:** it stops the back of the shelf lifting. Turn its knob until the pad touches the desk, then a quarter turn more. Wound hard and left for months, the plastic would slowly give. It is drawn for a 25 mm desk: set `desk` in `laptop_hold` to yours.
+- **Desk hook:** it stops the back of the shelf lifting. Turn its knob until the pad touches the desk, then a quarter turn more. Wound harder than that and left for years, the plastic would slowly give. Fit it: without it, hands on a slid-out laptop tip the mount. Check the knobs and hook again after a few weeks. It is drawn for a 25 mm desk: set `desk` in `laptop_hold` to yours.
 - **Moves:** it slides 100 mm, with the two knobs under the shelf. Slid right back, the laptop overhangs the back of the shelf by about 30 to 47 mm, so leave room. Set how stiffly it turns with an Allen key on the middle screw.
 - **Sizes:** one mount suits a 311 x 220 mm and a 340 x 238 mm laptop.
 
@@ -112,7 +121,7 @@ Weights are PLA per piece, plus any supports.
 ![Leg-clamped brackets](../pictures/laptop_leg_brackets.png)
 
 - **Hanging brackets** slide along the dowels to fit either laptop.
-- **Leg brackets** clamp to the legs and each stand on the desk on two posts, which carry the laptop's weight. The posts stand about 47 mm (340 mm laptop) or 62 mm (311 mm laptop) in from the leg. **Both posts of each bracket must touch the desk:** put a thin pad under one that doesn't, or the leg slots take the weight and may not hold. Set `laptop_wide` and `rung`, the slot height (4 as drawn), before printing. Only height 4 was checked.
+- **Leg brackets** clamp to the legs and each stand on the desk on two posts, which carry the laptop's weight. The posts stand about 47 mm (340 mm laptop) or 62 mm (311 mm laptop) in from the leg. **Both posts of each bracket must touch the desk:** put a thin pad under one that doesn't, or the leg slots take the weight and may not hold. Set `laptop_wide` and `rung`, the slot height (4 as drawn), before printing. Heights 2, 3 and 4 were strength tested.
 - Both need an 18 in section with no drawer, tray, hanging wall or back plate in it.
 
 - `laptop`, `laptop_closed` and `speaker` are stand-ins for the picture. Don't print them.

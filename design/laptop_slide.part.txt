@@ -2,7 +2,7 @@ partdown 3
 part "Laptop mount, slide plate" {
   material "PLA"
   color "#5f7a68"
-  made by print(walls: 3, infill: 12)
+  made by print(walls: 3, infill: 25)
   or made by print(process: "SLS"), material "PA12"
 
   // Lies on the dowels. Slacken the two knobs and it slides to and fro over its two screws, which stay in one gap between dowels.
@@ -41,10 +41,11 @@ part "Laptop mount, slide plate" {
     rib = rect(4.4 mm, back_end - front_end - 6 mm, center: [apart / 2 + 7.4 mm, (back_end + front_end) / 2], corner: 2 mm) + rect(4.4 mm, back_end - front_end - 6 mm, center: [apart / 2 - 7.4 mm, (back_end + front_end) / 2], corner: 2 mm)
     outline = rib + mirror(rib, across: y)
   }
-  ribs = extrude(rib_plan, 4 mm)
+  // why: as tall as the braces' ends, so no step there starts a crack when hands rest on a slid-out laptop.
+  ribs = extrude(rib_plan, 7 mm)
   // why: braces carry the rails' bending on into the tall ring.
   sketch brace_plan on plate.top {
-    brace = polygon([[apart / 2 - 9 mm, 58 mm], [apart / 2 - 4.6 mm, 54 mm], [43 mm, 17 mm], [34 mm, 30 mm]])
+    brace = polygon([[apart / 2 - 9 mm, 58 mm], [apart / 2 - 4.6 mm, 54 mm], [46.5 mm, 18.4 mm], [37.5 mm, 33 mm]])
     outline = brace + mirror(brace, across: y)
   }
   braces = extrude(brace_plan, 7 mm)

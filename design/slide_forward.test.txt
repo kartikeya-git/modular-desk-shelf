@@ -13,11 +13,11 @@
  ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=dt8ios02166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,1 bvlgv,1,0 ci4er,86,6 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,3 ky4gm,5,0 l3guv,1,0 l9e6n,8,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mipft,1,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,1 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,2 zwee5,1,0 zydtg,1,0;bqgc8:contact=-85,85,-85,85 -56,105,-56,97.4 0,29.4,0.1,29.4;ci4er:contact=-85,85,-85,-85,-85,-85,-85,-85,85,85,85,85,85,85 -56,105,-56,-30.5,2.5,35.5,68.5,101.5,-41.5,-8.5,24.5,57.5,90.5,105 0,29.4,0,0,0,0,0,0,0,0,0,0,0,0;ku08j:contact=-85,85,-80,-4.6,70,-70,4.6,80 -56,105,-5.7,24.2,24.2,7.1,35.8,35.8 0,29.4,0,0,1.1,12,12,29.4;rol4g:contact=-85,85,-85,85 -56,105,-56,105 0,29.4,15.4,29.4;z36xo:contact=-85,85,-85,-0.1,-0.6,85 -56,105,74,74,105,105 0,29.4,0,0,0,0;ci4er:material=Wood dowel;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;laptop_slide.apart @ laptop_slide.apart:mm1:150 @ laptop_slide.apart=150;laptop_slide.thick @ laptop_slide.thick:mm1:8 @ laptop_slide.thick=8;laptop_slide.travel @ laptop_slide.travel:mm1:100 @ laptop_slide.travel=100;laptop_slide.tilt @ laptop_slide.tilt:deg1:10 @ laptop_slide.tilt=10;bqgc8:layout=43900,0,0,-8.3,28.7,170,161,29.4;rol4g:layout=106000,0,0,47.4,137.4,170,161,29.4;making=iyvxux;weighed=k3fr8x,qhhciq;#=1t662aq",
+  "loads": "source=d1rk5o0k2166136261;axis=z;parts=09ers,1,0 1w840,1,0 2pi3z,1,0 35wso,1,0 3iv3f,2,0 425dx,1,0 547oh,4,0 5u6no,21,0 60g1o,1,0 6o2lq,3,0 8ju1w,7,0 8u8wy,1,0 ac0uo,1,0 axwbs,1,0 bledh,2,0 bqgc8,1,1 bvlgv,1,0 ci4er,86,6 cxreo,1,0 dxft2,1,0 egt3i,1,0 ezkw0,1,0 fxtbn,1,0 huemh,5,0 i2bvh,1,0 idwek,1,0 ied0n,1,0 kfu2l,12,0 kiv94,8,0 kmbkm,1,0 ku08j,6,3 ky4gm,5,0 l3guv,1,0 l9e6n,8,0 lkh4l,1,0 lsa4e,88,0 lvct4,1,0 m06qf,10,0 mipft,1,0 mkdce,1,0 mlr9q,2,0 mlwgt,1,0 noimb,1,0 ns457,1,0 ojlhd,1,0 oo4rb,1,0 phcn8,2,0 qua0v,2,0 r889p,1,0 rol4g,1,1 rq8u2,1,0 rvfg0,2,0 ry58f,1,0 s63ow,1,0 t2uxe,1,0 t56ub,1,0 trsx3,2,0 ut6wu,1,0 von1a,1,0 vp02u,1,0 wlhit,2,0 wpbi4,1,0 x5w2k,7,0 x66k5,1,0 xecpt,2,0 xk8k9,1,0 z36xo,4,2 zwee5,1,0 zydtg,1,0;bqgc8:contact=-85,85,-85,85 -56,105,-56,97.4 0,29.4,0.1,29.4;ci4er:contact=-85,85,-85,-85,-85,-85,-85,-85,85,85,85,85,85,85 -56,105,-56,-30.5,2.5,35.5,68.5,101.5,-41.5,-8.5,24.5,57.5,90.5,105 0,29.4,0,0,0,0,0,0,0,0,0,0,0,0;ku08j:contact=-85,85,-80,-4.6,70,-70,4.6,80 -56,105,-5.7,24.2,24.2,7.1,35.8,35.8 0,29.4,0,0,1.1,12,12,29.4;rol4g:contact=-85,85,-85,85 -56,105,-56,105 0,29.4,15.4,29.4;z36xo:contact=-85,85,-85,-0.1,-0.6,85 -56,105,74,74,105,105 0,29.4,0,0,0,0;ci4er:material=Wood dowel;laptop.mass @ laptop.mass:g1:2000 @ laptop.mass=2000;laptop_slide.apart @ laptop_slide.apart:mm1:150 @ laptop_slide.apart=150;laptop_slide.thick @ laptop_slide.thick:mm1:8 @ laptop_slide.thick=8;laptop_slide.travel @ laptop_slide.travel:mm1:100 @ laptop_slide.travel=100;laptop_slide.tilt @ laptop_slide.tilt:deg1:10 @ laptop_slide.tilt=10;bqgc8:layout=43900,0,0,-8.3,28.7,170,161,29.4;rol4g:layout=106000,0,0,47.4,137.4,170,161,29.4;making=iyvxux;weighed=k3fr8x,qhhciq;#=hybgku",
   "touches": "0=0.66;0:ci4er=0.65;1=0.65;1:ci4er=0.61;2=0.64;2:ci4er=0.64;3=0;4=0;5=1;5:bqgc8=1",
   "strength": "formed=",
-  "answer": "source=dt8ios02166136261;axis=z;solid=828202144;strength=1390191224;up=[0,0,1];asked=2789216683;seconds=18",
-  "edges": "hc4fro=y -1.5~6.5 -56~105 middle max0:-1.79 min1:7.16|nut_pocket flat [0,0.98,0.17] from [-2.97,-2.99,0] to [2.97,-1.79,6.79] 0t7z-lpm3-102-@fi7i|nut_pocket flat [0,-0.98,-0.17] from [-2.97,7.16,0] to [2.97,8.67,8.58] 0t7z-lpm3-102-@urs9;1y0sij4=y 31.5~39.5 -56~105 near max0:32 max1:44.74|plate concave [0,0,1] from [-12.91,31.5,0] to [-10.96,32,8] 0t7z-g41s-104-3a5o-qkds-@vx8z|plate flat [-0.78,0.62,0] from [49.81,25.59,0] to [65,44.74,8] 0t7z-lpm3-67-@kyx5;3hzbc9=y 64.5~72.5 -56~105 median min0:85 max1:44.74|plate concave [0,0,1] from [-78.4,85,0] to [-71.6,88.4,8] 0t7z-zb46-157-3a5o-0ke4-@oya9|plate flat [-0.78,0.62,0] from [49.81,25.59,0] to [65,44.74,8] 0t7z-lpm3-67-@kyx5;4d14mg=y 80~90 -37~105 near min0:85 min0:85|plate concave [0,0,1] from [71.6,85,0] to [78.4,88.4,8] 0t7z-hevd-157-4vir-n5e7-@8tls;u7627r=y 80~90 -37~105 near min0:85 min0:85|plate concave [0,0,1] from [-78.4,85,0] to [-71.6,88.4,8] 0t7z-zb46-157-3a5o-0ke4-@oya9;187awck=x 0~0 -55.97~55.97 median min0:-15 max:55.97,y -34~-34 -55.97~55.97 near min1:-47 min0:-15,z 27.5~27.5 9.63~29.37 near max:29.37 min:9.63|ring convex [0,0,1] from [-15,-15,8] to [15,15,22.14] 0t7z-bt4j-120-2uvy-@3bxl|ring hole [0,0,1] from [-47,-47,8] to [47,47,27.79] 0t7z-lpm3-36-@3q8m"
+  "answer": "source=d1rk5o0k2166136261;axis=z;solid=887491202;strength=2961950366;up=[0,0,1];asked=2064980823;seconds=26",
+  "edges": "hc4fro=y -1.5~6.5 -56~105 middle max0:-1.79 min1:7.16|nut_pocket flat [0,0.98,0.17] from [-2.97,-2.99,0] to [2.97,-1.79,6.79] 0t7z-lpm3-102-@fi7i|nut_pocket flat [0,-0.98,-0.17] from [-2.97,7.16,0] to [2.97,8.67,8.58] 0t7z-lpm3-102-@urs9;1y0sij4=y 31.5~39.5 -56~105 near max0:32 max1:44.74|plate concave [0,0,1] from [-12.91,31.5,0] to [-10.96,32,8] 0t7z-g41s-104-3a5o-qkds-@vx8z|plate flat [-0.78,0.62,0] from [49.81,25.59,0] to [65,44.74,8] 0t7z-lpm3-67-@kyx5;3hzbc9=y 64.5~72.5 -56~105 median min0:85 max1:44.74|plate concave [0,0,1] from [-78.4,85,0] to [-71.6,88.4,8] 0t7z-zb46-157-3a5o-0ke4-@oya9|plate flat [-0.78,0.62,0] from [49.81,25.59,0] to [65,44.74,8] 0t7z-lpm3-67-@kyx5;16fr100=y 80~90 -37~105 near min0:85 min0:85|plate concave [0,0,1] from [71.6,85,0] to [78.4,88.4,8] 0t7z-hevd-157-4vir-n5e7-@8tls;1lxgr35=y 80~90 -37~105 near min0:85 min0:85|plate concave [0,0,1] from [-78.4,85,0] to [-71.6,88.4,8] 0t7z-zb46-157-3a5o-0ke4-@oya9;14z3oh5=x 0~0 -55.97~55.97 median min0:-15 max:55.97,y -34~-34 -55.97~55.97 near min1:-47 min0:-15,z 27.5~27.5 9.63~29.37 near max:29.37 min:9.63|ring convex [0,0,1] from [-15,-15,8] to [15,15,22.14] 0t7z-bt4j-120-2uvy-@3bxl|ring hole [0,0,1] from [-47,-47,8] to [47,47,27.79] 0t7z-lpm3-38-@3q8m"
  },
  "partBox": [
   [-85,-56,0],
@@ -60,7 +60,7 @@
   {
    "name": "Right screw",
    "faces": [
-    "plate flat [0,0,1] from [49.81,-37,8] to [85,105,8] 0t7z-xghk-30-536m-hkuf-@69vo"
+    "plate flat [0,0,1] from [50.46,-37,8] to [85,105,8] 0t7z-xghk-31-536m-x40f-@69vo"
    ],
    "between": {
     "y": ["80 mm","90 mm"]
@@ -69,7 +69,7 @@
   {
    "name": "Left screw",
    "faces": [
-    "plate flat [0,0,1] from [-85,-37,8] to [-49.81,105,8] 0t7z-nq4e-30-536m-f3ao-@69vo"
+    "plate flat [0,0,1] from [-85,-37,8] to [-50.46,105,8] 0t7z-nq4e-31-536m-y5k0-@69vo"
    ],
    "between": {
     "y": ["80 mm","90 mm"]
@@ -80,7 +80,7 @@
   {
    "name": "Laptop",
    "faces": [
-    "slope flat [0,-0.17,0.98] from [-55.97,-55.97,9.63] to [55.97,55.97,29.37] 0t7z-m3x4-24-w1r5-@stdf"
+    "slope flat [0,-0.17,0.98] from [-56,-56,9.63] to [56,56,29.37] 0t7z-acx6-24-w1r5-yknz-@stdf"
    ],
    "through": [0,"-34 mm","27.5 mm"],
    "force": [0,0,"-20.5 N"],

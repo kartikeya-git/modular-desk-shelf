@@ -6,9 +6,39 @@ The design notes: what each part does, the reasons behind it, and the strength r
 
 All estimates; nothing has been printed.
 
-**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. The figures in this section were worked out with it. 29 of the 30 saved strength tests pass their targets; the full drawer meets its numbers only as a rough estimate. The tool was updated again after that; all of them were rerun on 26 December with the same results. Factors elsewhere in this file are from before the first update.
+**Read this first.** The design tool was updated on 25 December 2026. It now rates a lasting load as a 10-year load, which is much harsher. The figures in this section were worked out with it. The tool was updated again after that, and on 26 December every printed part was stress tested again with it (see the next heading). All 30 saved tests pass their targets. Factors elsewhere in this file are from before the first update.
 
-Parts strengthened after the update (target 2):
+### Full stress test (26 December)
+
+Changes, 83 g more filament in all (target 2):
+
+| Part | Factor | Change |
+|---|---|---|
+| Laptop slide plate, hands on a slid-out laptop | 1.51 to 2.09 | braces run into the ring, taller ribs, 25% infill, 87 to 111 g |
+| Corner top, three loads | 1.51-1.76 to at least 2.08 | 32% infill, 6 mm skin; 426 g at 90 degrees, 227 g at 45 |
+| Space-saving corner, 7.5 kg for 10 years | 1.94 to 2.10 | hook 1 mm bigger |
+| Drawer | open with a 2 kg hand 1.94 to 2.03 | stop tongue's slit raised 1.5 mm |
+
+Cases that fall short:
+
+| Case | Factor |
+|---|---|
+| Full drawer (3 kg), if the rails bear on the slot sides and not on their edges | 1.76 to 1.81 (rough). The saved test, on the edges, gives 2.02 |
+| 5 kg hand on an open drawer | 0.98 to 1.13: it may break |
+| Desk hook wound to 50 N and left for 10 years | 1.53 |
+| End leg wedges at 40 kg per leg for 10 years | 1.86 (2.03 at 30 kg) |
+| End riser at 30 kg for 10 years | 1.91 (about 2 at 28 kg) |
+| Corner post at 40 kg | 1.44 (3.84 at 15 kg) |
+| Space-saving corner at 10 kg for 10 years | 1.67 to 1.84 |
+| Leg bracket, front post off the desk, all 2 kg on one spot | 1.08 to 2.08 |
+
+With a post off the desk and half a laptop on each bracket, every case passes (2.56 to 5.07). The leg bracket was tested at slot heights 2, 3 and 4; with both posts down it gives at least 2.10.
+
+The tool can't test the cable comb, the Gridfinity top and its clips, the fit test pieces, heat, repeated or sudden loads, metal screws, screw creep or print quality. The main assembly shows no clash at the eight pose extremes checked; the full build still warns of 0.58 mm key press-fit overlaps and a closed cavity in the end leg.
+
+### Parts strengthened after the first tool update
+
+Target 2:
 
 | Part | Factor | Weight | Change |
 |---|---|---|---|
@@ -23,8 +53,8 @@ Parts strengthened after the update (target 2):
 
 The joiner wedges and middle-leg wedges changed shape too. Estimates for the legs and joiner swung by about 0.2 between similar settings, so margins near 2.0 are thin.
 
-- **Laptop mount (54):** an open X platform turning on a sliding plate with a 10 degree wedge ring, screw clamps round the dowels and a thin desk hook. About 230 g of PLA, 100 mm of travel.
-  - **Factors:** platform 2.68 resting, 6.31 with hands on it; slide plate 2.18 slid out; desk hook 2.23; knobs 2.31.
+- **Laptop mount (54):** an open X platform turning on a sliding plate with a 10 degree wedge ring, screw clamps round the dowels and a thin desk hook. About 255 g of PLA, 100 mm of travel.
+  - **Factors:** platform 2.68 resting, 6.31 with hands on it; slide plate 2.55 slid out, 2.09 with hands on it; desk hook 2.23; knobs 2.31.
 - **Speaker stand (35):** a thick frame (227 g) turning on a clipped-in base (46 g), tipped back 10 degrees. Factor 5.9, against its target of 4. About 7 N at the top, front to back, tips it (rough hand calculation).
 - **Under-shelf, leg clamped (55):** clamped to the legs with a screw, and standing on the desk on two posts under the laptop's feet, so the leg slots only locate it. Estimates, with 2 kg on one bracket:
 
@@ -33,9 +63,8 @@ The joiner wedges and middle-leg wedges changed shape too. Estimates for the leg
 | All 2 kg on one spot mid-ledge, 10 years | 2.21 | 2.2 |
 | Screw done up hard | 2.01 | 2.09 |
 
-  With the laptop on both its feet, the 311 mm bracket gives 3.98. The posts have to touch the desk: if one misses, the slots take the weight again, and without the old heels that is weaker than the earlier 1.32 to 1.57. The mid-ledge case is saved in `design/`; only slot height 4 was tested.
-- **Left out of the 30 saved tests, run on a copy:** a monitor on the cover 5.32, leaning on the end of the cover 2.22, a leg stopping the drawer 4.14, lifting the shelf by its riser pegs 2.17.
-- **No test:** the middle riser, tray post, wall bar, wedges, speaker base, Gridfinity top, the small holders and cable clips. Their loads are light, or they are mainly squeezed or lie flat.
+  With the laptop on both its feet, the 311 mm bracket gives 3.98. The posts have to touch the desk: if one misses, the slots take the weight again, and with all 2 kg on one spot that is below target (see above). The mid-ledge case is saved in `design/`.
+- **Run on a copy, not among the 30 saved:** a monitor foot on the cover 5.32, leaning on the end of the cover 2.22, a leg stopping the drawer 4.14, lifting a riser peg 2.59, tray post 3.9, wall bar 4.41, joiner wedge 5.35 over 10 years, small holders and cable clips 4.8 or more.
 - **Charger dock (56):** set aside. The square tray was drawn without seeing the charger and doesn't fit it.
 - **Drawer (6):** honeycomb sides, 164 g.
 

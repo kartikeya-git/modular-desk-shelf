@@ -66,7 +66,7 @@ part "Drawer" {
   // why: the tongue is thicker at its foot, where a yank on the drawer strains it most.
   sketch gap_side on xz(0.7 mm - tongue_from) { gap = polygon([[gap_x, height + 1 mm], [xi - tongue_t, height + 1 mm], [xi - tongue_t, 14 mm], [gap_x, 8 mm]]) }
   gap_right = cut(gap_side, depth: tongue_to - tongue_from + 1.4 mm)
-  sketch tongue_slits on yz(xi + 0.5 mm) { slits = repeat(slot(from: [0, 6.5 mm], to: [0, height + 3 mm], width: 1.4 mm) + circle(d: 4.4 mm, center: [0, 8.1 mm]), at: [[tongue_from - 0.7 mm, 0], [tongue_to + 0.7 mm, 0]]) }
+  sketch tongue_slits on yz(xi + 0.5 mm) { slits = repeat(slot(from: [0, 8 mm], to: [0, height + 3 mm], width: 1.4 mm) + circle(d: 4.4 mm, center: [0, 9.6 mm]), at: [[tongue_from - 0.7 mm, 0], [tongue_to + 0.7 mm, 0]]) }
   free_right = cut(tongue_slits, depth: xi + 0.5 mm - gap_x)
   left_stop = mirror(boss_right + nub_right + nub_ramp + gap_right + free_right, across: yz)
   // Honeycomb in the sides saves filament. It stays clear of the floor, the rim and the stop's springy tongues.

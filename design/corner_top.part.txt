@@ -2,12 +2,12 @@ partdown 3
 part "Corner top" {
   material "PLA"
   color "#d9c29a"
-  made by print(walls: 4, infill: 22)
+  made by print(walls: 4, infill: 32)
   or made by print(process: "SLS"), material "PA12"
 
   param turn: angle = 90 deg in 30..90 deg "Corner angle"
   param front: length = 14 mm in 8..40 mm "Gap at the inside corner"
-  param skin: length = 5 mm in 3..8 mm "Top thickness"
+  param skin: length = 6 mm in 3..8 mm "Top thickness"
   use leg = part("end_leg.part")
 
   // It joins two middle legs: pegs on both sides go into their empty sockets. X = 0 is the first leg's face.

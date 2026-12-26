@@ -23,7 +23,7 @@ part "Space-saving corner" {
   sketch side_view on yz {
     front_bar = polygon([[front, low], [-r + 0.01 mm, low], [-r + 0.01 mm, top], [front, top]], corner: [2 mm, 2 mm, 0, 7 mm])
     saddle = rect(leg.pitch + r + 0.5 mm, top, center: [(leg.pitch - r - 0.5 mm) / 2, top / 2])
-    hook = circle(r: r + 6 mm, center: [leg.pitch, 0]) & rect(40 mm, 60 mm, center: [leg.pitch - 20 mm, 0])
+    hook = circle(r: r + 7 mm, center: [leg.pitch, 0]) & rect(40 mm, 60 mm, center: [leg.pitch - 20 mm, 0])
     under = rect(2 * r, 40 mm, center: [0, -20 mm])
     outline = front_bar + saddle + hook - under - circle(r: r, center: [0, -0.3 mm]) - circle(r: r, center: [leg.pitch, 0])
   }
